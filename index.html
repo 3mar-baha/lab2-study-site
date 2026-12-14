@@ -406,6 +406,24 @@ article.q .tags{margin-bottom:.2em}
   .model-answer{background:#fff;border-color:#999}
 }
 
+/* prompt page */
+.promptbox{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);padding:10px}
+.promptbox textarea{width:100%;min-height:280px;max-height:540px;resize:vertical;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:.8em .9em;font-family:inherit;font-size:.95rem;line-height:1.9;display:block}
+.promptbox textarea[dir="ltr"]{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.86rem;line-height:1.7}
+.promptbox textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.prompt-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:9px}
+.copyhint{font-size:.8rem;color:var(--muted)}
+.btn.ok{background:#1d6b4a;color:#eafff5}
+/* visitor counter */
+.visits{display:inline-flex;align-items:center;gap:.35em;font-size:.82rem;color:var(--muted)}
+.visits b{color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
+.sidebar-foot .visits{flex:1 1 100%;margin-top:4px}
+@media print{
+  .visits,.prompt-actions,.copyhint{display:none!important}
+  .promptbox{border:1px solid #999;background:#fff}
+  .promptbox textarea{border:0;background:#fff;color:#000;font-size:9.5pt;min-height:0;max-height:none;resize:none;padding:0}
+}
+
 </style>
 </head>
 <body>
@@ -440,7 +458,7 @@ article.q .tags{margin-bottom:.2em}
   <a class="navlink" href="#comp"><span class="nlabel">برامج شاملة</span><span class="ncount">—</span></a>
   <a class="navlink" href="#errors"><span class="nlabel">أخطاء شائعة</span><span class="ncount">—</span></a>
   <a class="navlink" href="#exam"><span class="nlabel">الامتحان النهائي</span><span class="ncount">—</span></a>
-  <a class="navlink" href="#prompt"><span class="nlabel">برومبت للوكيل</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#prompt"><span class="nlabel">برومبت لمراجعة حلك</span><span class="ncount">—</span></a>
   <a class="navlink" href="#coverage"><span class="nlabel">التغطية والمصادر</span><span class="ncount">—</span></a>
   <div class="sidebar-foot">
     <div style="flex:1 1 100%;display:grid;gap:6px">
@@ -448,22 +466,23 @@ article.q .tags{margin-bottom:.2em}
       <div class="pmeta"><span id="ptext">…</span></div>
     </div>
     <button class="btn ghost" type="button" id="resetprogress" style="font-size:.8rem;padding:.35em .7em;min-height:34px">تصفير التتبع</button>
+    <div class="visits" title="عدّاد عام يزيد مرة واحدة لكل متصفح، ويحتاج اتصالًا بالإنترنت"><span aria-hidden="true">👥</span><span>الزوار:</span><b data-visits>—</b></div>
   </div>
 </aside>
 <main id="main">
 <section class="page" id="home">
 <div class="pagehead">
   <h2>خطة المادة والمصادر</h2>
-  <p class="crumb"><span class="badge">الميد الخميس 2026-12-17</span><span class="badge gray">59 برنامجًا ومثالًا، ناتجها من التشغيل</span></p>
+  <p class="crumb"><span class="badge">الميد الخميس 2026-12-17</span><span class="badge gray">59 برنامجًا ومثالًا، ناتجها من التشغيل</span><span class="visits" title="عدّاد عام يزيد مرة واحدة لكل متصفح، ويحتاج اتصالًا بالإنترنت"><span aria-hidden="true">👥</span> الزوار: <b data-visits>—</b></span></p>
 </div>
 <div class="card">
   <h3>الميد</h3>
   <dl class="kv">
     <dt>الموعد</dt><dd>الخميس 2026-12-17، 9:30–10:30 صباحًا، مختبر تم12، شعبة 13.</dd>
-    <dt>النطاق الرسمي</dt><dd>ملفات اللاب 1 إلى 6: إنشاء المشروع، المتغيرات والأنواع، العمليات، الاختيار، الحلقات، والحلقات المتداخلة والرسم (هي لاب 6).</dd>
-    <dt>بعد الميد</dt><dd>الدوال فقط (ملف <code>Lab_C__8.pdf</code>، وهو لاب 8): مضمّنة هنا للفاينل وموسومة <span class="badge out">بعد نطاق الميد</span> في صفحتها.</dd>
+    <dt>النطاق الرسمي</dt><dd>ملفات اللاب 1 إلى 6: إنشاء المشروع، المتغيرات والأنواع، العمليات، الاختيار، الحلقات (for وwhile وdo-while).</dd>
+    <dt>خارج الميد</dt><dd>الحلقات المتداخلة (ملف <code>Lab C++6.pdf</code>) والدوال (<code>Lab_C__8.pdf</code>): للتدريب الأوسع والفاينل، وموسومتان <span class="badge out">خارج الميد</span> في صفحتيهما.</dd>
   </dl>
-  <p class="note">ملاحظة ترقيم: ملف <code>Lab C++6.pdf</code> (ومثله <code>Lab C++6.pdf</code>) عنوانه الداخلي «Nested Loop — Lab (6)»، فهو <b>لاب 6</b> وداخل نطاق الميد. اسم الملف <code>Lab_C__6.pdf</code> لا يحمل الرقم وحده، ونسخة <code>Lab_6.pdf</code> صور بلا نص فتأخر قراءة عنوانه. الدوال (لاب 8) وحدها بعد النطاق.</p>
+  <p class="note">الحلقات العادية هي نطاق الميد؛ والحلقات المتداخلة والدوال صفحتاهما للتدريب الأوسع والفاينل، وموسومتان بوضوح.</p>
 </div>
 <div class="card">
   <h3>تقدمك</h3>
@@ -495,8 +514,8 @@ article.q .tags{margin-bottom:.2em}
     <tr><td><a href="#t2">العمليات</a></td><td><code>Lab_3C.pdf</code></td><td>4</td><td>4</td><td>6</td></tr>
     <tr><td><a href="#t3">الاختيار</a></td><td><code>Lab4C.pdf</code></td><td>5</td><td>4</td><td>6</td></tr>
     <tr><td><a href="#t4">الحلقات</a></td><td><code>Lab5_C.pdf</code></td><td>4</td><td>4</td><td>6</td></tr>
-    <tr><td><a href="#t5">الحلقات المتداخلة والرسم</a></td><td><code>Lab C++6.pdf</code></td><td>2</td><td>7</td><td>6</td></tr>
-    <tr><td><a href="#t6">الدوال</a></td><td><code>Lab_C__8.pdf</code> <span class="badge out">بعد الميد</span></td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><td><a href="#t5">الحلقات المتداخلة والرسم</a></td><td><code>Lab C++6.pdf</code> <span class="badge out">خارج الميد</span></td><td>2</td><td>7</td><td>6</td></tr>
+    <tr><td><a href="#t6">الدوال</a></td><td><code>Lab_C__8.pdf</code> <span class="badge out">خارج الميد</span></td><td>4</td><td>5</td><td>6</td></tr>
     <tr><td><a href="#comp">برامج شاملة</a></td><td>كل الأفكار معًا</td><td>—</td><td>5</td><td>—</td></tr>
     <tr><td><a href="#exam">امتحان نهائي</a></td><td>5 أسئلة × 20 علامة</td><td>—</td><td>5</td><td>—</td></tr>
   </table></div>
@@ -507,10 +526,10 @@ article.q .tags{margin-bottom:.2em}
   <div class="tbl"><table>
     <tr><th>اليوم</th><th>المهمة</th></tr>
     <tr><td>الأحد–الاثنين 14–15</td><td>المتغيرات والعمليات والاختيار: الشرح + أمثلة الملف + برامج التدريب + الاختبارات.</td></tr>
-    <tr><td>الثلاثاء–الأربعاء 16</td><td>الحلقات، ثم الحلقات المتداخلة، ثم البرامج الشاملة، ثم الامتحان النهائي بمؤقته.</td></tr>
+    <tr><td>الثلاثاء–الأربعاء 16</td><td>الحلقات (نطاق الميد)، ثم البرامج الشاملة، ثم الامتحان النهائي بمؤقته؛ وإن بقي وقت فالحلقات المتداخلة والدوال للفاينل.</td></tr>
     <tr><td>الخميس 17</td><td>مراجعة خفيفة فقط: صفحة الأخطاء الشائعة وجدول أولوية العمليات. الميد 9:30 صباحًا.</td></tr>
   </table></div>
-  <p class="tip">إن ضاق الوقت: أولوية الميد هي الحلقات ثم الحلقات المتداخلة (لاب 6) ثم الاختيار والعمليات وقراءة الإدخال. صفحة الدوال (لاب 8) للفاينل، فلا تبدأ بها.</p>
+  <p class="tip">إن ضاق الوقت: أولوية الميد هي الحلقات والاختيار والعمليات وقراءة الإدخال. صفحتا الحلقات المتداخلة والدوال للفاينل، فلا تبدأ بهما.</p>
 </div>
 <div class="card">
   <h3>المصادر والاستبعادات</h3>
@@ -2192,8 +2211,7 @@ int main() {
 </article>
 </section><section class="page" id="t5">
 <h2>الحلقات المتداخلة والرسم Nested Loops</h2>
-<p><span class="badge">لاب 6 — داخل نطاق الميد</span> المصدر: ملف <code>Lab C++6.pdf</code> (نسخته الأخرى <code>Lab_C__6</code> متطابقة معه بالبايت، وملف <code>Lab_6.pdf</code> المصوّر هو المحاضرة نفسها). عنوان الصفحة الأولى داخله «Nested Loop — Lab (6)».</p>
-<p class="note">تصحيح ترقيم: هذا الملف هو <b>لاب 6</b> نفسه، فالحلقات المتداخلة ضمن «لاب 1–6» الرسمي وتُذاكر للميد. سبب الالتباس أن اسم الملف <code>Lab_C__6.pdf</code> لا يحمل الرقم وحده، وأن نسخة <code>Lab_6.pdf</code> صور بلا نص فلم يُقرأ عنوانها آليًا. الصفحة الثامنة في الملف فيها أربعة أشكال للتدريب الذاتي أُضيفت برامجها أدناه.</p>
+<p><span class="badge out">تدريب أوسع — خارج نطاق الميد الرسمي</span> المصدر: ملف <code>Lab C++6.pdf</code> (Nested Loop). الحلقات العادية (for وwhile وdo-while) هي نطاق الميد؛ هذه الصفحة للتدريب الأوسع والفاينل.</p>
 <div class="card">
 <h3>الفكرة</h3><p>حلقة داخل حلقة: الخارجية للصفوف، والداخلية تُكمل دوراتها كاملة في كل صف. إذا كانت الخارجية n والداخلية m فالجسم الداخلي يُنفَّذ n×m مرة.</p>
 <pre class="code" dir="ltr"><code>for (int i = 1; i &lt;= n; i++) {        // rows
@@ -3712,30 +3730,71 @@ int factorial(int n) {
 <label class="done noprint"><input type="checkbox" class="chk" data-id="e5"> أنجزته بيدي وشغّلته</label>
 </article>
 </section><section class="page" id="prompt">
-<h2>برومبت جاهز لأي وكيل</h2>
-<p>انسخ البرومبت وأعطه لأي وكيل في أي مكان مع ملف الموقع، ليتصفحه ويتحقق من التغطية ويختبرك موضوعًا موضوعًا بتلميحات لا حلول.</p>
-<div class="card"><h3>النسخة العربية</h3>
-<textarea id="prompt-ar" dir="rtl">أنت وكيل مساعد لطالب يدرس مختبر حاسوب (2) بلغة C++. عندك ملف موقع دراسة اسمه index.html (موقع عربي RTL من ملف واحد). مهمتك:
-1. افتح الملف وتصفّحه كاملًا: الصفحات هي الرئيسية، لاب 1-2 المتغيرات والأنواع، لاب 3 العمليات، لاب 4 الاختيار، لاب 5-6 الحلقات، الحلقات المتداخلة والرسم، لاب 8 الدوال، برامج شاملة، أخطاء شائعة، امتحان نهائي، وجدول تغطية.
-2. تحقق أن كل فكرة في جدول التغطية موجودة فعلًا في صفحتها وبرامجها، وأبلغني بأي فجوة بالاسم لا بتخمين.
-3. اختبرني موضوعًا موضوعًا بالترتيب: اسألني سؤال تتبّع مخرجات أو برنامجًا قصيرًا من اختبارات نهاية الموضوع، وانتظر إجابتي قبل كشف الحل.
-4. إذا علقت، أعطني تلميحًا واحدًا فقط في كل مرة، ولا تعطني الحل الكامل إلا إذا طلبته صراحة بعد محاولتين.
-5. صحّح إجابتي بدقة: ما الصح، وما الخطأ، والقاعدة التي تحكمه، بمثال صغير.
-6. لا تضف مواضيع خارج ملفات اللاب (لا arrays ولا pointers ولا OOP) إلا إذا طلبت.
-7. تذكّر: الميد الخميس 2026-12-17 ويغطي لاب 1-6، ومنها الحلقات المتداخلة (لاب 6)؛ الدوال (لاب 8) للفاينل فقط.
-ابدأ بقراءة الملف ثم اسألني من أي موضوع أبدأ.</textarea>
-<p><button data-copy="prompt-ar">نسخ البرومبت</button></p></div>
-<div class="card"><h3>English version</h3>
-<textarea id="prompt-en" dir="ltr">You are a tutor agent for a student studying Computer Lab (2) in C++. You have a study-site file named index.html (a single-file Arabic RTL site). Your task:
-1. Open and browse the whole file: pages are Home, Lab 1-2 Variables &amp; Types, Lab 3 Operators, Lab 4 Selection, Lab 5-6 Loops, Nested Loops &amp; Drawings, Lab 8 Functions, Comprehensive Programs, Common Errors, Final Exam, and a Coverage Table.
-2. Verify every idea in the coverage table actually appears in its topic page and programs, and report any gap by name, not by guessing.
-3. Quiz me topic by topic in order: ask one output-tracing question or short program from the end-of-topic tests, and wait for my answer before revealing the solution.
-4. If I get stuck, give one hint at a time. Never give the full solution unless I explicitly ask after two attempts.
-5. Mark my answer precisely: what is right, what is wrong, and the governing rule, with a small example.
-6. Do not add topics beyond the lab files (no arrays, pointers, or OOP) unless I ask.
-7. Remember: the midterm is Thursday 2026-12-17 and covers Labs 1-6, including nested loops (Lab 6). Functions (Lab 8) are for the final only.
-Start by reading the file, then ask me which topic to begin with.</textarea>
-<p><button data-copy="prompt-en">نسخ البرومبت</button></p></div>
+<div class="pagehead">
+  <h2>برومبت لمراجعة حلك العملي</h2>
+  <p class="crumb"><span class="badge">أرفق ملفات حلك معه</span><span class="badge gray">تقييم أخطائك ثم أسئلة مبنية على كودك</span></p>
+</div>
+<div class="card">
+  <h3>ما هذا البرومبت ولماذا؟</h3>
+  <p>نص جاهز تعطيه لأي وكيل ذكاء اصطناعي (ChatGPT أو Claude أو Gemini أو أي مساعد) <b>مع ملفات حلك العملي</b>، ملف C++ أو أكثر (مثل <code>main.cpp</code>) مرفقًا في المحادثة. الهدف أن يقيّم الوكيل <b>كودك أنت</b> لا كودًا عامًا، ثم يدرّبك على أخطائك تحديدًا:</p>
+  <ol>
+    <li>يقرأ ملفات حلك كما أرسلتها.</li>
+    <li>يقيّم الكود: أخطاء الترجمة والمنطق والحالات الحدّية ومخالفة المتطلبات والأسلوب، ويذكر الملف والسطر والسبب والإصلاح.</li>
+    <li>يسألك بعدها <b>أسئلة واحدة تلو الأخرى</b> مبنية على ما كتبته: لماذا كتبت هذا السطر؟ ماذا يطبع؟ أين الخطأ؟ وكيف تصلحه؟</li>
+    <li>ينتظر جوابك قبل السؤال التالي، ويعطي تلميحًا واحدًا عند التعثر، ويصحح إجابتك بدقة.</li>
+  </ol>
+  <p class="note">لماذا ملفاتك؟ لأن السؤال المأخوذ من كودك يكشف خطأك المعتاد، بخلاف الاختبار العام. والبرومبت يطلب من الوكيل ألا يخرج عن مواضيع اللاب وأن يذكّر نفسه بنطاق الميد: الحلقات العادية داخلة، والمتداخلة والدوال تدريب أوسع.</p>
+</div>
+<div class="card">
+  <h3>كيف تستعمله</h3>
+  <ol>
+    <li>انسخ البرومبت من الصندوق أدناه بزر «نسخ البرومبت».</li>
+    <li>أرفق معه ملفًا أو أكثر من ملفات حلك العملي (مثل <code>main.cpp</code> أو ملف لكل سؤال).</li>
+    <li>أرسلهما معًا، ثم ابدأ بالإجابة على السؤال الأول فقط.</li>
+    <li>إن قال الوكيل إنه لم يصل ملف، أرسل له الملف في رسالة تالية ثم اطلب منه المتابعة.</li>
+  </ol>
+  <p class="tags">البرومبت يعمل مع أي وكيل قادر على قراءة الملفات المرفقة. ويمكنك حذف أي بند لا يناسب أسلوبك قبل الإرسال.</p>
+</div>
+<div class="card">
+  <h3>النسخة العربية</h3>
+  <div class="promptbox">
+    <textarea id="prompt-ar" dir="rtl" rows="16" spellcheck="false" aria-label="البرومبت بالعربية">أنت مراجع ومدرّس لطالب يدرس مختبر حاسوب (2) بلغة C++. أرفقتُ معك ملفات حلي العملي (ملف أو أكثر من ملفات C++، مثل main.cpp) وهي ما كتبته أنا. مهمتك أن تقيّم عملي، ثم تعلّمني من أخطائي أنا.
+
+1. اقرأ كل ملف مرفق قراءة كاملة، ولا تفترض شيئًا غير موجود فيه. إن لم يصل أي ملف فاطلب مني إرفاقه قبل البدء.
+2. ابدأ بتقييم الكود: أخطاء الترجمة، وأخطاء المنطق، والحالات الحدّية (السالب والصفر والتساوي...)، ومخالفة المتطلبات، والأسلوب. لكل مشكلة اذكر: الملف والسطر، وما يحدث، وما كان يجب أن يحدث، والإصلاح المقترح. رتّبها من الأهم إلى الأقل.
+3. بعد التقييم اسألني أسئلة واحدة تلو الأخرى مبنية على ما كتبته أنا: لماذا كتبت هذا السطر؟ ماذا يطبع جزء من كودي لمدخل معين؟ أين الخطأ؟ كيف تصلحه؟ ما الفرق بين طريقتين استعملتهما؟ لا ترسل قائمة أسئلة: سؤال واحد ثم انتظر جوابي.
+4. تدرّج معي: ابدأ بمشكلة واحدة مركزة. إن علقت فأعطني تلميحًا واحدًا في كل مرة. لا تعطني الحل الكامل إلا إذا طلبته صراحة بعد محاولتين.
+5. صحّح جوابي بدقة: ما الصح وما الخطأ، والقاعدة التي تحكمه، ومثال صغير. ولا تقبل جوابًا ناقصًا.
+6. بعد كل ثلاثة أسئلة لخّص نقاط ضعفي المتكررة وما الذي أعيد تدريبه.
+7. لا تخرج عن مواضيع ملفات اللاب (بلا arrays ولا pointers ولا OOP ولا مواضيع خارج المقرر).
+8. نطاق الميد: الامتحان الخميس 2026-12-17 ويغطي ملفات اللاب 1 إلى 6، والحلقات (for و while و do-while) داخلة فيه. الحلقات المتداخلة والدوال (Lab 8) تدريب أوسع للفاينل.
+ابدأ بقراءة الملفات المرفقة، ثم اعرض تقييمًا قصيرًا، ثم اطرح السؤال الأول فقط.</textarea>
+    <div class="prompt-actions">
+      <button class="btn" type="button" data-copy="prompt-ar" data-label="نسخ البرومبت"><span class="btxt">نسخ البرومبت</span></button>
+      <span class="copyhint">ثم أرفقه مع ملفات حلك في المحادثة نفسها.</span>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <h3>English version</h3>
+  <div class="promptbox">
+    <textarea id="prompt-en" dir="ltr" rows="16" spellcheck="false" aria-label="English prompt">You are a reviewer and tutor for a student taking Computer Lab (2) in C++. I have attached my own practical solution files (one or more .cpp files). Your task is to evaluate my work, then teach me from my own mistakes.
+
+1. Read every attached file in full and do not assume anything that is not in it. If no file arrived, ask me to attach it before starting.
+2. First, evaluate the code: compile errors, logic errors, edge cases (negative numbers, zero, ties...), violations of the stated requirements, and style. For each issue give: file and line, what happens, what should happen, and the suggested fix. Order them from most to least important.
+3. Then ask me questions ONE AT A TIME, based on what I actually wrote: why a line is written that way, what a part of my code prints for a given input, where a bug is, how to fix it, or the difference between two approaches I used. Never send a list of questions: ask one, then wait for my answer.
+4. Pace me: start with one focused issue. If I am stuck, give one hint at a time. Do not give the full solution unless I explicitly ask after two attempts.
+5. Mark my answer precisely: what is right, what is wrong, the governing rule, and a small example. Do not accept a partially correct answer.
+6. After every three questions, summarise my repeated weak points and what to practise next.
+7. Do not go beyond the lab files (no arrays, pointers, OOP, or topics outside this course).
+8. Midterm scope: the exam is Thursday 2026-12-17 and covers Lab files 1-6, and loops (for, while, do-while) are included. Nested loops and functions (Lab 8) are extra practice for the final.
+Start by reading the attached files, show me a short evaluation, then ask only the first question.</textarea>
+    <div class="prompt-actions">
+      <button class="btn" type="button" data-copy="prompt-en" data-label="Copy prompt"><span class="btxt">Copy prompt</span></button>
+      <span class="copyhint">Then attach your solution file(s) in the same conversation.</span>
+    </div>
+  </div>
+</div>
 </section><section class="page" id="coverage">
 <div class="pagehead">
   <h2>التغطية والمصادر</h2>
@@ -4342,6 +4401,61 @@ Start by reading the file, then ask me which topic to begin with.</textarea>
       hint.appendChild(btn);
     }
   });
+})();
+
+/* Prompt copy buttons + visitor counter (fixes the dead copy button on the prompt page). */
+(function () {
+  function LSget(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function LSset(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---- copy prompt buttons ---- */
+  var btns = document.querySelectorAll('[data-copy]');
+  Array.prototype.forEach.call(btns, function (b) {
+    var label = b.dataset.label || b.textContent;
+    b.addEventListener('click', function () {
+      var t = document.getElementById(b.dataset.copy);
+      if (!t) return;
+      var sp = b.querySelector('.btxt') || b;
+      function finish(ok) {
+        sp.textContent = ok ? 'تم النسخ ✓' : 'تعذّر النسخ — حدّد النص وانسخه';
+        b.classList.toggle('ok', ok);
+        clearTimeout(b._t);
+        b._t = setTimeout(function () { sp.textContent = label; b.classList.remove('ok'); }, 2400);
+      }
+      function legacy() {
+        try {
+          t.focus(); t.select(); t.setSelectionRange(0, t.value.length);
+          return document.execCommand('copy');
+        } catch (e) { return false; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t.value).then(function () { finish(true); }, function () { finish(legacy()); });
+      } else { finish(legacy()); }
+    });
+  });
+
+  /* ---- visitor counter (one increment per browser, then read) ---- */
+  var els = document.querySelectorAll('[data-visits]');
+  if (!els.length) return;
+  function setAll(v) { Array.prototype.forEach.call(els, function (e) { e.textContent = v; }); }
+  var NS = '3mar-baha-lab2', KEY = 'visits';
+  var base = 'https://abacus.jasoncameron.dev/';
+  var seen = LSget('lab2-visit-seen');
+  var url = base + (seen ? 'get/' : 'hit/') + NS + '/' + KEY;
+  function hit() { return fetch(base + 'hit/' + NS + '/' + KEY, { cache: 'no-store' }); }
+  try {
+    fetch(url, { cache: 'no-store' }).then(function (r) {
+      if (r.status === 404 && seen) return hit();
+      return r;
+    }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      if (!j || typeof j.value !== 'number') throw new Error('bad payload');
+      setAll(j.value);
+      if (!seen) LSset('lab2-visit-seen', '1');
+    }).catch(function () { setAll('—'); });
+  } catch (e) { setAll('—'); }
 })();
 </script>
 </body>
