@@ -1,0 +1,2714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f7f9">
+<title>مختبر حاسوب (2) — موقع الدراسة</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230a674a'/%3E%3Ctext%20x='16'%20y='22'%20font-size='15'%20text-anchor='middle'%20fill='%23fff'%20font-family='monospace'%3EC++%3C/text%3E%3C/svg%3E">
+<meta name="description" content="موقع دراسة عربي لمختبر حاسوب 2: شرح كامل من ملفات اللاب، برامج C++ بنواتج مشغّلة فعلًا، بحث، تتبع تقدم، اختبارات، امتحان نهائي، وأخطاء شائعة. الميد الخميس 2026-12-17.">
+<script>
+/* set the theme before first paint so dark mode never flashes */
+try{var t=localStorage.getItem('lab2-theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d)document.documentElement.setAttribute('data-theme','dark');}catch(e){}
+</script>
+<style>
+/* ============================================================
+   مختبر حاسوب (2) — study site styles
+   Single-file, no external assets. Light + dark, RTL, print.
+   ============================================================ */
+:root{
+  --bg:#f5f7f9; --surface:#fff; --surface-2:#eef2f6;
+  --ink:#111d27; --ink-2:#334551; --muted:#54626e;
+  --line:#d5dde5; --line-2:#e6ecf1;
+  --accent:#0a674a; --accent-ink:#fff; --accent-soft:#e6f3ee;
+  --blue:#0f4f79; --blue-soft:#e8f1f8;
+  --warn-bg:#fdf6e3; --warn-line:#e6cf94; --warn-ink:#6b4b00;
+  --bad-bg:#fdeeee; --bad-line:#e9bcbc; --bad-ink:#7c2323;
+  --ok-bg:#eaf6ef; --ok-line:#b6ddc6; --ok-ink:#1c5c3c;
+  --code-bg:#0d1a23; --code-ink:#e4eef7;
+  --code-kw:#8fd0ff; --code-str:#b7e8a8; --code-num:#f3bd86; --code-com:#93a7b5; --code-pre:#d6a9f7;
+  --shadow:0 1px 2px rgba(16,32,44,.06),0 8px 24px rgba(16,32,44,.05);
+  --radius:14px; --radius-sm:10px;
+  --fs-body:1.0625rem; --lh-body:1.85;
+  --code-size:.865rem; --code-lh:1.65;
+  --maxw:1560px; --nav-w:264px;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#0c1216; --surface:#141d24; --surface-2:#1b262e;
+  --ink:#e8eff5; --ink-2:#c6d2dc; --muted:#9fadba;
+  --line:#2a3741; --line-2:#212c35;
+  --accent:#63d3ab; --accent-ink:#062018; --accent-soft:#132b24;
+  --blue:#87c5ee; --blue-soft:#12242f;
+  --warn-bg:#2a2413; --warn-line:#5b4a1c; --warn-ink:#f0d79a;
+  --bad-bg:#2a1618; --bad-line:#5e2b2f; --bad-ink:#f3b8bc;
+  --ok-bg:#122a1e; --ok-line:#255c3d; --ok-ink:#a9e7c4;
+  --code-bg:#070f14; --code-ink:#dbe9f4;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic","Dubai",Arial,sans-serif;
+  font-size:var(--fs-body);line-height:var(--lh-body);
+  text-rendering:optimizeLegibility;
+}
+:where(a){color:var(--accent);text-underline-offset:.18em}
+:where(a:hover){text-decoration-thickness:.12em}
+:where(h1,h2,h3,h4){line-height:1.35;color:var(--ink);scroll-margin-top:120px}
+section.page,[id]{scroll-margin-top:120px}
+:where(p,ul,ol){margin:.7em 0}
+:where(ul,ol){padding-inline-start:1.35em}
+:where(li){margin:.25em 0}
+:where(code,kbd,samp){font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;font-size:.9em}
+:where(p code,td code,li code,th code,h4 code){background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;padding:.08em .34em;white-space:nowrap;direction:ltr;display:inline-block;unicode-bidi:isolate;line-height:1.5;overflow-wrap:anywhere;max-width:100%}
+:where(small){font-size:.92em;color:var(--muted)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+hr{border:0;border-top:1px solid var(--line);margin:1.4em 0}
+
+/* ---------- skip link ---------- */
+.skip{position:absolute;inset-inline-start:-9999px;top:8px;z-index:100;background:var(--surface);color:var(--ink);padding:.6em 1em;border-radius:var(--radius-sm);border:1px solid var(--line)}
+.skip:focus{inset-inline-start:8px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;gap:0;margin-inline-end:auto;min-width:0}
+.brand b{font-size:1.02rem;line-height:1.3}
+.brand span{font-size:.78rem;color:var(--muted);line-height:1.3}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.5em .7em;font:inherit;font-size:.9rem;cursor:pointer;min-height:42px}
+.iconbtn:hover{background:var(--surface-2)}
+.iconbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.menubtn{display:none}
+
+/* ---------- search ---------- */
+.searchwrap{position:relative;flex:1 1 260px;max-width:460px}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 .6em;min-height:42px}
+.searchbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.searchbox svg{flex:none;opacity:.6}
+#search{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:.95rem;padding:.55em 0;min-width:0}
+#search:focus{outline:none}
+.searchhint{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:0 .3em;display:none}
+@media(min-width:900px){.searchhint{display:inline-block}}
+#results{position:absolute;inset-inline:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);max-height:min(70vh,520px);overflow:auto;padding:6px;display:none;z-index:60}
+#results.on{display:block}
+#results .rhead{font-size:.78rem;color:var(--muted);padding:.5em .7em;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line-2);margin-bottom:4px}
+#results a{display:block;padding:.55em .7em;border-radius:8px;text-decoration:none;color:var(--ink)}
+#results a:hover,#results a:focus-visible,#results a.sel{background:var(--accent-soft)}
+#results .rtitle{font-weight:600;font-size:.95rem;display:block}
+#results .rmeta{font-size:.76rem;color:var(--muted)}
+#results .rtext{font-size:.8rem;color:var(--ink-2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#results mark{background:var(--warn-bg);color:inherit;border-radius:3px;padding:0 .1em}
+#results .empty{padding:1em .8em;color:var(--muted);font-size:.9rem}
+
+/* ---------- layout ---------- */
+.shell{max-width:var(--maxw);margin:0 auto;padding:14px;display:grid;grid-template-columns:var(--nav-w) minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{position:sticky;top:74px;max-height:calc(100vh - 90px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.sidebar-h{font-size:.78rem;color:var(--muted);padding:.3em .6em .6em;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.navlink{display:flex;align-items:center;gap:8px;padding:.55em .6em;border-radius:9px;color:var(--ink);text-decoration:none;font-size:.95rem;border:1px solid transparent}
+.navlink:hover{background:var(--surface-2)}
+.navlink.active{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent);color:var(--accent);font-weight:700}
+.navlink .nlabel{flex:1;min-width:0}
+.navlink .ncount{font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;background:var(--surface-2);border-radius:20px;padding:.05em .5em;direction:ltr}
+.navlink.active .ncount{color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.navsep{height:1px;background:var(--line-2);margin:6px 4px}
+.sidebar-foot{border-top:1px solid var(--line-2);margin-top:8px;padding:8px 6px 2px;display:flex;flex-wrap:wrap;gap:6px}
+main{min-width:0;max-width:940px}
+.card p,.card li,.card dl{max-width:68ch}
+section.page{display:none}
+section.page.active{display:block;animation:fade .18s ease-out}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){section.page.active{animation:none}*{scroll-behavior:auto!important}}
+
+/* ---------- page header ---------- */
+.pagehead{margin:0 0 14px}
+.pagehead h2{margin:.1em 0 .25em;font-size:clamp(1.35rem,2.6vw,1.85rem);letter-spacing:-.01em}
+.crumb{font-size:.82rem;color:var(--muted);display:flex;gap:.5em;flex-wrap:wrap;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:.35em;background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:20px;padding:.1em .7em;font-size:.78rem;font-weight:700;white-space:nowrap}
+.badge.gray{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+.badge.out{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)}
+
+/* ---------- cards ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.card > h3:first-child,.card > h4:first-child{margin-top:0}
+h3{font-size:1.16rem;margin:1.5em 0 .4em;padding-bottom:.25em;border-bottom:1px solid var(--line-2)}
+h4{font-size:1.03rem;margin:.2em 0 .5em}
+.card.grind{border-inline-start:4px solid var(--accent)}
+article.prog h4:before,article.worked h4:before{content:"";display:inline-block;width:.5em;height:.5em;border-radius:50%;background:var(--accent);margin-inline-end:.45em;vertical-align:middle}
+article.worked h4:before{background:var(--blue)}
+.tags{color:var(--muted);font-size:.85rem;margin:.2em 0 .6em}
+.tags b{color:var(--ink-2);font-weight:600}
+
+/* ---------- callouts ---------- */
+.note,.warn,.tip{border-radius:var(--radius-sm);padding:.75em 1em;margin:.9em 0;border:1px solid var(--line);font-size:.97rem}
+.note{background:var(--warn-bg);border-color:var(--warn-line);color:var(--ink)}
+.warn{background:var(--bad-bg);border-color:var(--bad-line);color:var(--ink)}
+.warn b,.warn strong{color:var(--bad-ink)}
+.tip{background:var(--ok-bg);border-color:var(--ok-line)}
+.note:before,.warn:before,.tip:before{font-weight:700;margin-inline-end:.5em}
+.note:before{content:"ملاحظة:";color:var(--warn-ink)}
+.warn:before{content:"تحذير:";color:var(--bad-ink)}
+.tip:before{content:"نصيحة:";color:var(--ok-ink)}
+
+/* ---------- code ---------- */
+.codeblock{margin:.9em 0;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--line);background:var(--code-bg)}
+.codebar{display:flex;align-items:center;gap:8px;padding:.35em .6em;background:color-mix(in srgb,var(--code-bg) 82%,#fff 6%);border-bottom:1px solid rgba(255,255,255,.08)}
+.codebar .lang{font:600 .72rem/1 ui-monospace,Consolas,monospace;color:#9fb4c4;letter-spacing:.04em;text-transform:uppercase}
+.codebar .spin{flex:1}
+.copybtn{display:inline-flex;align-items:center;gap:.4em;background:rgba(255,255,255,.09);color:#dfeaf3;border:1px solid rgba(255,255,255,.16);border-radius:7px;padding:.35em .7em;font:inherit;font-size:.78rem;cursor:pointer;min-height:34px}
+.copybtn:hover{background:rgba(255,255,255,.18)}
+.copybtn.ok{background:#1d6b4a;border-color:#2f8d66;color:#eafff5}
+pre.code{
+  margin:0;background:var(--code-bg);color:var(--code-ink);
+  padding:12px 14px;overflow-x:auto;direction:ltr;text-align:left;
+  font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  font-size:var(--code-size);line-height:var(--code-lh);tab-size:4;
+  -webkit-overflow-scrolling:touch;
+}
+pre.code code{background:none;border:0;padding:0;color:inherit;font:inherit;white-space:pre;direction:ltr;display:block}
+.codeblock pre.code{max-height:none}
+.tok-kw{color:var(--code-kw)}
+.tok-str{color:var(--code-str)}
+.tok-num{color:var(--code-num)}
+.tok-com{color:var(--code-com);font-style:italic}
+.tok-pre{color:var(--code-pre)}
+pre.out{
+  margin:.3em 0 0;background:var(--surface-2);border:1px solid var(--line);
+  color:var(--ink);padding:10px 12px;border-radius:8px;overflow-x:auto;direction:ltr;text-align:left;
+  font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;
+  font-size:var(--code-size);line-height:1.6;tab-size:4;white-space:pre;
+}
+.io{margin:.6em 0}
+.io > div{margin:.35em 0;font-size:.92rem}
+.io b{color:var(--ink-2);font-weight:600}
+.io code{background:var(--surface-2);border:1px solid var(--line-2);border-radius:6px;padding:.1em .4em;direction:ltr;display:inline-block}
+.outlabel{display:inline-flex;align-items:center;gap:.4em;font-size:.82rem;color:var(--muted);margin-top:.5em}
+
+/* ---------- details / solutions ---------- */
+details{border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);padding:0;margin:.7em 0;overflow:hidden}
+details[open]{background:var(--surface)}
+details > summary{
+  cursor:pointer;padding:.7em .9em;font-weight:700;color:var(--blue);
+  list-style:none;display:flex;align-items:center;gap:.5em;min-height:44px;
+}
+details > summary::-webkit-details-marker{display:none}
+details > summary:before{content:"▸";font-size:.9em;transition:transform .15s}
+details[open] > summary:before{transform:rotate(90deg)}
+details > summary:hover{background:var(--blue-soft)}
+details .dbody{padding:0 12px 12px}
+html[data-theme="dark"] details .dbody{background:var(--surface)}
+
+/* ---------- progress ---------- */
+.done{display:flex;align-items:center;gap:.6em;margin:.7em 0;padding:.5em .7em;border:1px dashed var(--line);border-radius:9px;font-size:.92rem;color:var(--ink-2);cursor:pointer}
+.done:hover{background:var(--surface-2)}
+.done input{width:20px;height:20px;accent-color:var(--accent);cursor:pointer;flex:none}
+.done:has(input:checked){border-style:solid;border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok-ink)}
+.progressbox{display:grid;gap:.5em;margin:.6em 0}
+.pbar{height:10px;background:var(--surface-2);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.pbar > i{display:block;height:100%;background:var(--accent);border-radius:20px;width:0;transition:width .25s}
+.pmeta{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--muted);flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.45em;background:var(--accent);color:var(--accent-ink);border:1px solid transparent;border-radius:9px;padding:.55em 1em;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;min-height:42px}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.blue{background:var(--blue);color:#fff}
+html[data-theme="dark"] .btn.blue{color:#06131c}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;margin:.9em 0;border:1px solid var(--line);border-radius:var(--radius-sm);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;background:var(--surface);font-size:.95rem}
+th,td{border-bottom:1px solid var(--line-2);border-inline-end:1px solid var(--line-2);padding:.55em .7em;text-align:start;vertical-align:top}
+th{background:var(--surface-2);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+th:last-child,td:last-child{border-inline-end:0}
+td code{white-space:nowrap}
+table.compact td,table.compact th{padding:.4em .55em;font-size:.9rem}
+
+/* ---------- TOC ---------- */
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:10px 14px;margin:0 0 14px;font-size:.92rem}
+.toc > b{display:block;font-size:.82rem;color:var(--muted);margin-bottom:.35em}
+.toc ol{margin:0;padding-inline-start:1.2em}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+
+/* ---------- page footer nav ---------- */
+.pagenav{display:flex;gap:10px;justify-content:space-between;align-items:stretch;margin:22px 0 8px;flex-wrap:wrap}
+.pagenav a{flex:1 1 200px;display:flex;flex-direction:column;gap:.15em;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.7em .9em;text-decoration:none;color:var(--ink)}
+.pagenav a:hover{background:var(--surface-2)}
+.pagenav .dir{font-size:.75rem;color:var(--muted)}
+.pagenav .ttl{font-weight:600;font-size:.95rem}
+.pagenav a.next{text-align:end}
+.totop{align-self:center;font-size:.85rem}
+
+/* ---------- search results page-ish list ---------- */
+.jump{scroll-margin-top:96px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,35%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:var(--shadow)}}
+
+/* ---------- exam timer ---------- */
+.timer{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:.6em .8em}
+.timer .clock{font:700 1.35rem/1 ui-monospace,Consolas,monospace;direction:ltr;font-variant-numeric:tabular-nums;color:var(--blue)}
+.timer.low .clock{color:var(--bad-ink)}
+.timer.done .clock{color:var(--bad-ink)}
+
+/* ---------- misc ---------- */
+.kv{display:grid;grid-template-columns:auto 1fr;gap:.35em .9em;font-size:.95rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap;margin:.5em 0}
+.chip{font-size:.82rem;border:1px solid var(--line);background:var(--surface);border-radius:20px;padding:.15em .65em;color:var(--ink-2)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- responsive ---------- */
+@media(max-width:1000px){
+  :root{--nav-w:230px}
+}
+@media(max-width:900px){
+  :root{--fs-body:1.03rem}
+  .shell{grid-template-columns:minmax(0,1fr);padding:10px;gap:0}
+  .menubtn{display:inline-flex}
+  .menubtn .mlabel{display:none}
+  .sidebar{
+    position:fixed;top:0;bottom:0;right:0;left:auto;width:min(86vw,320px);
+    max-height:none;z-index:70;border-radius:0;border-inline-end:0;border-inline-start:1px solid var(--line);
+    transform:translateX(105%);visibility:hidden;
+    transition:transform .2s ease,visibility .2s ease;overflow:auto;padding:10px
+  }
+  .shell .sidebar{display:block}
+  .sidebar.open{transform:none;visibility:visible;box-shadow:-12px 0 40px rgba(3,10,15,.35)}
+  .topbar-in{padding:6px 10px;gap:6px}
+  .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+  .brand b{font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .brand span{display:none}
+  .iconbtn{padding:.4em .55em;font-size:.88rem}
+  #themebtn .ttext{display:none}
+  .iconbtn .noprint{display:none}
+  .searchwrap{order:10;flex:1 1 100%;max-width:none;margin-top:2px}
+  .card{padding:13px 14px;border-radius:12px}
+  h3{font-size:1.1rem}
+  pre.code,pre.out{font-size:.85rem;border-radius:8px}
+  .pagenav a{flex:1 1 100%}
+}
+@media(max-width:420px){
+  .topbar-in{padding:6px 8px;gap:6px}
+  .iconbtn{padding:.45em .55em;font-size:.85rem}
+  .copybtn{font-size:.72rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface-2:#f4f6f8;--ink:#000;--ink-2:#222;--muted:#444;--line:#bbb;--line-2:#ddd;--code-bg:#f7f7f7;--code-ink:#111;--code-kw:#0b4f8a;--code-str:#1c6b2f;--code-num:#8a4b00;--code-com:#5d6b75;--code-pre:#6a2f8f}
+  @page{margin:14mm 12mm}
+  body{background:#fff;font-size:11pt;line-height:1.55}
+  .topbar,.sidebar,.searchwrap,.skip,.copybtn,.pagenav,.timer,.codebar,.menubtn,#results,.noprint{display:none!important}
+  .shell{display:block;padding:0;max-width:none}
+  section.page{display:block!important;margin:0 0 10mm}
+  .card{box-shadow:none;border:1px solid #bbb;break-inside:avoid;page-break-inside:avoid;margin:6mm 0}
+  details{border:1px solid #bbb;break-inside:avoid}
+  details > summary{color:#000;background:#f2f2f2}
+  pre.code,pre.out{border:1px solid #bbb;white-space:pre-wrap;word-break:break-word;font-size:9pt}
+  pre.code{background:#f7f7f7;color:#111}
+  .tbl{overflow:visible;border:0}
+  table{font-size:9.5pt}
+  th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .badge{border:1px solid #999;color:#000;background:#f2f2f2}
+  a{color:#000;text-decoration:none}
+  .pagehead h2{font-size:16pt}
+  html,:root{color-scheme:light}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  pre,tr,details{break-inside:avoid;page-break-inside:avoid}
+  td code,td{white-space:normal;word-break:break-word}
+  h2,h3,h4{break-after:avoid}
+  .toc{display:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <button id="menubtn" class="iconbtn menubtn" type="button" aria-controls="sidebar" aria-expanded="false"><span aria-hidden="true">☰</span><span class="mlabel">الصفحات</span></button>
+    <div class="brand"><b>مختبر حاسوب (2)</b><span>الميد الخميس 2026-12-17 · النطاق الرسمي لاب 1–6</span></div>
+    <form class="searchwrap" id="searchform" role="search">
+      <div class="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="search" type="search" placeholder="ابحث فكرة أو برنامجًا: switch، مضروب، cmath…" aria-label="ابحث في الموقع" autocomplete="off">
+        <kbd class="searchhint">/</kbd>
+      </div>
+      <div id="results" role="region" aria-label="نتائج البحث"></div>
+    </form>
+    <button id="themebtn" class="iconbtn" type="button" aria-pressed="false" title="الوضع الليلي"><span class="ticon" aria-hidden="true">☾</span><span class="ttext">ليلي</span></button>
+    <button class="iconbtn" type="button" data-print><span aria-hidden="true">🖨</span><span class="noprint">طباعة</span></button>
+  </div>
+</header>
+<div class="shell">
+<aside class="sidebar" id="sidebar" aria-label="صفحات الموقع">
+  <div class="sidebar-h"><span>الصفحات</span><span id="countdown" class="badge gray">—</span></div>
+  <a class="navlink" href="#home"><span class="nlabel">الخطة والمصادر</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#t1"><span class="nlabel">المتغيرات والأنواع</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#t2"><span class="nlabel">العمليات</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#t3"><span class="nlabel">الاختيار</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#t4"><span class="nlabel">الحلقات</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#t5"><span class="nlabel">الحلقات المتداخلة والرسم</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#t6"><span class="nlabel">الدوال</span><span class="ncount">—</span></a>
+  <div class="navsep" role="presentation"></div>
+  <a class="navlink" href="#comp"><span class="nlabel">برامج شاملة</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#errors"><span class="nlabel">أخطاء شائعة</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#exam"><span class="nlabel">الامتحان النهائي</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#prompt"><span class="nlabel">برومبت للوكيل</span><span class="ncount">—</span></a>
+  <a class="navlink" href="#coverage"><span class="nlabel">التغطية والمصادر</span><span class="ncount">—</span></a>
+  <div class="sidebar-foot">
+    <div style="flex:1 1 100%;display:grid;gap:6px">
+      <div class="pbar" aria-hidden="true"><i id="pbar-i"></i></div>
+      <div class="pmeta"><span id="ptext">…</span></div>
+    </div>
+    <button class="btn ghost" type="button" id="resetprogress" style="font-size:.8rem;padding:.35em .7em;min-height:34px">تصفير التتبع</button>
+  </div>
+</aside>
+<main id="main">
+<section class="page" id="home">
+<div class="pagehead">
+  <h2>خطة المادة والمصادر</h2>
+  <p class="crumb"><span class="badge">الميد الخميس 2026-12-17</span><span class="badge gray">56 برنامجًا ومثالًا، ناتجها من التشغيل</span></p>
+</div>
+<div class="card">
+  <h3>الميد</h3>
+  <dl class="kv">
+    <dt>الموعد</dt><dd>الخميس 2026-12-17، 9:30–10:30 صباحًا، مختبر تم12، شعبة 13.</dd>
+    <dt>النطاق الرسمي</dt><dd>ملفات اللاب 1 إلى 6: إنشاء المشروع، المتغيرات والأنواع، العمليات، الاختيار، الحلقات.</dd>
+    <dt>أوسع من الميد</dt><dd>الحلقات المتداخلة (ملف <code>Lab_C__6.pdf</code>) والدوال (ملف <code>Lab_C__8.pdf</code>) مضمّنتان هنا للتدريب الأوسع والفاينل، وموسومتان <span class="badge out">خارج الميد</span> في صفحتيهما.</dd>
+  </dl>
+  <p class="note">سبب وجود صفحتين خارج النطاق: ملفات اللاب الثمانية عندك تشمل التداخل والدوال، وتركها خارج الموقع كان سيترك مادة مقررة للفاينل بلا شرح. أما الميد فيغطي الملفات 1–6 فقط، والصفحتان موسومتان بوضوح حتى لا تخلط بينهما.</p>
+</div>
+<div class="card">
+  <h3>تقدمك</h3>
+  <div class="progressbox">
+    <div class="pmeta"><span id="homeprog">…</span><span class="tags">محفوظ في متصفحك على هذا الجهاز</span></div>
+    <div class="pbar" aria-hidden="true"><i id="homebar"></i></div>
+  </div>
+  <p class="tags">التقدم يُحسب من علامات «أنجزته بيدي وشغّلته» في صفحات المواضيع، ولكل صفحة عدّادها في قائمة الصفحات. زر التصفير في أسفل القائمة.</p>
+</div>
+<div class="card">
+  <h3>كيف تستعمل الموقع</h3>
+  <ol>
+    <li>اقرأ شرح الموضوع كاملًا، ثم ادرس «أمثلة الملف» سطرًا سطرًا: كل مثل يعرض الكود وناتجه الفعلي.</li>
+    <li>حلّ برامج التدريب بيدك في Visual Studio قبل فتح الحل. اكتب الناتج المتوقع على ورقة أولًا.</li>
+    <li>افتح «الحل الكامل والناتج المتوقع» وقارن. كل ناتج هنا جُمّع بـ g++ وشُغّل فعلًا، عدا برامج العشوائية فمخرجاتها تختلف بحسب المترجم.</li>
+    <li>علّم على «أنجزته» ليتابع تقدمك.</li>
+    <li>حلّ اختبارات نهاية الموضوع على ورقة، ثم راجع صفحة الأخطاء الشائعة.</li>
+    <li>اختم بالبرامج الشاملة الخمسة ثم الامتحان النهائي بمؤقته.</li>
+  </ol>
+  <h3>البحث والاختصارات</h3>
+  <p>زر البحث في الأعلى يبحث في عقول البرامج وأسمائها وفي نصوص الصفحات، ويفهم العربية بلا همزات ولا تشكيل. اضغط <code>/</code> لتنتقل إلى البحث، و<code>Enter</code> لفتح أول نتيجة، و<code>Esc</code> للإغلاق. والتنقل بين الصفحات بالسابق/التالي في أسفل كل صفحة.</p>
+</div>
+<div class="card">
+  <h3>خريطة المواضيع</h3>
+  <div class="tbl"><table>
+    <tr><th>الصفحة</th><th>المصدر</th><th>أمثلة من الملف</th><th>برامج تدريب</th><th>اختبارات</th></tr>
+    <tr><td><a href="#t1">المتغيرات والأنواع</a></td><td><code>Create_VS_2022_Project.pdf</code> + <code>Lab2C.pdf</code></td><td>2</td><td>4</td><td>6</td></tr>
+    <tr><td><a href="#t2">العمليات</a></td><td><code>Lab_3C.pdf</code></td><td>4</td><td>4</td><td>6</td></tr>
+    <tr><td><a href="#t3">الاختيار</a></td><td><code>Lab4C.pdf</code></td><td>5</td><td>4</td><td>6</td></tr>
+    <tr><td><a href="#t4">الحلقات</a></td><td><code>Lab5_C.pdf</code></td><td>4</td><td>4</td><td>6</td></tr>
+    <tr><td><a href="#t5">الحلقات المتداخلة والرسم</a></td><td><code>Lab_C__6.pdf</code> <span class="badge out">خارج الميد</span></td><td>2</td><td>4</td><td>6</td></tr>
+    <tr><td><a href="#t6">الدوال</a></td><td><code>Lab_C__8.pdf</code> <span class="badge out">خارج الميد</span></td><td>4</td><td>5</td><td>6</td></tr>
+    <tr><td><a href="#comp">برامج شاملة</a></td><td>كل الأفكار معًا</td><td>—</td><td>5</td><td>—</td></tr>
+    <tr><td><a href="#exam">امتحان نهائي</a></td><td>5 أسئلة × 20 علامة</td><td>—</td><td>5</td><td>—</td></tr>
+  </table></div>
+  <p>المجموع: 35 برنامج تدريب (20 في المواضيع الخمسة + 5 في الدوال + 5 شاملة + 5 أسئلة امتحان) و21 مثالًا منقولة من الملفات بناتجها، أي 56 كتلة برمجية، و36 سؤال اختبار. كل ناتج محسوب بالتشغيل، عدا خمسة برامج عشوائية شُرح سبب اختلاف مخرجاتها في موضعها.</p>
+</div>
+<div class="card">
+  <h3>خطة الأيام الثلاثة</h3>
+  <div class="tbl"><table>
+    <tr><th>اليوم</th><th>المهمة</th></tr>
+    <tr><td>الأحد–الاثنين 14–15</td><td>المتغيرات والعمليات والاختيار: الشرح + أمثلة الملف + برامج التدريب + الاختبارات.</td></tr>
+    <tr><td>الثلاثاء–الأربعاء 16</td><td>الحلقات، ثم الحلقات المتداخلة، ثم البرامج الشاملة، ثم الامتحان النهائي بمؤقته.</td></tr>
+    <tr><td>الخميس 17</td><td>مراجعة خفيفة فقط: صفحة الأخطاء الشائعة وجدول أولوية العمليات. الميد 9:30 صباحًا.</td></tr>
+  </table></div>
+  <p class="tip">إن ضاق الوقت: أولوية الميد هي الحلقات والاختيار والعمليات وقراءة الإدخال. صفحتا التداخل والدوال للفاينل، فلا تبدأ بهما.</p>
+</div>
+<div class="card">
+  <h3>المصادر والاستبعادات</h3>
+  <div class="tbl"><table>
+    <tr><th>الملف</th><th>محتواه</th><th>موضعه</th></tr>
+    <tr><td><code>Create_VS_2022_Project.pdf</code></td><td>خطوات إنشاء مشروع C++ في Visual Studio 2022 والترجمة والتشغيل</td><td>صفحة المتغيرات</td></tr>
+    <tr><td><code>Lab2C.pdf</code></td><td>Variables and Types</td><td>صفحة المتغيرات</td></tr>
+    <tr><td><code>Lab_3C.pdf</code></td><td>C++ Operators</td><td>صفحة العمليات</td></tr>
+    <tr><td><code>Lab4C.pdf</code></td><td>Selection statements</td><td>صفحة الاختيار</td></tr>
+    <tr><td><code>Lab5_C.pdf</code></td><td>Loops</td><td>صفحة الحلقات</td></tr>
+    <tr><td><code>Lab_6.pdf</code></td><td>نسخة مصوّرة بلا نص قابل للاستخراج</td><td>مذكور في الاستبعادات</td></tr>
+    <tr><td><code>Lab_C__6.pdf</code></td><td>مكتوب داخله «Lab (6)» لكنه الحلقات المتداخلة</td><td>صفحة المتداخلة</td></tr>
+    <tr><td><code>Lab_C__8.pdf</code></td><td>Function – Part 1</td><td>صفحة الدوال</td></tr>
+  </table></div>
+  <p class="tags">جدول التغطية الكامل بالتغطية فكرة فكرة في <a href="#coverage">صفحة التغطية</a>.</p>
+</div>
+</section>
+<section class="page" id="t1">
+<h2>لاب 1-2: إنشاء المشروع، المتغيرات والأنواع</h2>
+<p><span class="badge">داخل نطاق الميد</span> المصدر: Lab 1 إنشاء مشروع Visual Studio 2022 + Lab 2 Variables and Types.</p>
+<div class="card"><h3>لاب 1: إنشاء مشروع C++ في Visual Studio 2022</h3>
+<ol><li>افتح Visual Studio 2022 واختر Create a new project.</li>
+<li>اختر اللغة C++ والمنصة Windows وكل أنواع المشاريع.</li>
+<li>اختر قالب Empty Project ثم Next، واكتب اسم المشروع ومكانه ثم Create.</li>
+<li>من Solution Explorer: انقر بزر الفأرة الأيمن على Source Files ثم Add ثم New Item.</li>
+<li>اختر C++ File (.cpp) وسمِّ الملف ثم Add.</li>
+<li>اكتب الكود، ثم للتجميع Build ثم Compile (Ctrl+F7)، وللتشغيل Debug ثم Start Without Debugging (Ctrl+F5).</li></ol>
+<h3>هيكل أي برنامج</h3>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    // your code here
+    return 0;
+}</code></pre>
+<p><code>#include &lt;iostream&gt;</code> يجلب أدوات الإدخال والإخراج، و<code>using namespace std;</code> يتيح كتابة cout وcin دون std::، و<code>main</code> نقطة بداية التنفيذ، و<code>return 0;</code> تعني انتهاءً ناجحًا.</p>
+<h3>الأنواع الأساسية</h3>
+<table><tr><th>النوع</th><th>الكلمة</th><th>الوصف</th><th>مثال</th></tr>
+<tr><td>عدد صحيح</td><td><code>int</code></td><td>أعداد صحيحة بلا كسور</td><td><code>int age = 18;</code></td></tr>
+<tr><td>عشري مضاعف الدقة</td><td><code>double</code></td><td>أعداد بكسور، الدقة الأعلى، وهو اختيارك الافتراضي للكسور</td><td><code>double gpa = 3.5;</code></td></tr>
+<tr><td>عشري مفرد الدقة</td><td><code>float</code></td><td>كسور بدقة أقل</td><td><code>float x = 5.9;</code></td></tr>
+<tr><td>حرف واحد</td><td><code>char</code></td><td>حرف أو رقم أو علامة واحدة، بين علامتي تنصيص مفردتين</td><td><code>char grade = 'A';</code></td></tr>
+<tr><td>منطقي</td><td><code>bool</code></td><td>true أو false، ويُطبع 1 أو 0</td><td><code>bool ok = true;</code></td></tr>
+<tr><td>نص</td><td><code>string</code></td><td>كلمة أو نص (من برامج التحضير لقراءة الاسم)</td><td><code>string name = "Omar";</code></td></tr></table>
+<p class="note"><code>string</code> ليست من أنواع ملف اللاب، لكنها مستعملة في برامج التحضير لقراءة اسم الطالب. لو استعملتها أضف <code>#include &lt;string&gt;</code> في الأعلى. ملف اللاب لا يستعملها، ولا تسأل عنها في الميد.</p>
+<h3>التعريف والتهيئة وأسماء المتغيرات</h3>
+<p>المتغير حاوية لقيمة. التعريف: <code>type name;</code> مثل <code>int population;</code> و<code>double distance;</code>. ويمكن تعريف عدة متغيرات من نفس النوع بفواصل: <code>int age, children, cars;</code> أو مع تهيئة: <code>int a = 5, b = 6, c = 50;</code>.</p>
+<p class="warn">بعد التعريف دون تهيئة تكون القيمة غير معروفة (undefined). هيّئ دائمًا قبل الاستعمال، خصوصًا متغيرات الجمع والعدّ.</p>
+<p>اسم المتغير (identifier) يبدأ بحرف أو _، ويحتوي حروفًا وأرقامًا و_، ولا يكون كلمة محجوزة مثل int أو return، والحروف الكبيرة والصغيرة مختلفة: <code>sum</code> غير <code>Sum</code>.</p>
+<h3>الإدخال والإخراج</h3>
+<p><code>cout &lt;&lt;</code> تطبع على الشاشة، و<code>cin &gt;&gt;</code> تقرأ من لوحة المفاتيح. لاحظ اتجاه الأسهم: الإخراج نحو الشاشة، والإدخال نحو المتغير. <code>endl</code> سطر جديد. النص الثابت بين علامتي تنصيص مزدوجتين <code>"Enter a number: "</code>، والحرف المفرد بين مفردتين <code>'A'</code>.</p>
+<h3>التعليقات</h3>
+<p><code>//</code> تعليق سطر واحد، و<code>/* ... */</code> تعليق عدة أسطر. التعليقات لا تُنفَّذ.</p>
+</div>
+<h3>أمثلة عملية من الملف</h3><article class="card worked" data-title="مثال الملف: تعريف وتهيئة كل الأنواع"><h4>مثال الملف: تعريف وتهيئة كل الأنواع</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int myNum = 5;
+    double myDoubleNum = 9.98;
+    float myFloatNum = 5.9;
+    char myLetter = &#x27;D&#x27;;
+    bool myBoolean = true;
+    cout &lt;&lt; &quot;myNum = &quot; &lt;&lt; myNum &lt;&lt; endl;
+    cout &lt;&lt; &quot;myDoubleNum = &quot; &lt;&lt; myDoubleNum &lt;&lt; endl;
+    cout &lt;&lt; &quot;myFloatNum = &quot; &lt;&lt; myFloatNum &lt;&lt; endl;
+    cout &lt;&lt; &quot;myLetter = &quot; &lt;&lt; myLetter &lt;&lt; endl;
+    cout &lt;&lt; &quot;myBoolean = &quot; &lt;&lt; myBoolean &lt;&lt; endl;
+    int x = 5, y = 6;
+    int sum = x + y;
+    cout &lt;&lt; "sum = " &lt;&lt; sum &lt;&lt; endl;
+    int a = 5, b = 6, c = 50;
+    cout &lt;&lt; a + b + c &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">myNum = 5
+myDoubleNum = 9.98
+myFloatNum = 5.9
+myLetter = D
+myBoolean = 1
+sum = 11
+61</pre></div></div>
+<p class="note">bool بقيمة true يُطبع 1. وتعريف عدة متغيرات من نفس النوع بفواصل. ولاحظ أن <code>sum = x + y</code> يجمع قيمتين في متغير ثالث قبل الطباعة، ثم يجمع السطر الأخير ثلاثة متغيرات مباشرة داخل cout.</p></article><article class="card worked" data-title="مثال الملف: إدخال عددين وجمعهما"><h4>مثال الملف: إدخال عددين وجمعهما</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int x, y, sum;
+    cout &lt;&lt; &quot;Enter X: &quot;;
+    cin &gt;&gt; x;
+    cout &lt;&lt; &quot;Enter Y: &quot;;
+    cin &gt;&gt; y;
+    sum = x + y;
+    cout &lt;&lt; &quot;Sum is: &quot; &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4 6</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter X: Enter Y: Sum is: 10</pre></div></div>
+<p class="note">cin &gt;&gt; تأخذ من لوحة المفاتيح، وcout &lt;&lt; تطبع على الشاشة. الاتجاهان متعاكسان.</p></article>
+<h3>برامج التدريب</h3><article class="card prog" data-tags="أنواع، cin/cout، string، char، bool" data-title="برنامج 1: بيانات طالب كاملة" id="t1p1">
+<h4>برنامج 1: بيانات طالب كاملة</h4>
+<p class="tags">الأفكار: أنواع، cin/cout، string، char، bool</p>
+<p>اقرأ الاسم الأول والعمر والمعدل وحرف التقدير وهل الطالب ناجح (1/0)، واطبعها في أسطر واضحة.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t1p1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string name; int age; double gpa; char grade; bool passed;
+    cout &lt;&lt; &quot;Enter name age gpa grade passed: &quot;;
+    cin &gt;&gt; name &gt;&gt; age &gt;&gt; gpa &gt;&gt; grade &gt;&gt; passed;
+    cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; &quot;Age: &quot; &lt;&lt; age &lt;&lt; endl;
+    cout &lt;&lt; &quot;GPA: &quot; &lt;&lt; gpa &lt;&lt; endl;
+    cout &lt;&lt; &quot;Grade: &quot; &lt;&lt; grade &lt;&lt; endl;
+    cout &lt;&lt; &quot;Passed: &quot; &lt;&lt; passed &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">Omar 18 3.5 A 1</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter name age gpa grade passed: Name: Omar
+Age: 18
+GPA: 3.5
+Grade: A
+Passed: 1</pre></div></div>
+<p class="note">المعدل double لا int حتى لا تضيع الكسرة، والحرف char بين علامتي تنصيص مفردتين، وbool يطبع 1 أو 0.</p>
+</details></article><article class="card prog" data-tags="double، تهيئة، عمليات، تعليقات" data-title="برنامج 2: مساحة ومحيط مستطيل" id="t1p2">
+<h4>برنامج 2: مساحة ومحيط مستطيل</h4>
+<p class="tags">الأفكار: double، تهيئة، عمليات، تعليقات</p>
+<p>اقرأ الطول والعرض كعددين عشريين، واحسب المساحة والمحيط واطبعهما.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t1p2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double length, width;
+    cout &lt;&lt; &quot;Enter length and width: &quot;;
+    cin &gt;&gt; length &gt;&gt; width;
+    /* area and perimeter
+       both come from the same two inputs */
+    double area = length * width;
+    double perimeter = 2 * (length + width);
+    cout &lt;&lt; &quot;Area = &quot; &lt;&lt; area &lt;&lt; endl;
+    cout &lt;&lt; &quot;Perimeter = &quot; &lt;&lt; perimeter &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4.5 2</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter length and width: Area = 9
+Perimeter = 13</pre></div></div>
+<p class="note">الأقواس في المحيط ضرورية: بدونها يُحسب الضرب قبل الجمع.</p>
+</details></article><article class="card prog" data-tags="متغير مؤقت، إسناد، تعريف متعدد" data-title="برنامج 3: تبديل قيمتين" id="t1p3">
+<h4>برنامج 3: تبديل قيمتين</h4>
+<p class="tags">الأفكار: متغير مؤقت، إسناد، تعريف متعدد</p>
+<p>اقرأ عددين صحيحين وبادِل قيمتيهما بمتغير مؤقت ثم اطبعهما.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t1p3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a, b, temp;
+    cout &lt;&lt; &quot;Enter a and b: &quot;;
+    cin &gt;&gt; a &gt;&gt; b;
+    temp = a;
+    a = b;
+    b = temp;
+    cout &lt;&lt; &quot;a = &quot; &lt;&lt; a &lt;&lt; endl;
+    cout &lt;&lt; &quot;b = &quot; &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">3 9</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter a and b: a = 9
+b = 3</pre></div></div>
+<p class="note">بدون temp تضيع قيمة a عند أول إسناد.</p>
+</details></article><article class="card prog" data-tags="int، قسمة صحيحة، باقي %" data-title="برنامج 4: تحويل الثواني إلى ساعات ودقائق وثوانٍ" id="t1p4">
+<h4>برنامج 4: تحويل الثواني إلى ساعات ودقائق وثوانٍ</h4>
+<p class="tags">الأفكار: int، قسمة صحيحة، باقي %</p>
+<p>اقرأ عدد الثواني وحوّله إلى ساعات ودقائق وثوانٍ متبقية.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t1p4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int total;
+    cout &lt;&lt; &quot;Enter seconds: &quot;;
+    cin &gt;&gt; total;
+    int hours = total / 3600;
+    int minutes = (total % 3600) / 60;
+    int seconds = total % 60;
+    cout &lt;&lt; hours &lt;&lt; &quot; h &quot; &lt;&lt; minutes &lt;&lt; &quot; m &quot; &lt;&lt; seconds &lt;&lt; &quot; s&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">3661</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter seconds: 1 h 1 m 1 s</pre></div></div>
+<p class="note">القسمة الصحيحة تقصّ الكسر فتعطي الساعات الكاملة، و% تعطي الباقي.</p>
+</details></article>
+<h3>اختبارات نهاية الموضوع</h3><p>حلّها على ورقة أولًا، ثم افتح الإجابة وقارن. كل اختبار يغطي فكرة أو فكرتين.</p><article class="card test"><h4>اختبار 1</h4><p>ما ناتج: <code>int x = 5; double y = 2; cout &lt;&lt; x / 2 &lt;&lt; " " &lt;&lt; x / y;</code>؟</p><details><summary>الإجابة</summary><p><code>2 2.5</code> لأن x/2 قسمة صحيحة، وx/y فيها double فالناتج عشري.</p></details></article><article class="card test"><h4>اختبار 2</h4><p>صح أم خطأ: <code>char c = "A";</code> ولماذا؟</p><details><summary>الإجابة</summary><p>خطأ. الحرف المفرد بعلامتي تنصيص مفردتين: <code>char c = 'A';</code> والمزدوجتان للنص string.</p></details></article><article class="card test"><h4>اختبار 3</h4><p>ما قيمة متغير عُرّف بـ <code>int total;</code> ثم طُبع مباشرة؟</p><details><summary>الإجابة</summary><p>قيمة غير معروفة (undefined). يجب التهيئة: <code>int total = 0;</code>.</p></details></article><article class="card test"><h4>اختبار 4</h4><p>اكتب سطرًا يقرأ عمرًا ومعدلًا في متغيرين مناسبين.</p><details><summary>الإجابة</summary><p><code>int age; double gpa; cin &gt;&gt; age &gt;&gt; gpa;</code></p></details></article><article class="card test"><h4>اختبار 5</h4><p>ما ناتج طباعة <code>bool b = false; cout &lt;&lt; b;</code>؟</p><details><summary>الإجابة</summary><p>يطبع 0.</p></details></article><article class="card test"><h4>اختبار 6</h4><p>أي أسماء صالحة: 2ndMark ، my_mark ، int ، Mark2؟</p><details><summary>الإجابة</summary><p>my_mark وMark2 فقط. الاسم لا يبدأ برقم ولا يكون كلمة محجوزة.</p></details></article>
+</section><section class="page" id="t2">
+<h2>لاب 3: العمليات Operators</h2>
+<p><span class="badge">داخل نطاق الميد</span> المصدر: Lab 3 C++ Operators.</p>
+<div class="card">
+<h3>الإسناد =</h3><p>يُحسب التعبير يمينًا ثم تُسند قيمته للمتغير يسارًا: <code>int a = 10;</code> و<code>double distance = 3.35;</code>. الإسناد ليس مقارنة، والمتغير يسارًا فقط.</p>
+<h3>الحسابية + - * / %</h3>
+<table><tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td><code>+ - *</code></td><td>جمع طرح ضرب</td><td><code>7+2=9</code></td></tr>
+<tr><td><code>/</code></td><td>قسمة: صحيحة إن كان الطرفان int فتُقصّ الكسرة</td><td><code>7/2=3</code> و<code>7.0/2=3.5</code></td></tr>
+<tr><td><code>%</code></td><td>باقي القسمة، للأعداد الصحيحة فقط</td><td><code>7%2=1</code></td></tr></table>
+<p>استعمالات % الأساسية: زوجي/فردي (<code>n%2</code>)، آخر رقم (<code>n%10</code>)، القابلية للقسمة (<code>n%3==0</code>).</p>
+<h3>الزيادة والنقصان ++ --</h3>
+<p>قبلية <code>++x</code>: زد ثم استعمل. بعدية <code>x++</code>: استعمل ثم زد. وكذلك <code>--x</code> و<code>x--</code>.</p>
+<h3>المقارنة</h3>
+<p><code>== != &gt; &lt; &gt;= &lt;=</code> تقارن قيمتين ونتيجتها true تُطبع 1 أو false تُطبع 0. الحرف يقارن بقيمته الرقمية: 'a' تساوي 97.</p>
+<h3>المنطقية && || !</h3>
+<table><tr><th>العملية</th><th>تكون صحيحة عندما</th></tr>
+<tr><td><code>&&</code> AND</td><td>الطرفان صحيحان معًا</td></tr>
+<tr><td><code>||</code> OR</td><td>أحد الطرفين صحيح على الأقل</td></tr>
+<tr><td><code>!</code> NOT</td><td>تعكس القيمة: !true = false</td></tr></table>
+<h3>جداول الصدق</h3>
+<div class="tbl"><table class="compact"><tr><th>a</th><th>b</th><th><code>a &amp;&amp; b</code></th><th><code>a || b</code></th><th><code>!a</code></th></tr>
+<tr><td>true (1)</td><td>true (1)</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>true (1)</td><td>false (0)</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>false (0)</td><td>true (1)</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>false (0)</td><td>false (0)</td><td>0</td><td>0</td><td>1</td></tr></table></div>
+<p>الحفظ السريع: <code>&amp;&amp;</code> تحتاج الطرفين، <code>||</code> يكفيها طرف، و<code>!</code> تعكس طرفًا واحدًا. والقيم غير الصفرية تُعدّ صحيحة، فـ<code>if (5)</code> صحيحة و<code>if (0)</code> خاطئة.</p>
+<h3>الإسناد المركّب</h3><p><code>x += 5</code> تعني x = x + 5، وكذلك -= و*= و/= و%=.</p>
+<h3>أولوية العمليات (من الأعلى)</h3>
+<div class="tbl"><table class="compact"><tr><th>العمليات (تنازليًا)</th><th>الترابط</th><th>مثال سريع</th></tr>
+<tr><td>الأقواس ()</td><td>يسار ← يمين</td><td><code>(2+3)*4 = 20</code></td></tr>
+<tr><td>++ -- البعدية</td><td>يسار ← يمين</td><td><code>x++</code></td></tr>
+<tr><td>++ -- القبلية</td><td>يمين ← يسار</td><td><code>++x</code></td></tr>
+<tr><td>* / %</td><td>يسار ← يمين</td><td><code>6*3 = 18</code>، <code>5/2 = 2</code></td></tr>
+<tr><td>+ -</td><td>يسار ← يمين</td><td><code>19+2 = 21</code></td></tr>
+<tr><td>المقارنة &lt; &lt;= &gt; &gt;=</td><td>يسار ← يمين</td><td><code>a &lt; b</code></td></tr>
+<tr><td>المساواة == !=</td><td>يسار ← يمين</td><td><code>a == b</code></td></tr>
+<tr><td>المنطقي &amp;&amp;</td><td>يسار ← يمين</td><td><code>a&gt;0 &amp;&amp; b&gt;0</code></td></tr>
+<tr><td>المنطقي ||</td><td>يسار ← يمين</td><td><code>a&gt;0 || b&gt;0</code></td></tr>
+<tr><td>الإسناد = += -= *= /= %=</td><td>يمين ← يسار</td><td><code>x = y = 5</code></td></tr>
+</table></div>
+<p>لاحظ الترابط: <code>x = y = 5</code> يُنفَّذ من اليمين، و<code>a - b - c</code> من اليسار. والمنطقي <code>&amp;&amp;</code> أقوى من <code>||</code>، فـ<code>a || b &amp;&amp; c</code> تعني <code>a || (b &amp;&amp; c)</code>؛ اكتب الأقواس إن شككت.</p>
+<p>مثال الملف: <code>19 + (5/2) + 4%2 - 6*3</code> = 19 + 2 + 0 - 18 = <b>3</b>.</p>
+</div>
+<h3>أمثلة عملية من الملف</h3><article class="card worked" data-title="مثال الملف 2: ثماني مقارنات وحرف"><h4>مثال الملف 2: ثماني مقارنات وحرف</h4>
+<pre class="code" dir="ltr"><code>#include&lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int A = 57, B = 57;
+    char C = &#x27;a&#x27;;
+    cout &lt;&lt; &quot;(A&lt;57)=&quot; &lt;&lt; (A &lt; 57) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A&lt;90)=&quot; &lt;&lt; (A &lt; 90) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A&lt;=57)=&quot; &lt;&lt; (A &lt;= 57) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A&gt;B)=&quot; &lt;&lt; (A &gt; B) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A&gt;=B)=&quot; &lt;&lt; (A &gt;= B) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A==B)=&quot; &lt;&lt; (A == B) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A!=B)=&quot; &lt;&lt; (A != B) &lt;&lt; endl;
+    cout &lt;&lt; &quot;(A==C)=&quot; &lt;&lt; (A == C) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">(A&lt;57)=0
+(A&lt;90)=1
+(A&lt;=57)=1
+(A&gt;B)=0
+(A&gt;=B)=1
+(A==B)=1
+(A!=B)=0
+(A==C)=0</pre></div></div>
+<p class="note">هذا مثال الملف كاملًا بثماني مقارنات. A=B=57 فالتساوي يعطي 1، وA<57 وA>B يعطيان 0. و&#x27;a&#x27; قيمتها الرقمية 97، فمقارنتها بـ 57 تعطي 0.</p></article><article class="card worked" data-title="مثال الملف: منطق &amp;amp;&amp;amp; و || و !"><h4>مثال الملف: منطق &amp;&amp; و || و !</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a = 10;
+    cout &lt;&lt; ((a &lt; 100) &amp;&amp; (a % 2 == 0)) &lt;&lt; endl;
+    cout &lt;&lt; ((a &lt; 10) || (a % 2 == 0)) &lt;&lt; endl;
+    cout &lt;&lt; (!(a % 2 == 0)) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">1
+1
+0</pre></div></div>
+<p class="note">&amp;&amp; تحتاج الطرفين صحيحين، و|| يكفيها طرف واحد، و! تعكس.</p></article>
+<article class="card worked" data-title="مثال الملف 1: العمليات والزيادة والنقصان كاملة"><h4>مثال الملف 1: العمليات والزيادة والنقصان كاملة</h4>
+<pre class="code" dir="ltr"><code>#include&lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int x, y;
+    cout &lt;&lt; &quot;Enter Two Integers:&quot;;
+    cin &gt;&gt; x &gt;&gt; y;
+    cout &lt;&lt; &quot;The Integers are:&quot; &lt;&lt; x &lt;&lt; &quot; and &quot; &lt;&lt; y &lt;&lt; endl;
+    cout &lt;&lt; &quot;The sum is= &quot; &lt;&lt; (x + y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;The difference is= &quot; &lt;&lt; (x - y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;The product is= &quot; &lt;&lt; (x * y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;The division is=&quot; &lt;&lt; (x / y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;The modulus is=&quot; &lt;&lt; (x % y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;The equation is=&quot; &lt;&lt; ((x + y) / 3) &lt;&lt; endl;
+    cout &lt;&lt; &quot;x++=&quot; &lt;&lt; x++ &lt;&lt; endl;
+    cout &lt;&lt; &quot;++x=&quot; &lt;&lt; ++x &lt;&lt; endl;
+    cout &lt;&lt; &quot;--x=&quot; &lt;&lt; --x &lt;&lt; endl;
+    cout &lt;&lt; &quot;x--=&quot; &lt;&lt; x-- &lt;&lt; endl;
+    cout &lt;&lt; &quot;x=&quot; &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">7 2</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter Two Integers:The Integers are:7 and 2
+The sum is= 9
+The difference is= 5
+The product is= 14
+The division is=3
+The modulus is=1
+The equation is=3
+x++=7
+++x=9
+--x=8
+x--=8
+x=7</pre></div></div>
+<p class="note">تابع x سطرًا سطرًا: 7 ثم x++ تطبع 7 وتصبح 8، ثم ++x تزيد أولًا فتطبع 9، ثم --x تطبع 8، ثم x-- تطبع 8 وتصبح 7، فينتهي x=7. وانتبه: ملف اللاب يقطع سطر نص <code>"The difference is= "</code> على سطرين داخل علامتي التنصيص، وهذا خطأ في الملف نفسه لو نقلته حرفيًا؛ الصيغة هنا صحيحة.</p></article><article class="card worked" data-title="مثال الملف 4: تفكيك 19 + (5/2) + 4%2 - 6*3 خطوة بخطوة"><h4>مثال الملف 4: تفكيك 19 + (5/2) + 4%2 - 6*3 خطوة بخطوة</h4>
+<pre class="code" dir="ltr"><code>#include&lt;iostream&gt;
+using namespace std;
+int main()
+{
+    cout &lt;&lt; 19 + (5 / 2) + 4 % 2 - 6 * 3 &lt;&lt; endl;
+    cout &lt;&lt; &quot;19 + (5 / 2) + 4 % 2 - 6 * 3&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;19 + 2 + 4 % 2 - 6 * 3&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;19 + 2 + 0 - 6 * 3&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;19 + 2 + 0 - 18&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;21 + 0 - 18&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;21 - 18&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;(Answer)= 3&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">3
+19 + (5 / 2) + 4 % 2 - 6 * 3
+19 + 2 + 4 % 2 - 6 * 3
+19 + 2 + 0 - 6 * 3
+19 + 2 + 0 - 18
+21 + 0 - 18
+21 - 18
+(Answer)= 3</pre></div></div>
+<p class="note">طريقة الملف في الشرح: يطبع التعبير ثم يستبدل عملية بعملية حسب الأولوية. الأقواس أولًا فتكون 5/2=2، ثم % و* فيكون 4%2=0 و6*3=18، وأخيرًا الجمع والطرح من اليسار.</p></article><h3>برامج التدريب</h3><article class="card prog" data-tags="حسابية، قسمة صحيحة، %، تحويل نوع" data-title="برنامج 1: العمليات الخمس وقسمة double" id="t2p1">
+<h4>برنامج 1: العمليات الخمس وقسمة double</h4>
+<p class="tags">الأفكار: حسابية، قسمة صحيحة، %، تحويل نوع</p>
+<p>اقرأ عددين صحيحين واطبع الجمع والطرح والضرب والقسمة الصحيحة والباقي، ثم القسمة الحقيقية.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t2p1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int x, y;
+    cout &lt;&lt; &quot;Enter two integers: &quot;;
+    cin &gt;&gt; x &gt;&gt; y;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; x + y &lt;&lt; endl;
+    cout &lt;&lt; &quot;Difference = &quot; &lt;&lt; x - y &lt;&lt; endl;
+    cout &lt;&lt; &quot;Product = &quot; &lt;&lt; x * y &lt;&lt; endl;
+    cout &lt;&lt; &quot;Division = &quot; &lt;&lt; x / y &lt;&lt; endl;
+    cout &lt;&lt; &quot;Modulus = &quot; &lt;&lt; x % y &lt;&lt; endl;
+    cout &lt;&lt; &quot;Real division = &quot; &lt;&lt; (double)x / y &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">7 2</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter two integers: Sum = 9
+Difference = 5
+Product = 14
+Division = 3
+Modulus = 1
+Real division = 3.5</pre></div></div>
+<p class="note">7/2 تساوي 3 لأن الطرفين int، وتحويل أحدهما إلى double يجعلها 3.5. و% تعمل على الأعداد الصحيحة فقط.</p>
+</details></article><article class="card prog" data-tags="++x، x++، +=، *=، ترتيب التنفيذ" data-title="برنامج 2: قبل الزيادة وبعدها والإسناد المركّب" id="t2p2">
+<h4>برنامج 2: قبل الزيادة وبعدها والإسناد المركّب</h4>
+<p class="tags">الأفكار: ++x، x++، +=، *=</p>
+<p>ابدأ بـ x=5 واطبع x++ ثم ++x ثم x، ثم طبّق x+=5 و x*=2 واطبع بعد كل خطوة.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t2p2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int x = 5;
+    cout &lt;&lt; x++ &lt;&lt; endl;
+    cout &lt;&lt; ++x &lt;&lt; endl;
+    cout &lt;&lt; x &lt;&lt; endl;
+    x += 5;
+    cout &lt;&lt; x &lt;&lt; endl;
+    x *= 2;
+    cout &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">5
+7
+7
+12
+24</pre></div></div>
+<p class="note">x++ تستخدم القيمة ثم تزيد: تطبع 5 وتصبح x=6. ثم ++x تزيد أولًا فتطبع 7.</p>
+</details></article><article class="card prog" data-tags="مقارنة، &amp;amp;&amp;amp;، ||، !، bool يطبع 1/0" data-title="برنامج 3: مقارنات ومنطق: داخل المجال؟" id="t2p3">
+<h4>برنامج 3: مقارنات ومنطق: داخل المجال؟</h4>
+<p class="tags">الأفكار: مقارنة، &amp;&amp;، ||، !، bool يطبع 1/0</p>
+<p>اقرأ عمرًا وعلامة، واطبع نتيجة: العمر بين 18 و25، والعلامة ناجحة (60 فأكثر)، وكلاهما، وأحدهما، ونفي النجاح.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t2p3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int age, mark;
+    cout &lt;&lt; &quot;Enter age and mark: &quot;;
+    cin &gt;&gt; age &gt;&gt; mark;
+    bool inRange = (age &gt;= 18 &amp;&amp; age &lt;= 25);
+    bool passed = (mark &gt;= 60);
+    cout &lt;&lt; &quot;In range: &quot; &lt;&lt; inRange &lt;&lt; endl;
+    cout &lt;&lt; &quot;Passed: &quot; &lt;&lt; passed &lt;&lt; endl;
+    cout &lt;&lt; &quot;Both: &quot; &lt;&lt; (inRange &amp;&amp; passed) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Either: &quot; &lt;&lt; (inRange || passed) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Not passed: &quot; &lt;&lt; (!passed) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">20 55</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter age and mark: In range: 1
+Passed: 0
+Both: 0
+Either: 1
+Not passed: 1</pre></div></div>
+<p class="note">نتيجة المقارنة true تُطبع 1 وfalse تُطبع 0.</p>
+</details></article><article class="card prog" data-tags="أولوية، أقواس، %، قسمة صحيحة" data-title="برنامج 4: أولوية العمليات في فاتورة" id="t2p4">
+<h4>برنامج 4: أولوية العمليات في فاتورة</h4>
+<p class="tags">الأفكار: أولوية، أقواس، %، قسمة صحيحة</p>
+<p>احسب واطبع قيمة التعبير 19 + (5/2) + 4%2 - 6*3، ثم فاتورة: 3 أصناف بسعر 10 وخصم 5 بالمئة وضريبة 2.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t2p4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    cout &lt;&lt; 19 + (5 / 2) + 4 % 2 - 6 * 3 &lt;&lt; endl;
+    double total = 3 * 10;
+    total = total - total * 5 / 100 + 2;
+    cout &lt;&lt; &quot;Total = &quot; &lt;&lt; total &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">3
+Total = 30.5</pre></div></div>
+<p class="note">الأقواس أولًا، ثم * / %، ثم + -. 5/2=2 و4%2=0 و6*3=18 فيكون الناتج 3.</p>
+</details></article>
+<h3>اختبارات نهاية الموضوع</h3><p>حلّها على ورقة أولًا، ثم افتح الإجابة وقارن. كل اختبار يغطي فكرة أو فكرتين.</p><article class="card test"><h4>اختبار 1</h4><p>تتبّع: <code>int x=5; cout&lt;&lt;x++&lt;&lt;endl; cout&lt;&lt;++x&lt;&lt;endl; cout&lt;&lt;x;</code></p><details><summary>الإجابة</summary><p>يطبع 5 ثم 7 ثم 7.</p></details></article><article class="card test"><h4>اختبار 2</h4><p>ما ناتج <code>cout &lt;&lt; 7/2 &lt;&lt; " " &lt;&lt; 7.0/2 &lt;&lt; " " &lt;&lt; 7%2;</code>؟</p><details><summary>الإجابة</summary><p><code>3 3.5 1</code>.</p></details></article><article class="card test"><h4>اختبار 3</h4><p>ما قيمة <code>19 + (5/2) + 4%2 - 6*3</code>؟</p><details><summary>الإجابة</summary><p>3. الأقواس ثم الضرب والباقي ثم الجمع والطرح.</p></details></article><article class="card test"><h4>اختبار 4</h4><p>تتبّع: <code>int a=10; cout&lt;&lt;((a&lt;100)&amp;&amp;(a%2==0))&lt;&lt;((a&lt;10)||(a%2==0))&lt;&lt;(!(a%2==0));</code></p><details><summary>الإجابة</summary><p>يطبع 110.</p></details></article><article class="card test"><h4>اختبار 5</h4><p>صحّح: <code>if (x = 5) cout &lt;&lt; "five";</code></p><details><summary>الإجابة</summary><p>المقارنة == لا الإسناد =: <code>if (x == 5)</code>. بصيغتها الحالية تُسند 5 إلى x والشرط دائمًا صحيح.</p></details></article><article class="card test"><h4>اختبار 6</h4><p>ما ناتج <code>int x=10; x/=3; cout&lt;&lt;x;</code> ولماذا؟</p><details><summary>الإجابة</summary><p>3، لأن x int فالقسمة صحيحة تقصّ الكسرة.</p></details></article>
+</section><section class="page" id="t3">
+<h2>لاب 4: الاختيار Selection</h2>
+<p><span class="badge">داخل نطاق الميد</span> المصدر: Lab 4 Control Structure – Selection Statements.</p>
+<div class="card">
+<h3>if</h3><p>تنفّذ الكتلة إذا كان الشرط صحيحًا فقط.</p>
+<pre class="code" dir="ltr"><code>if (condition) {
+    // executed if true
+}</code></pre>
+<p class="warn">بدون أقواس { } تتحكم if بالسطر التالي فقط، وما بعده يُنفَّذ دائمًا. ضع الأقواس دائمًا حتى لو كان سطرًا واحدًا.</p>
+<h3>if / else</h3>
+<pre class="code" dir="ltr"><code>if (condition) {
+    // if true
+} else {
+    // if false
+}</code></pre>
+<h3>else if (سلسلة)</h3><p>لعدة احتمالات متنافية: يُفحص كل شرط بالترتيب ويُنفَّذ أول فرع صحيح فقط ثم تُتخطى البقية.</p>
+<pre class="code" dir="ltr"><code>if (c1) { } else if (c2) { } else { }</code></pre>
+<p>تنبيه من مثال العلامات في الملف: كتابة ifات منفصلة تعني فحص كل شرط وحده، أما سلسلة else if فتنفّذ فرعًا واحدًا. اختر حسب المطلوب.</p>
+<h3>nested if</h3><p>if داخل if، للقرارات المتفرعة: أولًا هل num1 أكبر من num2؟ ثم داخل كل فرع مقارنة ثالثة. مثال أكبر ثلاثة أعداد أدناه.</p>
+<h3>switch</h3>
+<pre class="code" dir="ltr"><code>switch (expression) {
+    case &#x27;A&#x27;: /* code */ break;
+    case &#x27;B&#x27;:
+    case &#x27;C&#x27;: /* shared code */ break;
+    default: /* otherwise */
+}</code></pre>
+<ul><li>التعبير يجب أن يكون int أو char أو bool (قيمة منفصلة)، لا double ولا مجالًا.</li>
+<li><code>break</code> تخرج من switch. بدونها يكمل التنفيذ للحالة التالية (fall-through)، وهو مقصود أحيانًا لمشاركة الكود كما في B وC.</li>
+<li><code>default</code> للحالة غير المذكورة.</li>
+<li>مثال الملف الأخير: switch على bool بقيمتي true و0.</li></ul>
+<h3>متى أيّها؟</h3>
+<table><tr><th>الحالة</th><th>الأداة</th></tr>
+<tr><td>شرط واحد أو احتمالان</td><td>if أو if/else</td></tr>
+<tr><td>مجالات (علامة 90-100...)</td><td>else if</td></tr>
+<tr><td>قيم منفصلة ثابتة (حرف، رقم قائمة)</td><td>switch</td></tr>
+<tr><td>قرار داخل قرار</td><td>nested if</td></tr></table>
+</div>
+<h3>أمثلة عملية من الملف</h3><article class="card worked" data-title="مثال الملف: if بدون أقواس"><h4>مثال الملف: if بدون أقواس</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int number;
+    cout &lt;&lt; &quot;Enter an integer: &quot;;
+    cin &gt;&gt; number;
+    if (number &gt; 0)
+        cout &lt;&lt; &quot;You entered a positive integer: &quot; &lt;&lt; number &lt;&lt; endl;
+    cout &lt;&lt; &quot;This statement is always executed.&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">-3</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter an integer: This statement is always executed.</pre></div></div>
+<p class="note">السطر الأخير خارج if فيُنفَّذ دائمًا. بدون { } تتحكم if بالسطر التالي فقط.</p></article><article class="card worked" data-title="مثال الملف: أكبر ثلاثة بـ nested if"><h4>مثال الملف: أكبر ثلاثة بـ nested if</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int num1, num2, num3;
+    cout &lt;&lt; &quot;Please Enter three numbers: &quot;;
+    cin &gt;&gt; num1 &gt;&gt; num2 &gt;&gt; num3;
+    cout &lt;&lt; &quot;Max = &quot;;
+    if (num1 &gt; num2) {
+        if (num1 &gt; num3) cout &lt;&lt; num1 &lt;&lt; endl;
+        else cout &lt;&lt; num3 &lt;&lt; endl;
+    } else {
+        if (num2 &gt; num3) cout &lt;&lt; num2 &lt;&lt; endl;
+        else cout &lt;&lt; num3 &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4 9 6</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Please Enter three numbers: Max = 9</pre></div></div>
+<p class="note">if داخل if: الفرع الأول يقرر أن الأكبر إما num1 أو num3.</p></article>
+<article class="card worked" data-title="مثال الملف 2: شرط مركّب وجمع مع إنقاص"><h4>مثال الملف 2: شرط مركّب وجمع مع إنقاص</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int num, total = 0;
+    cout &lt;&lt; &quot;enter of number\n&quot;;
+    cin &gt;&gt; num;
+    if (num &gt;= 0 &amp;&amp; num &lt;= 10) {
+        cout &lt;&lt; num &lt;&lt; &quot;:is a positive \n&quot;;
+        total += num;
+        num = num - 2;
+    }
+    cout &lt;&lt; &quot; total =&quot; &lt;&lt; total &lt;&lt; &quot;\t&quot; &lt;&lt; &quot;num =&quot; &lt;&lt; num &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">8</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">enter of number
+8:is a positive 
+ total =8	num =6</pre></div></div>
+<p class="note">الشرط <code>num &gt;= 0 &amp;&amp; num &lt;= 10</code> يجمع شرطين. جرّب 8 ثم 12: عند 12 لا يدخل الشرط فيبقى total=0 و num=12 ويُطبعان كما هما. و\t في سطر الطباعة مسافة جدولة بين القيمتين.</p></article><article class="card worked" data-title="مثال الملف 3: تقدير العلامة بـ if متتالية منفصلة (فخ الميد)"><h4>مثال الملف 3: تقدير العلامة بـ if متتالية منفصلة (فخ الميد)</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    int value;
+    cout &lt;&lt; &quot;Please Enter value: &quot;;
+    cin &gt;&gt; value;
+    if (value &gt;= 90 &amp;&amp; value &lt;= 100)
+        cout &lt;&lt; &quot;grade is A&quot;;
+    if (value &gt;= 80 &amp;&amp; value &lt;= 89)
+        cout &lt;&lt; &quot;grade is B&quot;;
+    if (value &gt;= 70 &amp;&amp; value &lt;= 79)
+        cout &lt;&lt; &quot;grade is C&quot;;
+    if (value &gt;= 60 &amp;&amp; value &lt;= 69)
+        cout &lt;&lt; &quot;grade is D&quot;;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">95</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Please Enter value: grade is A</pre></div></div>
+<p class="note">هذه ifs منفصلة لا سلسلة else if: كل شرط يُفحص وحده. لذلك 95 تطبع A فقط، و55 لا تطبع شيئًا (لا يوجد else)، و105 لا تطبع شيئًا أيضًا لأن الشرط الأول يرفض أعلى من 100. لو أردت تغطية كل القيم فاستعمل else if مع else.</p></article><article class="card worked" data-title="مثال الملف 7: switch على bool"><h4>مثال الملف 7: switch على bool</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main()
+{
+    bool value;
+    cout &lt;&lt; &quot;Enter value:&quot; &lt;&lt; endl;
+    cin &gt;&gt; value;
+    switch (value)
+    {
+        case true: cout &lt;&lt; &quot;the value is true\n&quot;; break;
+        case 0: cout &lt;&lt; &quot;the value is false\n&quot;; break;
+        default: cout &lt;&lt; &quot;invalid\n&quot;;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">1</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter value:
+the value is true</pre></div></div>
+<p class="note">switch تقبل bool لأن true=1 وfalse=0 قيم منفصلة. و<code>cin &gt;&gt; value</code> لمتغير bool تقرأ 0 أو 1 فقط: أي رقم آخر يجعل القراءة تفشل وتبقى القيمة غير معروفة. هذا مثال الملف، وفي الامتحان الأوضح منه switch على char أو int.</p></article><h3>برامج التدريب</h3><article class="card prog" data-tags="if/else، %، مقارنات، else if" data-title="برنامج 1: زوجي/فردي وإشارة العدد" id="t3p1">
+<h4>برنامج 1: زوجي/فردي وإشارة العدد</h4>
+<p class="tags">الأفكار: if/else، %، مقارنات، else if</p>
+<p>اقرأ عددًا واطبع هل هو زوجي أم فردي، وهل هو موجب أم سالب أم صفر.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t3p1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+    if (n % 2 == 0)
+        cout &lt;&lt; &quot;Even&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;Odd&quot; &lt;&lt; endl;
+    if (n &gt; 0)
+        cout &lt;&lt; &quot;Positive&quot; &lt;&lt; endl;
+    else if (n &lt; 0)
+        cout &lt;&lt; &quot;Negative&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;Zero&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">-4</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter a number: Even
+Negative</pre></div></div>
+<p class="note">الصفر زوجي لأن 0%2==0. الشرط مقارنة == لا إسناد =.</p>
+</details></article><article class="card prog" data-tags="nested if، &amp;amp;&amp;amp;، تساوي" data-title="برنامج 2: أكبر ثلاثة أعداد بـ nested if" id="t3p2">
+<h4>برنامج 2: أكبر ثلاثة أعداد بـ nested if</h4>
+<p class="tags">الأفكار: nested if، &amp;&amp;، تساوي</p>
+<p>اقرأ ثلاثة أعداد واطبع أكبرها، ويجب أن يعمل عند التساوي أيضًا.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t3p2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a, b, c;
+    cout &lt;&lt; &quot;Enter three numbers: &quot;;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    int mx = a;
+    if (b &gt; mx) mx = b;
+    if (c &gt; mx) mx = c;
+    cout &lt;&lt; &quot;Max = &quot; &lt;&lt; mx &lt;&lt; endl;
+    if (a &gt;= b &amp;&amp; a &gt;= c)
+        cout &lt;&lt; &quot;First is a max&quot; &lt;&lt; endl;
+    else if (b &gt;= a &amp;&amp; b &gt;= c)
+        cout &lt;&lt; &quot;Second is a max&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;Third is a max&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">8 15 15</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter three numbers: Max = 15
+Second is a max</pre></div></div>
+<p class="note">استعمال &gt;= بدل &gt; يجعل التساوي لا يكسر النتيجة.</p>
+</details></article><article class="card prog" data-tags="else if، مجال، تحقق إدخال" data-title="برنامج 3: تقدير العلامة بسلسلة else if" id="t3p3">
+<h4>برنامج 3: تقدير العلامة بسلسلة else if</h4>
+<p class="tags">الأفكار: else if، مجال، تحقق إدخال</p>
+<p>اقرأ علامة 0-100 واطبع التقدير A/B/C/D/F، أو Invalid خارج المجال.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t3p3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int mark;
+    cout &lt;&lt; &quot;Enter mark: &quot;;
+    cin &gt;&gt; mark;
+    if (mark &lt; 0 || mark &gt; 100)
+        cout &lt;&lt; &quot;Invalid&quot; &lt;&lt; endl;
+    else if (mark &gt;= 90)
+        cout &lt;&lt; &quot;A&quot; &lt;&lt; endl;
+    else if (mark &gt;= 80)
+        cout &lt;&lt; &quot;B&quot; &lt;&lt; endl;
+    else if (mark &gt;= 70)
+        cout &lt;&lt; &quot;C&quot; &lt;&lt; endl;
+    else if (mark &gt;= 60)
+        cout &lt;&lt; &quot;D&quot; &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;F&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">87</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter mark: B</pre></div></div>
+<p class="note">سلسلة else if تنفّذ فرعًا واحدًا فقط، فلا حاجة لكتابة الحد الأعلى في كل شرط.</p>
+</details></article><article class="card prog" data-tags="switch، break، default، fall-through" data-title="برنامج 4: switch على حرف التقدير" id="t3p4">
+<h4>برنامج 4: switch على حرف التقدير</h4>
+<p class="tags">الأفكار: switch، break، default، fall-through</p>
+<p>اقرأ حرفًا: A ممتاز، B أو C جيد، D ناجح، F حاول مجددًا، غير ذلك غير صالح. واطبع الحرف في النهاية.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t3p4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char mark;
+    cout &lt;&lt; &quot;Enter char value: &quot;;
+    cin &gt;&gt; mark;
+    switch (mark) {
+        case &#x27;A&#x27;: cout &lt;&lt; &quot;Excellent!&quot; &lt;&lt; endl; break;
+        case &#x27;B&#x27;:
+        case &#x27;C&#x27;: cout &lt;&lt; &quot;Well done!&quot; &lt;&lt; endl; break;
+        case &#x27;D&#x27;: cout &lt;&lt; &quot;You passed!&quot; &lt;&lt; endl; break;
+        case &#x27;F&#x27;: cout &lt;&lt; &quot;Try again&quot; &lt;&lt; endl; break;
+        default: cout &lt;&lt; &quot;Invalid mark&quot; &lt;&lt; endl;
+    }
+    cout &lt;&lt; &quot;Your mark is &quot; &lt;&lt; mark &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">C</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter char value: Well done!
+Your mark is C</pre></div></div>
+<p class="note">حالتا B وC بلا break بينهما تتشاركان نفس الكود عمدًا. نسيان break يجعل التنفيذ يكمل للحالة التالية.</p>
+</details></article>
+<h3>اختبارات نهاية الموضوع</h3><p>حلّها على ورقة أولًا، ثم افتح الإجابة وقارن. كل اختبار يغطي فكرة أو فكرتين.</p><article class="card test"><h4>اختبار 1</h4><p>تتبّع: <code>int num=8,total=0; if(num&gt;=0 &amp;&amp; num&lt;=10){{ total+=num; num=num-2; }} cout&lt;&lt;total&lt;&lt;" "&lt;&lt;num;</code></p><details><summary>الإجابة</summary><p>يطبع <code>8 6</code>.</p></details></article><article class="card test"><h4>اختبار 2</h4><p>ما ناتج switch على mark='C' بحالات A ممتاز، B/C جيد، default غير صالح؟</p><details><summary>الإجابة</summary><p>Well done، لأن C تشارك B الكود.</p></details></article><article class="card test"><h4>اختبار 3</h4><p>ماذا يحدث لو حذفت break بعد حالة A ودخل المستخدم A؟</p><details><summary>الإجابة</summary><p>يُنفَّذ كود A ثم يكمل لكود الحالة التالية دون فحص شرطها (fall-through).</p></details></article><article class="card test"><h4>اختبار 4</h4><p>اكتب شرطًا: العدد بين 1 و100 ومضاعف 5.</p><details><summary>الإجابة</summary><p><code>n&gt;=1 &amp;&amp; n&lt;=100 &amp;&amp; n%5==0</code></p></details></article><article class="card test"><h4>اختبار 5</h4><p>لماذا لا تصلح switch لتصنيف علامة إلى مجالات 90-100 و80-89؟</p><details><summary>الإجابة</summary><p>لأن switch تقارن قيمًا منفصلة ثابتة لا مجالات. المجالات لـ else if، أو نحوّل العلامة بقسمة صحيحة mark/10 ثم switch.</p></details></article><article class="card test"><h4>اختبار 6</h4><p>تتبّع: <code>int n=-3; if(n&gt;0) cout&lt;&lt;"pos"; cout&lt;&lt;"done";</code></p><details><summary>الإجابة</summary><p>يطبع done فقط، لأن سطر done خارج if.</p></details></article>
+</section><section class="page" id="t4">
+<h2>لاب 5-6: الحلقات Loops</h2>
+<p><span class="badge">داخل نطاق الميد</span> المصدر: ملف <code>Lab5_C.pdf</code> (الحلقات). ولا يوجد ملف نصي للحلقات المتداخلة هنا؛ ملف <code>Lab_6.pdf</code> المرفق صفحات مصوّرة بلا نص قابل للاستخراج.</p>
+<div class="card">
+<h3>for — عدد مرات معروف</h3>
+<pre class="code" dir="ltr"><code>for (initialization; condition; update) {
+    // body
+}</code></pre>
+<p>التهيئة مرة واحدة، ثم الشرط قبل كل دورة، ثم الجسم، ثم التحديث. أمثلة الملف: 1..10 صاعدًا، ونازلًا بـ i--، وزوجي وفردي بخطوة i+=2.</p>
+<h3>while — شرط قبل التنفيذ</h3>
+<pre class="code" dir="ltr"><code>while (condition) {
+    // body, must change something
+}</code></pre>
+<p>تفحص قبل أول دورة، فقد لا تُنفَّذ أبدًا. نسيان تحديث متغير الشرط يعني حلقة لا نهائية.</p>
+<h3>do-while — تنفيذ ثم فحص</h3>
+<pre class="code" dir="ltr"><code>do {
+    // body
+} while (condition);</code></pre>
+<p>تُنفَّذ مرة واحدة على الأقل، وتنتهي بفاصلة منقوطة بعد الشرط. مناسبة للقوائم ومعالجة الصفر كخانة.</p>
+<h3>أنماط الحلقات الأساسية</h3>
+<table><tr><th>النمط</th><th>البداية</th><th>داخل الحلقة</th></tr>
+<tr><td>مجموع accumulator</td><td><code>sum = 0</code></td><td><code>sum += x;</code></td></tr>
+<tr><td>مضروب</td><td><code>fact = 1</code></td><td><code>fact *= i;</code></td></tr>
+<tr><td>عدّاد counter</td><td><code>count = 0</code></td><td><code>if (...) count++;</code></td></tr>
+<tr><td>أكبر/أصغر</td><td>أول قيمة مقروءة</td><td><code>if (x &gt; mx) mx = x;</code></td></tr>
+<tr><td>علم flag</td><td><code>bool prime = true;</code></td><td>يُقلب عند تحقق شرط</td></tr>
+<tr><td>قيمة إيقاف sentinel</td><td>قراءة قبل الحلقة</td><td>تكرار القراءة داخلها، وقيمة الإيقاف لا تدخل الحساب</td></tr>
+<tr><td>أرقام عدد</td><td><code>temp = n</code></td><td><code>digit = temp % 10; temp /= 10;</code></td></tr></table>
+<h3>أي حلقة أختار؟</h3>
+<ul><li>عدد دورات معروف: for.</li><li>تكرار حتى شرط قد يكون خاطئًا من البداية: while.</li><li>يجب التنفيذ مرة على الأقل (قائمة، سؤال يتكرر): do-while.</li></ul>
+</div>
+<h3>أمثلة عملية من الملف</h3><article class="card worked" data-title="مثال الملف: سلاسل for الأربع"><h4>مثال الملف: سلاسل for الأربع</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for (int i = 1; i &lt;= 10; i++) cout &lt;&lt; i &lt;&lt; &quot;\t&quot;;
+    cout &lt;&lt; endl;
+    for (int i = 10; i &gt;= 1; i--) cout &lt;&lt; i &lt;&lt; &quot;\t&quot;;
+    cout &lt;&lt; endl;
+    for (int i = 2; i &lt;= 10; i += 2) cout &lt;&lt; i &lt;&lt; &quot;\t&quot;;
+    cout &lt;&lt; endl;
+    for (int i = 1; i &lt;= 10; i += 2) cout &lt;&lt; i &lt;&lt; &quot;\t&quot;;
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">1	2	3	4	5	6	7	8	9	10	
+10	9	8	7	6	5	4	3	2	1	
+2	4	6	8	10	
+1	3	5	7	9</pre></div></div>
+<p class="note">صاعد، نازل، زوجي بخطوة 2، فردي بخطوة 2. لاحظ شرط النازل &gt;= وتحديثه i--.</p></article><article class="card worked" data-title="مثال الملف: do-while تنفّذ مرة على الأقل"><h4>مثال الملف: do-while تنفّذ مرة على الأقل</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int x = 1;
+    do {
+        cout &lt;&lt; &quot;X is: &quot; &lt;&lt; x &lt;&lt; endl;
+        x = x + 1;
+    } while (x &lt; 5);
+    int i = 10;
+    do {
+        cout &lt;&lt; i &lt;&lt; endl;
+        i++;
+    } while (i &lt; 5);
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">X is: 1
+X is: 2
+X is: 3
+X is: 4
+10</pre></div></div>
+<p class="note">الحلقة الثانية شرطها خاطئ من البداية لكنها تطبع 10 مرة واحدة لأن الفحص بعد التنفيذ. وتنتهي بفاصلة منقوطة.</p></article>
+<article class="card worked" data-title="مثال الملف 2: مجموع 1..100 ثم مجموع 1..n"><h4>مثال الملف 2: مجموع 1..100 ثم مجموع 1..n</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int sum = 0;
+    for (int i = 1; i &lt;= 100; i++)
+        sum = sum + i;
+    cout &lt;&lt; &quot;sum is : &quot; &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; &quot;***************************************\n&quot;;
+    int n;
+    cout &lt;&lt; &quot;enter values of n\n&quot;;
+    cin &gt;&gt; n;
+    int sumn = 0;
+    for (int i = 1; i &lt;= n; i++)
+        sumn = sumn + i;
+    cout &lt;&lt; &quot;sumn is : &quot; &lt;&lt; sumn &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">10</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">sum is : 5050
+***************************************
+enter values of n
+sumn is : 55</pre></div></div>
+<p class="note">احفظ 5050: مجموع 1 إلى 100. ثم يتكرر نفس النمط مع حد متغير n. لو كتبت <code>i &lt; 100</code> لكان الناتج 4950، وهذا فخ off-by-one.</p></article><article class="card worked" data-title="مثال الملف 3: عدّاد while بسيط"><h4>مثال الملف 3: عدّاد while بسيط</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n = 5;
+    int i = 1;
+    while (i &lt;= n) {
+        cout &lt;&lt; i &lt;&lt; &quot;\n&quot;;
+        i++;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">1
+2
+3
+4
+5</pre></div></div>
+<p class="note">أبسط شكل للحلقة: شرط قبل التنفيذ، وتحديث i داخل الجسم. لو نسيت i++ لدارت الحلقة إلى ما لا نهاية.</p></article><h3>برامج التدريب</h3><article class="card prog" data-tags="for، accumulator، cast" data-title="برنامج 1: مجموع ومتوسط 1..n" id="t4p1">
+<h4>برنامج 1: مجموع ومتوسط 1..n</h4>
+<p class="tags">الأفكار: for، accumulator، cast</p>
+<p>اقرأ n واطبع مجموع 1..n ومتوسطها الحقيقي.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t4p1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n, sum = 0;
+    cout &lt;&lt; &quot;Enter n: &quot;;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++)
+        sum += i;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; (double)sum / n &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">6</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter n: Sum = 21
+Average = 3.5</pre></div></div>
+<p class="note">المجموع يبدأ من 0، والمتوسط يحتاج تحويلًا إلى double قبل القسمة. بهذا المدخل يصبح المتوسط 3.5؛ لو حذفت (double) لطبع 3.</p>
+</details></article><article class="card prog" data-tags="do-while، ضرب تراكمي، حالة 0" data-title="برنامج 2: المضروب بـ do-while" id="t4p2">
+<h4>برنامج 2: المضروب بـ do-while</h4>
+<p class="tags">الأفكار: do-while، ضرب تراكمي، حالة 0</p>
+<p>اقرأ عددًا غير سالب واحسب مضروبه بـ do-while. جرّب 5 ثم 0.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t4p2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int num, factorial = 1, i = 1;
+    cout &lt;&lt; &quot;Enter a positive integer: &quot;;
+    cin &gt;&gt; num;
+    do {
+        factorial *= i;
+        i++;
+    } while (i &lt;= num);
+    cout &lt;&lt; &quot;Factorial = &quot; &lt;&lt; factorial &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">5</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter a positive integer: Factorial = 120</pre></div></div>
+<p class="note">المضروب يبدأ من 1 لا 0. عند num=0 تنفّذ الحلقة مرة واحدة بـ i=1 فيبقى الناتج 1 وهو الصحيح.</p>
+</details></article><article class="card prog" data-tags="while، %10، /10، do-while" data-title="برنامج 3: أرقام العدد: عدد ومجموع وعكس" id="t4p3">
+<h4>برنامج 3: أرقام العدد: عدد ومجموع وعكس</h4>
+<p class="tags">الأفكار: while، %10، /10، do-while</p>
+<p>اقرأ عددًا غير سالب واطبع عدد خاناته ومجموع أرقامه وعكسه. يجب أن يعمل مع 0.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t4p3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n, count = 0, sum = 0, rev = 0;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+    int temp = n;
+    do {
+        int digit = temp % 10;
+        sum += digit;
+        rev = rev * 10 + digit;
+        count++;
+        temp /= 10;
+    } while (temp &gt; 0);
+    cout &lt;&lt; &quot;Digits = &quot; &lt;&lt; count &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; &quot;Reverse = &quot; &lt;&lt; rev &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">1204</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter a number: Digits = 4
+Sum = 7
+Reverse = 4021</pre></div></div>
+<p class="note">do-while تضمن معالجة الصفر كخانة واحدة. نحفظ الأصل في temp حتى لا نفقده.</p>
+</details></article><article class="card prog" data-tags="while sentinel، قراءة قبل الحلقة، عدّاد" data-title="برنامج 4: جمع حتى عدد سالب وعدّ الزوجي" id="t4p4">
+<h4>برنامج 4: جمع حتى عدد سالب وعدّ الزوجي</h4>
+<p class="tags">الأفكار: while sentinel، قراءة قبل الحلقة، عدّاد</p>
+<p>اقرأ أعدادًا حتى يدخل المستخدم عددًا سالبًا، واطبع مجموع الموجبة وعدد الزوجية منها. السالب لا يدخل الحساب.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t4p4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int number, sum = 0, evens = 0;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; number;
+    while (number &gt;= 0) {
+        sum += number;
+        if (number % 2 == 0) evens++;
+        cout &lt;&lt; &quot;Enter a number: &quot;;
+        cin &gt;&gt; number;
+    }
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; &quot;Evens = &quot; &lt;&lt; evens &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4 7 10 -1</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter a number: Enter a number: Enter a number: Enter a number: Sum = 21
+Evens = 2</pre></div></div>
+<p class="note">النمط من ملف اللاب: قراءة قبل الحلقة، وتكرار القراءة داخلها، وقيمة الإيقاف لا تُجمع.</p>
+</details></article>
+<h3>اختبارات نهاية الموضوع</h3><p>حلّها على ورقة أولًا، ثم افتح الإجابة وقارن. كل اختبار يغطي فكرة أو فكرتين.</p><article class="card test"><h4>اختبار 1</h4><p>تتبّع: <code>int s=0; for(int i=2;i&lt;=10;i+=2) s+=i; cout&lt;&lt;s;</code></p><details><summary>الإجابة</summary><p>30، مجموع 2+4+6+8+10.</p></details></article><article class="card test"><h4>اختبار 2</h4><p>تتبّع: <code>int i=10; do{{ cout&lt;&lt;i&lt;&lt;" "; i++; }}while(i&lt;5);</code></p><details><summary>الإجابة</summary><p>يطبع 10 مرة واحدة فقط.</p></details></article><article class="card test"><h4>اختبار 3</h4><p>ما أول وآخر قيمة في <code>for(int i=10;i&gt;=1;i--) cout&lt;&lt;i;</code>؟</p><details><summary>الإجابة</summary><p>أولها 10 وآخرها 1.</p></details></article><article class="card test"><h4>اختبار 4</h4><p>لماذا يبدأ المضروب من 1 والمجموع من 0؟</p><details><summary>الإجابة</summary><p>لأن 0 في الضرب يصفّر كل شيء، و1 في الجمع يضيف واحدًا زائدًا. كلٌّ يبدأ بالعنصر المحايد لعمليته.</p></details></article><article class="card test"><h4>اختبار 5</h4><p>صحّح الحلقة اللانهائية: <code>int i=1; while(i&lt;=5){{ cout&lt;&lt;i; }}</code></p><details><summary>الإجابة</summary><p>أضف i++ داخل الجسم حتى يتغير الشرط.</p></details></article><article class="card test"><h4>اختبار 6</h4><p>اكتب حلقة تطبع مضاعفات 3 من 3 إلى 30.</p><details><summary>الإجابة</summary><p><code>for (int i=3;i&lt;=30;i+=3) cout&lt;&lt;i&lt;&lt;" ";</code></p></details></article>
+</section><section class="page" id="t5">
+<h2>الحلقات المتداخلة والرسم Nested Loops</h2>
+<p><span class="badge out">تدريب أوسع — خارج نطاق الميد الرسمي</span> المصدر: ملف <code>Lab_C__6.pdf</code>، وهو مكتوب داخله «Lab (6)» لكنه ملف الحلقات المتداخلة لا ملف الحلقات. مضمّن للتدريب الأوسع والفاينل، وموسوم خارج الميد.</p>
+<div class="card">
+<h3>الفكرة</h3><p>حلقة داخل حلقة: الخارجية للصفوف، والداخلية تُكمل دوراتها كاملة في كل صف. إذا كانت الخارجية n والداخلية m فالجسم الداخلي يُنفَّذ n×m مرة.</p>
+<pre class="code" dir="ltr"><code>for (int i = 1; i &lt;= n; i++) {        // rows
+    for (int j = 1; j &lt;= i; j++)      // columns
+        cout &lt;&lt; &quot;* &quot;;
+    cout &lt;&lt; endl;                      // end of row
+}</code></pre>
+<h3>وصفة أي رسمة</h3>
+<ol><li>حدّد لكل صف i: كم مسافة؟ وكم رمزًا؟</li>
+<li>اكتب المسافات والرموز كمعادلة في i وn (مثل n-i و2i-1).</li>
+<li>حلقة مسافات ثم حلقة رموز ثم endl.</li>
+<li>اختبر بـ n صغير وارسم الناتج المتوقع على ورقة أولًا.</li></ol>
+<table><tr><th>الرسمة</th><th>مسافات</th><th>رموز</th></tr>
+<tr><td>نصف هرم يسار</td><td>0</td><td>i</td></tr>
+<tr><td>مثلث يمين</td><td>n-i</td><td>i</td></tr>
+<tr><td>هرم وسطي</td><td>n-i</td><td>2i-1</td></tr>
+<tr><td>مثلث مقلوب</td><td>0</td><td>n-i+1</td></tr>
+<tr><td>مربع مفرّغ</td><td>شرط حدود</td><td>نجمة إذا i أو j على الحد</td></tr>
+<tr><td>حرف X</td><td>شرط قطرين</td><td>j==i أو j==n+1-i</td></tr></table>
+<h3>أنواع التداخل في الملف</h3>
+<p>for داخل for (نصف الهرم والمثلث اليمين)، وwhile داخل while (حرف X)، وdo-while داخل do-while (مثلث الأرقام المتناقص). القاعدة واحدة، والفرق توقيت فحص الشرط.</p>
+<h3>الصيغ الثلاث للتداخل</h3>
+<pre class="code" dir="ltr"><code>// 1) for inside for
+for (int i = 1; i &lt;= rows; i++) {
+    for (int j = 1; j &lt;= i; j++) cout &lt;&lt; "*";
+    cout &lt;&lt; endl;
+}
+
+// 2) while inside while
+int i = 1;
+while (i &lt;= rows) {
+    int j = 1;
+    while (j &lt;= rows) { cout &lt;&lt; j; j++; }
+    cout &lt;&lt; endl; i++;
+}
+
+// 3) do-while inside do-while
+int a = rows;
+do {
+    int b = 1;
+    do { cout &lt;&lt; b; b++; } while (b &lt;= a);
+    a--; cout &lt;&lt; endl;
+} while (a &gt;= 1);</code></pre>
+<h3>break و continue</h3>
+<p><code>break</code> تنهي الحلقة الأقرب فورًا، و<code>continue</code> تتخطى بقية الدورة الحالية إلى التالية. في الحلقات المتداخلة تؤثران على الحلقة الداخلية فقط.</p>
+</div>
+<h3>أمثلة عملية من الملف</h3><article class="card worked" data-title="مثال الملف: مثلث أرقام متناقص بـ do-while متداخلة"><h4>مثال الملف: مثلث أرقام متناقص بـ do-while متداخلة</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int i = 5, j;
+    do {
+        j = 1;
+        do {
+            cout &lt;&lt; j;
+            j++;
+        } while (j &lt;= i);
+        i--;
+        cout &lt;&lt; endl;
+    } while (i &gt;= 1);
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">12345
+1234
+123
+12
+1</pre></div></div>
+<p class="note">الصفوف 12345 ثم 1234 حتى 1. إعادة تهيئة j=1 داخل كل صف ضرورية.</p></article><article class="card worked" data-title="مثال الملف: break و continue"><h4>مثال الملف: break و continue</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    for (int i = 1; i &lt;= 5; i++) {
+        if (i == 3) break;
+        cout &lt;&lt; i &lt;&lt; endl;
+    }
+    cout &lt;&lt; endl;
+    for (int i = 1; i &lt;= 5; i++) {
+        if (i == 3) continue;
+        cout &lt;&lt; i &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">1
+2
+
+1
+2
+4
+5</pre></div></div>
+<p class="note">break تنهي الحلقة كلها فتطبع 1،2. وcontinue تتخطى 3 فقط فتطبع 1،2،4،5.</p></article>
+<h3>برامج التدريب</h3><article class="card prog" data-tags="nested for، حد داخلي = i" data-title="برنامج 1: نصف هرم نجوم (مثال الملف 1)" id="t5p1">
+<h4>برنامج 1: نصف هرم نجوم (مثال الملف 1)</h4>
+<p class="tags">الأفكار: nested for، حد داخلي = i</p>
+<p>اقرأ عدد الصفوف واطبع نصف هرم: الصف i فيه i نجمة.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t5p1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter number of rows: &quot;;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= i; j++)
+            cout &lt;&lt; &quot;* &quot;;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">5</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter number of rows: * 
+* * 
+* * * 
+* * * * 
+* * * * *</pre></div></div>
+<p class="note">الحلقة الخارجية للصفوف والداخلية للنجوم، وحد الداخلية يعتمد على i.</p>
+</details></article><article class="card prog" data-tags="مسافات rows-i، نجوم i" data-title="برنامج 2: مثلث محاذى لليمين (مثال الملف 2)" id="t5p2">
+<h4>برنامج 2: مثلث محاذى لليمين (مثال الملف 2)</h4>
+<p class="tags">الأفكار: مسافات rows-i، نجوم i</p>
+<p>اقرأ عدد الصفوف واطبع مثلثًا محاذيًا لليمين.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t5p2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int rows;
+    cout &lt;&lt; &quot;Enter number of rows: &quot;;
+    cin &gt;&gt; rows;
+    for (int i = 1; i &lt;= rows; i++) {
+        for (int space = i; space &lt; rows; space++)
+            cout &lt;&lt; &quot; &quot;;
+        for (int j = 1; j &lt;= i; j++)
+            cout &lt;&lt; &quot;*&quot;;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">6</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter number of rows:      *
+    **
+   ***
+  ****
+ *****
+******</pre></div></div>
+<p class="note">كل صف: مسافات بعدد rows-i ثم نجوم بعدد i، ومجموعهما ثابت.</p>
+</details></article><article class="card prog" data-tags="مسافات n-i، نجوم 2i-1، شروط حدود، ||" data-title="برنامج 3: هرم وسطي ومربع مفرّغ" id="t5p3">
+<h4>برنامج 3: هرم وسطي ومربع مفرّغ</h4>
+<p class="tags">الأفكار: مسافات n-i، نجوم 2i-1، شروط حدود، ||</p>
+<p>اقرأ n واطبع هرمًا وسطيًا ثم مربعًا مفرّغًا بضلع n.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t5p3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter n: &quot;;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int s = 1; s &lt;= n - i; s++) cout &lt;&lt; &quot; &quot;;
+        for (int j = 1; j &lt;= 2 * i - 1; j++) cout &lt;&lt; &quot;*&quot;;
+        cout &lt;&lt; endl;
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (i == 1 || i == n || j == 1 || j == n)
+                cout &lt;&lt; &quot;*&quot;;
+            else
+                cout &lt;&lt; &quot; &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter n:    *
+  ***
+ *****
+*******
+****
+*  *
+*  *
+****</pre></div></div>
+<p class="note">الهرم: نجوم فردية 1،3،5... والمربع المفرّغ: نجمة على الحدود فقط.</p>
+</details></article><article class="card prog" data-tags="nested while، قطرا X، تنسيق" data-title="برنامج 4: حرف X وجدول ضرب جزئي" id="t5p4">
+<h4>برنامج 4: حرف X وجدول ضرب جزئي</h4>
+<p class="tags">الأفكار: nested while، قطرا X، تنسيق</p>
+<p>اطبع حرف X برمز $ في 5x5 بحلقات while متداخلة، ثم جدول ضرب 1..3.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t5p4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int i = 1;
+    while (i &lt;= 5) {
+        int j = 1;
+        while (j &lt;= 5) {
+            if (j == i || j == (5 + 1 - i))
+                cout &lt;&lt; &quot;$&quot;;
+            else
+                cout &lt;&lt; &quot; &quot;;
+            j++;
+        }
+        cout &lt;&lt; endl;
+        i++;
+    }
+    for (int a = 1; a &lt;= 3; a++) {
+        for (int b = 1; b &lt;= 3; b++)
+            cout &lt;&lt; a * b &lt;&lt; &quot;\t&quot;;
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">$   $
+ $ $ 
+  $  
+ $ $ 
+$   $
+1	2	3	
+2	4	6	
+3	6	9</pre></div></div>
+<p class="note">شرط القطرين: j==i للقطر الرئيسي وj==n+1-i للقطر الثاني.</p>
+</details></article>
+<h3>اختبارات نهاية الموضوع</h3><p>حلّها على ورقة أولًا، ثم افتح الإجابة وقارن. كل اختبار يغطي فكرة أو فكرتين.</p><article class="card test"><h4>اختبار 1</h4><p>كم نجمة في الصف الرابع من هرم وسطي؟ وكم مسافة إذا n=6؟</p><details><summary>الإجابة</summary><p>النجوم 2×4-1=7، والمسافات 6-4=2.</p></details></article><article class="card test"><h4>اختبار 2</h4><p>تتبّع break/continue: طباعة 1..5 مع break عند 3، ثم مع continue عند 3.</p><details><summary>الإجابة</summary><p>break تطبع 1،2. وcontinue تطبع 1،2،4،5.</p></details></article><article class="card test"><h4>اختبار 3</h4><p>اكتب شرط نجمة المربع المفرّغ لصف i وعمود j وضلع n.</p><details><summary>الإجابة</summary><p><code>i==1 || i==n || j==1 || j==n</code></p></details></article><article class="card test"><h4>اختبار 4</h4><p>ما شرطا قطري X في شبكة n×n؟</p><details><summary>الإجابة</summary><p><code>j==i</code> و<code>j==n+1-i</code>.</p></details></article><article class="card test"><h4>اختبار 5</h4><p>كم مرة يُنفَّذ جسم حلقة داخلية إذا الخارجية 4 والداخلية حدّها i؟</p><details><summary>الإجابة</summary><p>1+2+3+4=10 مرات.</p></details></article><article class="card test"><h4>اختبار 6</h4><p>لماذا نعيد تهيئة j=1 داخل كل صف في while المتداخلة؟</p><details><summary>الإجابة</summary><p>لأن j وصلت لنهايتها في الصف السابق، وبدون إعادة تهيئة لا تُنفَّذ الداخلية في الصفوف التالية.</p></details></article>
+</section><section class="page" id="t6">
+<h2>لاب 8: الدوال Functions</h2>
+<p><span class="badge out">تدريب أوسع — بعد الميد</span> المصدر: Lab 8 Function – Part 1. هذه صفحة الدوال الكاملة: المدمجة وكيف تنشئ دوالك، مع 5 برامج إضافية.</p>
+<div class="card">
+<h3>ما الدالة؟</h3><p>كتلة كود تؤدي مهمة محددة، يمكن تمرير بيانات لها (parameters) ويمكن أن ترجع قيمة. نوعان: دوال مكتبة جاهزة، ودوال تعرّفها أنت.</p>
+<h3>أولًا: دوال cmath المدمجة</h3>
+<table><tr><th>الدالة</th><th>الوصف</th><th>مثال</th></tr>
+<tr><td><code>fabs(x)</code></td><td>القيمة المطلقة لعدد عشري</td><td><code>fabs(-20.66)=20.66</code></td></tr>
+<tr><td><code>floor(x)</code></td><td>التقريب لأسفل لأقرب صحيح</td><td><code>floor(10.25)=10</code></td></tr>
+<tr><td><code>ceil(x)</code></td><td>التقريب لأعلى لأقرب صحيح</td><td><code>ceil(10.25)=11</code></td></tr>
+<tr><td><code>sqrt(x)</code></td><td>الجذر التربيعي</td><td><code>sqrt(49)=7</code></td></tr>
+<tr><td><code>pow(x,y)</code></td><td>x أس y</td><td><code>pow(2,10)=1024</code></td></tr></table>
+<p>تحتاج <code>#include &lt;cmath&gt;</code>. نتائجها double غالبًا، فخزّنها في double لا int حتى لا تُقصّ.</p>
+<h3>ثانيًا: العشوائية rand و srand من cstdlib</h3>
+<ul><li><code>rand()</code> ترجع عددًا صحيحًا شبه عشوائي.</li>
+<li><code>srand(seed)</code> تزرع البذرة: نفس البذرة تعطي نفس السلسلة كل تشغيل، والبذرة الافتراضية 1.</li>
+<li>لعشوائية مختلفة كل تشغيل: <code>srand(time(0));</code> مع <code>#include &lt;ctime&gt;</code>، وتُستدعى مرة واحدة في بداية البرنامج لا داخل الحلقة.</li>
+<li>عدد ضمن مجال [first, last]: <code>rand() % (last + 1 - first) + first</code>.</li></ul>
+<h3>ثالثًا: كيف تنشئ دالتك — الأجزاء الثلاثة</h3>
+<pre class="code" dir="ltr"><code>// 1) Prototype / declaration (before main)
+int sum(int x, int y);
+
+int main() {
+    int c = sum(10, 20);   // 2) Call
+    cout &lt;&lt; c;
+    return 0;
+}
+
+// 3) Definition (after main)
+int sum(int x, int y) {
+    return (x + y);
+}</code></pre>
+<table><tr><th>الجزء</th><th>الصيغة</th><th>ملاحظة</th></tr>
+<tr><td>الإعلان prototype</td><td><code>returntype name(types);</code></td><td>ينتهي بفاصلة منقوطة، ويخبر المترجم أن الدالة موجودة</td></tr>
+<tr><td>التعريف definition</td><td><code>returntype name(params) { body }</code></td><td>الجسم الفعلي، بلا فاصلة منقوطة بعد القوس</td></tr>
+<tr><td>الاستدعاء call</td><td><code>name(actual arguments);</code></td><td>القيم الممررة تسمى arguments، والمستقبِلة parameters</td></tr></table>
+<h3>قواعد مهمة</h3>
+<ul>
+<li><b>نوع الإرجاع</b> يطابق قيمة return: دالة int ترجع int. و<code>void</code> لا ترجع شيئًا فلا تُسند نتيجتها.</li>
+<li><b>المعاملات</b> نسخ محلية: تعديلها داخل الدالة لا يغيّر متغير المستدعي (في هذا المستوى).</li>
+<li><b>النطاق scope:</b> متغيرات الدالة محلية، تولد عند الاستدعاء وتموت عند العودة، ولا تُرى خارجها. ومتغير main لا يُرى داخل الدالة إلا إن مُرّر معاملًا.</li>
+<li>يمكن تعريف الدالة قبل main مباشرة وحينها لا حاجة لإعلان منفصل، لكن أسلوب الملف هو الإعلان ثم التعريف بعد main.</li>
+<li>الدالة التي ترجع bool تُستعمل مباشرة في شرط: <code>if (isPrime(n))</code>.</li>
+</ul>
+</div>
+<h3>أمثلة عملية من الملف</h3><article class="card worked" data-title="مثال الملف 1: دوال cmath على قيم الملف"><h4>مثال الملف 1: دوال cmath على قيم الملف</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main()
+{
+    double x = 10.25, y = -20.66;
+    cout &lt;&lt; &quot;Floor of x=&quot; &lt;&lt; floor(x) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Ceil of x= &quot; &lt;&lt; ceil(x) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Square root of x= &quot; &lt;&lt; sqrt(x) &lt;&lt; endl;
+    cout &lt;&lt; &quot;fabs(&quot; &lt;&lt; &quot; | &quot; &lt;&lt; y &lt;&lt; &quot; | &quot; &lt;&lt; &quot;) =&quot; &lt;&lt; fabs(y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Pow of (x,y)= &quot; &lt;&lt; pow(x, y) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Floor of x=10
+Ceil of x= 11
+Square root of x= 3.20156
+fabs( | -20.66 | ) =20.66
+Pow of (x,y)= 1.31354e-21</pre></div></div>
+<p class="note">هذا مثال الملف حرفيًا مع pow. ناتج pow هنا صغير جدًا فيُطبع بالصيغة العلمية (أس سالب)، وترتيب الأقواس في سطر fabs كما في الملف: يطبع <code>fabs( | -20.66 | ) =20.66</code>. وfloor تنزل وceil ترفع، وكلها تحتاج <code>&lt;cmath&gt;</code>.</p></article><article class="card worked" data-title="مثال الملف: بذرة من المستخدم"><h4>مثال الملف: بذرة من المستخدم</h4>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+using namespace std;
+int main() {
+    int seed;
+    cout &lt;&lt; &quot;enter the seed: &quot;;
+    cin &gt;&gt; seed;
+    srand(seed);
+    for (int i = 0; i &lt; 5; i++)
+        cout &lt;&lt; rand() &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">1</code></div><div><b>الناتج على Visual Studio 2022 (MSVC):</b><pre class="out" dir="ltr">enter the seed: 41
+18467
+6334
+26500
+19169</pre></div></div>
+<p class="note">نفس البذرة تعطي نفس السلسلة. للعشوائية الحقيقية: <code>srand(time(0))</code> مع <code>&lt;ctime&gt;</code> كما في الملف. أرقام rand() تختلف بحسب المترجم. القيم أعلاه هي ما يظهر لك في Visual Studio 2022 على Windows؛ وعلى GCC/Linux تظهر أرقام أخرى. المهم أن نفس البذرة تعطي دائمًا نفس السلسلة، وأن الصيغة صحيحة.</p></article>
+<article class="card worked" data-title="مثال الملف 2: عشرة أعداد عشوائية دون srand"><h4>مثال الملف 2: عشرة أعداد عشوائية دون srand</h4>
+<pre class="code" dir="ltr"><code>#include&lt;iostream&gt;
+#include&lt;cstdlib&gt;
+using namespace std;
+int main()
+{
+    int i;
+    for (i = 0; i &lt; 10; i++)
+        cout &lt;&lt; rand() &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج على Visual Studio 2022 (نفس القيم في كل تشغيل):</b><pre class="out" dir="ltr">41
+18467
+6334
+26500
+19169
+15724
+11478
+29358
+26962
+24464</pre></div></div>
+<p class="note">هذه هي الفكرة: بدون srand تكون البذرة ثابتة (1)، فتتكرر نفس الأرقام في كل تشغيل. أرقام rand() تختلف بحسب المترجم. القيم أعلاه هي ما يظهر لك في Visual Studio 2022 على Windows؛ وعلى GCC/Linux تظهر أرقام أخرى. المهم أن نفس البذرة تعطي دائمًا نفس السلسلة، وأن الصيغة صحيحة.</p></article><article class="card worked" data-title="مثال الملف 5: أعداد عشوائية ضمن مجال (بذرتها الوقت)" data-varies="1"><h4>مثال الملف 5: أعداد عشوائية ضمن مجال (بذرتها الوقت)</h4>
+<pre class="code" dir="ltr"><code>#include&lt;iostream&gt;
+#include&lt;cstdlib&gt;
+#include&lt;ctime&gt;
+using namespace std;
+int main()
+{
+    int i, rnum, amount, first, last;
+    cout &lt;&lt; &quot;Enter the Interval: &quot;;
+    cin &gt;&gt; first &gt;&gt; last;
+    cout &lt;&lt; &quot;How many Random Numbers to Generate ? &quot;;
+    cin &gt;&gt; amount;
+    cout &lt;&lt; &quot;\nList of &quot; &lt;&lt; amount &lt;&lt; &quot; Random Numbers Between &quot;
+         &lt;&lt; first &lt;&lt; &quot; and &quot; &lt;&lt; last;
+    srand(time(0));
+    for (i = 0; i &lt; amount; i++)
+    {
+        rnum = rand() % (last + 1 - first) + first;
+        cout &lt;&lt; endl &lt;&lt; rnum;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">1 6
+5</code></div><div><b>شكل الناتج (الأرقام تتغير كل تشغيل):</b><pre class="out" dir="ltr">Enter the Interval: How many Random Numbers to Generate ? 
+List of 5 Random Numbers Between 1 and 6
+3
+5
+1
+6
+2</pre></div></div>
+<p class="note">هذا هو مثال الملف الوحيد الذي يستعمل <code>&lt;ctime&gt;</code> و<code>srand(time(0))</code>. البذرة تتغير كل ثانية، فالمخرجات نفسها لا يمكن تثبيتها؛ الأرقام أعلاه شكل توضيحي داخل المجال 1–6. الصيغة هي المطلوبة: <code>rand() % (last + 1 - first) + first</code>. أرقام rand() تختلف بحسب المترجم. القيم أعلاه هي ما يظهر لك في Visual Studio 2022 على Windows؛ وعلى GCC/Linux تظهر أرقام أخرى. المهم أن نفس البذرة تعطي دائمًا نفس السلسلة، وأن الصيغة صحيحة.</p></article><h3>برامج التدريب الخمسة</h3><article class="card prog" data-tags="cmath، fabs، floor، ceil، sqrt، pow" data-title="برنامج 1: دوال cmath الخمس" id="t6p1">
+<h4>برنامج 1: دوال cmath الخمس</h4>
+<p class="tags">الأفكار: cmath، fabs، floor، ceil، sqrt، pow</p>
+<p>عرّف x=10.25 و y=-20.66 واطبع floor وceil وsqrt وfabs وpow(2,10).</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t6p1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+int main() {
+    double x = 10.25, y = -20.66;
+    cout &lt;&lt; &quot;Floor of x = &quot; &lt;&lt; floor(x) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Ceil of x = &quot; &lt;&lt; ceil(x) &lt;&lt; endl;
+    cout &lt;&lt; &quot;Square root of x = &quot; &lt;&lt; sqrt(x) &lt;&lt; endl;
+    cout &lt;&lt; &quot;fabs(y) = &quot; &lt;&lt; fabs(y) &lt;&lt; endl;
+    cout &lt;&lt; &quot;pow(2,10) = &quot; &lt;&lt; pow(2, 10) &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Floor of x = 10
+Ceil of x = 11
+Square root of x = 3.20156
+fabs(y) = 20.66
+pow(2,10) = 1024</pre></div></div>
+<p class="note">floor تنزّل لأقرب صحيح وceil ترفع، وfabs القيمة المطلقة للعشري، وكلها من cmath.</p>
+</details></article><article class="card prog" data-tags="cstdlib، rand، srand، %" data-title="برنامج 2: أعداد عشوائية ضمن مجال" id="t6p2">
+<h4>برنامج 2: أعداد عشوائية ضمن مجال</h4>
+<p class="tags">الأفكار: cstdlib، rand، srand، %</p>
+<p>ببذرة ثابتة 42 ولّد 5 أعداد عشوائية بين 1 و6 واطبعها. (البذرة الثابتة للتدريب؛ في الاستعمال الحقيقي srand(time(0)) من ctime.)</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t6p2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cstdlib&gt;
+using namespace std;
+int main() {
+    srand(42);
+    for (int i = 0; i &lt; 5; i++) {
+        int rnum = rand() % (6 + 1 - 1) + 1;
+        cout &lt;&lt; rnum &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج على Visual Studio 2022 (MSVC):</b><pre class="out" dir="ltr">2
+5
+2
+3
+4</pre></div></div>
+<p class="note">الصيغة من الملف: <code>rand() % (last + 1 - first) + first</code>. بدون srand تتكرر نفس السلسلة كل تشغيل. أرقام rand() تختلف بحسب المترجم. القيم أعلاه هي ما يظهر لك في Visual Studio 2022 على Windows؛ وعلى GCC/Linux تظهر أرقام أخرى. المهم أن نفس البذرة تعطي دائمًا نفس السلسلة، وأن الصيغة صحيحة.</p>
+</details></article><article class="card prog" data-tags="prototype، definition، call، parameters، return" data-title="برنامج 3: دالة جمع من تعريفك" id="t6p3">
+<h4>برنامج 3: دالة جمع من تعريفك</h4>
+<p class="tags">الأفكار: prototype، definition، call، parameters، return</p>
+<p>اكتب دالة sum تأخذ عددين وترجع مجموعهما، مع إعلان قبل main وتعريف بعدها، واستدعها بـ 10 و20.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t6p3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int sum(int x, int y);
+int main() {
+    int a = 10, b = 20;
+    int c = sum(a, b);
+    cout &lt;&lt; c &lt;&lt; endl;
+    return 0;
+}
+int sum(int x, int y) {
+    return (x + y);
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">30</pre></div></div>
+<p class="note">ثلاثة أجزاء: إعلان (prototype) ينتهي بفاصلة منقوطة، واستدعاء، وتعريف بجسم الدالة.</p>
+</details></article><article class="card prog" data-tags="bool return، حلقة داخل دالة، إعادة استعمال" data-title="برنامج 4: دالتا أولي ومضروب" id="t6p4">
+<h4>برنامج 4: دالتا أولي ومضروب</h4>
+<p class="tags">الأفكار: bool return، حلقة داخل دالة، إعادة استعمال</p>
+<p>اكتب دالة isPrime ودالة factorial، واختبرهما على 29 و5، واطبع الأعداد الأولية بين 10 و20 باستعمال isPrime.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t6p4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+bool isPrime(int n);
+int factorial(int n);
+int main() {
+    cout &lt;&lt; isPrime(29) &lt;&lt; endl;
+    cout &lt;&lt; factorial(5) &lt;&lt; endl;
+    for (int i = 10; i &lt;= 20; i++)
+        if (isPrime(i)) cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+    return 0;
+}
+bool isPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; i &lt; n; i++)
+        if (n % i == 0) return false;
+    return true;
+}
+int factorial(int n) {
+    int f = 1;
+    for (int i = 1; i &lt;= n; i++) f *= i;
+    return f;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">1
+120
+11 13 17 19</pre></div></div>
+<p class="note">الدالة التي ترجع bool تُستعمل مباشرة داخل شرط if.</p>
+</details></article><article class="card prog" data-tags="void، scope، pow بديل حلقة" data-title="برنامج 5: دالة void للرسم ودالة قوة" id="t6p5">
+<h4>برنامج 5: دالة void للرسم ودالة قوة</h4>
+<p class="tags">الأفكار: void، scope، pow بديل حلقة</p>
+<p>اكتب دالة void printTriangle تطبع مثلث نجوم بعدد صفوف يُمرَّر لها، ودالة power تحسب الأس بحلقة دون pow، واختبر power(2,-3).</p>
+<label class="done"><input type="checkbox" class="chk" data-id="t6p5"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+void printTriangle(int rows);
+double power(double base, int exp);
+int main() {
+    printTriangle(4);
+    cout &lt;&lt; power(2, -3) &lt;&lt; endl;
+    return 0;
+}
+void printTriangle(int rows) {
+    for (int i = 1; i &lt;= rows; i++) {
+        for (int j = 1; j &lt;= i; j++) cout &lt;&lt; &quot;*&quot;;
+        cout &lt;&lt; endl;
+    }
+}
+double power(double base, int exp) {
+    double result = 1;
+    int e = exp;
+    if (e &lt; 0) e = -e;
+    for (int i = 1; i &lt;= e; i++) result *= base;
+    if (exp &lt; 0) return 1 / result;
+    return result;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">*
+**
+***
+****
+0.125</pre></div></div>
+<p class="note">void لا ترجع قيمة فلا تُسند نتيجتها لمتغير. متغيرات الدالة محلية (scope) لا تُرى خارجها.</p>
+</details></article>
+<h3>اختبارات نهاية الموضوع</h3><p>حلّها على ورقة أولًا، ثم افتح الإجابة وقارن. كل اختبار يغطي فكرة أو فكرتين.</p><article class="card test"><h4>اختبار 1</h4><p>ما ناتج <code>floor(10.25)</code> و<code>ceil(10.25)</code> و<code>fabs(-3.5)</code>؟</p><details><summary>الإجابة</summary><p>10 و11 و3.5.</p></details></article><article class="card test"><h4>اختبار 2</h4><p>لماذا تتكرر نفس الأعداد العشوائية كل تشغيل دون srand؟</p><details><summary>الإجابة</summary><p>لأن البذرة الافتراضية ثابتة (1). الحل srand(time(0)) مرة واحدة في البداية.</p></details></article><article class="card test"><h4>اختبار 3</h4><p>اكتب صيغة عدد عشوائي بين 5 و15.</p><details><summary>الإجابة</summary><p><code>rand() % (15 + 1 - 5) + 5</code> أي <code>rand() % 11 + 5</code>.</p></details></article><article class="card test"><h4>اختبار 4</h4><p>صحّح: <code>void print() {{ return 5; }}</code></p><details><summary>الإجابة</summary><p>void لا ترجع قيمة. إما احذف return 5 أو غيّر النوع إلى int.</p></details></article><article class="card test"><h4>اختبار 5</h4><p>ما الفرق بين parameter وargument؟</p><details><summary>الإجابة</summary><p>الـparameter المتغير في تعريف الدالة، والـargument القيمة الفعلية عند الاستدعاء.</p></details></article><article class="card test"><h4>اختبار 6</h4><p>هل يستطيع main استعمال متغير عُرّف داخل دالة أخرى؟</p><details><summary>الإجابة</summary><p>لا، نطاقه محلي داخل دالته (scope). يُمرَّر أو يُرجَع بالقيمة.</p></details></article>
+</section><section class="page" id="comp">
+<h2>برامج شاملة — كل الأفكار معًا</h2>
+<p>خمسة برامج كبيرة، كل واحد يجمع أفكارًا من عدة لابات. حلّها بوقت محدد بعد إنهاء صفحات المواضيع.</p>
+<article class="card prog" data-tags="حلقة، if، متوسط، min/max، عدّادات" data-title="برنامج 1: إحصاء علامات شامل" id="c1">
+<h4>برنامج 1: إحصاء علامات شامل</h4>
+<p class="tags">الأفكار: حلقة، if، متوسط، min/max، عدّادات</p>
+<p>اقرأ 4 علامات واطبع عدد الناجحين والمتوسط والأكبر والأصغر.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="c1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int mark, sum = 0, pass = 0, mx, mn;
+    for (int i = 1; i &lt;= 4; i++) {
+        cin &gt;&gt; mark;
+        if (i == 1) { mx = mark; mn = mark; }
+        sum += mark;
+        if (mark &gt;= 60) pass++;
+        if (mark &gt; mx) mx = mark;
+        if (mark &lt; mn) mn = mark;
+    }
+    cout &lt;&lt; &quot;Passed = &quot; &lt;&lt; pass &lt;&lt; endl;
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; (double)sum / 4 &lt;&lt; endl;
+    cout &lt;&lt; &quot;Max = &quot; &lt;&lt; mx &lt;&lt; endl;
+    cout &lt;&lt; &quot;Min = &quot; &lt;&lt; mn &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">90 40 70 100</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Passed = 3
+Average = 75
+Max = 100
+Min = 40</pre></div></div>
+<p class="note">أكبر وأصغر قيمة تُهيَّأ من أول قراءة لا من صفر أو 100، وإلا أفسدت العلامات السالبة أو فوق 100 النتيجة. هذه قاعدة عامة في كل برامج min/max.</p>
+</details></article><article class="card prog" data-tags="nested loops، flag، break" data-title="برنامج 2: أعداد أولية في مجال وعددها ومجموعها" id="c2">
+<h4>برنامج 2: أعداد أولية في مجال وعددها ومجموعها</h4>
+<p class="tags">الأفكار: nested loops، flag، break</p>
+<p>اطبع الأعداد الأولية بين 10 و30 مع عددها ومجموعها.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="c2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int count = 0, sum = 0;
+    for (int n = 10; n &lt;= 30; n++) {
+        bool prime = true;
+        for (int i = 2; i &lt; n; i++) {
+            if (n % i == 0) { prime = false; break; }
+        }
+        if (prime) {
+            cout &lt;&lt; n &lt;&lt; &quot; &quot;;
+            count++;
+            sum += n;
+        }
+    }
+    cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Count = &quot; &lt;&lt; count &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">11 13 17 19 23 29 
+Count = 6
+Sum = 112</pre></div></div>
+
+</details></article><article class="card prog" data-tags="do-while، switch، حماية قسمة على صفر" data-title="برنامج 3: آلة حاسبة بقائمة" id="c3">
+<h4>برنامج 3: آلة حاسبة بقائمة</h4>
+<p class="tags">الأفكار: do-while، switch، حماية قسمة على صفر</p>
+<p>قائمة تتكرر: 1 جمع، 2 قسمة، 0 خروج. جرّب جمع 3+4 ثم قسمة على صفر ثم خروج.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="c3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int choice;
+    double a, b;
+    do {
+        cout &lt;&lt; &quot;1 Add  2 Divide  0 Exit: &quot;;
+        cin &gt;&gt; choice;
+        if (choice == 1 || choice == 2) {
+            cout &lt;&lt; &quot;Enter two numbers: &quot;;
+            cin &gt;&gt; a &gt;&gt; b;
+            switch (choice) {
+                case 1: cout &lt;&lt; &quot;Result = &quot; &lt;&lt; a + b &lt;&lt; endl; break;
+                case 2:
+                    if (b == 0) cout &lt;&lt; &quot;Cannot divide by zero&quot; &lt;&lt; endl;
+                    else cout &lt;&lt; &quot;Result = &quot; &lt;&lt; a / b &lt;&lt; endl;
+                    break;
+            }
+        }
+    } while (choice != 0);
+    cout &lt;&lt; &quot;Bye&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">1 3 4 2 10 0 0</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">1 Add  2 Divide  0 Exit: Enter two numbers: Result = 7
+1 Add  2 Divide  0 Exit: Enter two numbers: Cannot divide by zero
+1 Add  2 Divide  0 Exit: Bye</pre></div></div>
+
+</details></article><article class="card prog" data-tags="عكس، حفظ الأصل، مضروب أرقام، nested" data-title="برنامج 4: عدد متناظر وقوي؟" id="c4">
+<h4>برنامج 4: عدد متناظر وقوي؟</h4>
+<p class="tags">الأفكار: عكس، حفظ الأصل، مضروب أرقام، nested</p>
+<p>اقرأ عددًا واطبع هل هو متناظر (palindrome) وهل هو قوي (مجموع مضروب أرقامه يساويه).</p>
+<label class="done"><input type="checkbox" class="chk" data-id="c4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Enter a number: &quot;;
+    cin &gt;&gt; n;
+    int temp = n, rev = 0, strongSum = 0;
+    while (temp &gt; 0) {
+        int d = temp % 10;
+        rev = rev * 10 + d;
+        int f = 1;
+        for (int i = 1; i &lt;= d; i++) f *= i;
+        strongSum += f;
+        temp /= 10;
+    }
+    if (rev == n) cout &lt;&lt; &quot;Palindrome&quot; &lt;&lt; endl;
+    else cout &lt;&lt; &quot;Not palindrome&quot; &lt;&lt; endl;
+    if (strongSum == n) cout &lt;&lt; &quot;Strong&quot; &lt;&lt; endl;
+    else cout &lt;&lt; &quot;Not strong&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">145</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Enter a number: Not palindrome
+Strong</pre></div></div>
+<p class="note">145 قوي لأن 1!+4!+5!=145، وليس متناظرًا.</p>
+</details></article><article class="card prog" data-tags="تصنيف، min/max، متوسط، زوجي/فردي، أولي" data-title="برنامج 5: تحليل كامل لأعداد" id="c5">
+<h4>برنامج 5: تحليل كامل لأعداد</h4>
+<p class="tags">الأفكار: تصنيف، min/max، متوسط، زوجي/فردي، أولي</p>
+<p>اقرأ n ثم n أعداد، واطبع المجموع والمتوسط والأكبر والأصغر وعدد الموجبة والزوجية والأولية.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="c5"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n, x, sum = 0, pos = 0, evens = 0, primes = 0;
+    cin &gt;&gt; n;
+    int mx, mn;
+    for (int i = 1; i &lt;= n; i++) {
+        cin &gt;&gt; x;
+        if (i == 1) { mx = x; mn = x; }
+        sum += x;
+        if (x &gt; 0) pos++;
+        if (x % 2 == 0) evens++;
+        if (x &gt; mx) mx = x;
+        if (x &lt; mn) mn = x;
+        bool prime = (x &gt;= 2);
+        for (int d = 2; d &lt; x; d++)
+            if (x % d == 0) prime = false;
+        if (prime) primes++;
+    }
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; (double)sum / n &lt;&lt; endl;
+    cout &lt;&lt; &quot;Max = &quot; &lt;&lt; mx &lt;&lt; endl;
+    cout &lt;&lt; &quot;Min = &quot; &lt;&lt; mn &lt;&lt; endl;
+    cout &lt;&lt; &quot;Positive = &quot; &lt;&lt; pos &lt;&lt; endl;
+    cout &lt;&lt; &quot;Even = &quot; &lt;&lt; evens &lt;&lt; endl;
+    cout &lt;&lt; &quot;Prime = &quot; &lt;&lt; primes &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">5 10 -2 7 7 0</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Sum = 22
+Average = 4.4
+Max = 10
+Min = -2
+Positive = 3
+Even = 3
+Prime = 2</pre></div></div>
+<p class="note">تهيئة min/max من أول قيمة مقروءة، لا من صفر.</p>
+</details></article>
+</section><section class="page" id="errors"><h2>الأخطاء الشائعة والبسيطة</h2><p>كل خطأ: الكود الخاطئ، وسبب المشكلة، والإصلاح. راجعها ليلة الميد.</p><article class="card"><h4>نص أم حرف؟ علامتا التنصيص</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>char grade = &quot;A&quot;;
+string name = &#x27;Omar&#x27;;</code></pre><p>المزدوجتان للنص string والمفردتان لحرف واحد char. عكسهما خطأ تجميع.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>char grade = &#x27;A&#x27;;
+string name = &quot;Omar&quot;;</code></pre></article><article class="card"><h4>الفاصلة المنقوطة المنسية</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>int x = 5
+cout &lt;&lt; x;</code></pre><p>كل جملة تنتهي بفاصلة منقوطة. الخطأ يظهر غالبًا في السطر التالي.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>int x = 5;
+cout &lt;&lt; x;</code></pre></article><article class="card"><h4>= إسناد أم == مقارنة؟</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>if (x = 5) cout &lt;&lt; &quot;five&quot;;</code></pre><p>هذه تُسند 5 إلى x والشرط دائمًا صحيح. المقارنة ==</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>if (x == 5) cout &lt;&lt; &quot;five&quot;;</code></pre></article><article class="card"><h4>القسمة الصحيحة تقصّ الكسر</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>double avg = sum / 3; // sum int</code></pre><p>القسمة تتم صحيحة قبل الإسناد فتضيع الكسرة. حوّل قبل القسمة.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>double avg = (double)sum / 3;</code></pre></article><article class="card"><h4>أقواس if المنسية</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>if (n &gt; 0)
+    cout &lt;&lt; &quot;pos&quot;;
+    count++;</code></pre><p>count++ خارج if وتُنفَّذ دائمًا. الأقواس تحدد الكتلة.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>if (n &gt; 0) {
+    cout &lt;&lt; &quot;pos&quot;;
+    count++;
+}</code></pre></article><article class="card"><h4>خطأ الحد بواحد off-by-one</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>for (int i = 1; i &lt; 10; i++) // يطبع 1..9</code></pre><p>لطباعة 1..10 الشرط i&lt;=10. اسأل دائمًا: هل آخر قيمة مطلوبة؟</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>for (int i = 1; i &lt;= 10; i++)</code></pre></article><article class="card"><h4>اتجاه cin و cout</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>cin &lt;&lt; x;
+cout &gt;&gt; x;</code></pre><p>الأسهم معكوسة: الإدخال نحو المتغير &gt;&gt; والإخراج نحو الشاشة &lt;&lt;.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>cin &gt;&gt; x;
+cout &lt;&lt; x;</code></pre></article><article class="card"><h4>متغير غير معرّف أو غير مهيّأ</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>sum += x; // sum غير معرّف
+int total; total += 5; // غير مهيّأ</code></pre><p>عرّف قبل الاستعمال وهيّئ المجاميع من 0 والمضروب من 1.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>int sum = 0;
+sum += x;</code></pre></article><article class="card"><h4>نسيان break في switch</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>case &#x27;A&#x27;: cout &lt;&lt; &quot;Excellent&quot;;
+case &#x27;B&#x27;: cout &lt;&lt; &quot;Good&quot;; break;</code></pre><p>بدون break يكمل التنفيذ للحالة التالية (fall-through).</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>case &#x27;A&#x27;: cout &lt;&lt; &quot;Excellent&quot;; break;
+case &#x27;B&#x27;: cout &lt;&lt; &quot;Good&quot;; break;</code></pre></article><article class="card"><h4>حلقة لا نهائية</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>int i = 1;
+while (i &lt;= 5) { cout &lt;&lt; i; }</code></pre><p>لا شيء يغيّر الشرط. حدّث متغير الحلقة داخل الجسم.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>int i = 1;
+while (i &lt;= 5) { cout &lt;&lt; i; i++; }</code></pre></article><article class="card"><h4>فاصلة do-while المنقوطة</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>do { cout &lt;&lt; i; i++; } while (i &lt; 5)</code></pre><p>do-while وحدها تنتهي بفاصلة منقوطة بعد الشرط.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>do { cout &lt;&lt; i; i++; } while (i &lt; 5);</code></pre></article><article class="card"><h4>نوع إرجاع لا يطابق return</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>int avg() { return 3.5; }
+void print() { return 5; }</code></pre><p>int تقصّ 3.5 إلى 3، وvoid لا ترجع قيمة أصلًا.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>double avg() { return 3.5; }
+void print() { cout &lt;&lt; 5; }</code></pre></article><article class="card"><h4>% مع double</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>double x = 7.5;
+cout &lt;&lt; x % 2;</code></pre><p>% للأعداد الصحيحة فقط. للعشري استعمل fmod من cmath إن احتجتها.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>int x = 7;
+cout &lt;&lt; x % 2;</code></pre></article><article class="card"><h4>srand داخل الحلقة</h4><p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>for (...) { srand(time(0)); cout &lt;&lt; rand(); }</code></pre><p>إعادة الزرع كل دورة تعطي نفس الرقم. ازرع مرة واحدة قبل الحلقة.</p><p><b>الإصلاح:</b></p><pre class="code" dir="ltr"><code>srand(time(0));
+for (...) { cout &lt;&lt; rand(); }</code></pre></article><article class="card" data-title="تكرار تعريف المتغير نفسه"><h4>تكرار تعريف المتغير نفسه</h4>
+<p><b>الخاطئ:</b></p><pre class="code" dir="ltr"><code>int x;
+cin &gt;&gt; x;
+int x, y;   // x معرّف مرتين في نفس النطاق</code></pre>
+<p>المترجم يرفض إعادة تعريف نفس الاسم في نفس النطاق (MSVC يعطي C2374). وهذا موجود فعلًا في ملف اللاب 2 (المثال 2) في أول سطرين، لأن الملف ألصق مثالين معًا. لو نسخت الملف حرفيًا فلن يترجم.</p>
+<p><b>الإصلاح:</b> عرّف كل اسم مرة واحدة:</p><pre class="code" dir="ltr"><code>int x, y, sum;</code></pre></article>
+</section><section class="page" id="exam"><div class="pagehead"><h2>الامتحان النهائي — 5 أسئلة شاملة</h2>
+<p class="crumb"><span class="badge">60 دقيقة</span><span class="badge gray">100 علامة، كل سؤال 20</span></p></div>
+<div class="timer" id="timerbox">
+  <span class="clock" id="clock" role="timer" aria-live="off">60:00</span>
+  <button class="btn" type="button" id="tstart">ابدأ</button>
+  <button class="btn ghost" type="button" id="tpause">إيقاف مؤقت</button>
+  <button class="btn ghost" type="button" id="treset">تصفير</button>
+  <span class="tags">المؤقت اختياري؛ ابدأه لتحاكي الميد.</span>
+</div>
+
+<div class="card"><p><b>الوقت المقترح:</b> 60 دقيقة. <b>المجموع:</b> 100 علامة، كل سؤال 20.</p>
+<table><tr><th>السؤال</th><th>يغطي</th><th>توزيع العلامات</th></tr>
+<tr><td>1</td><td>لاب 1-3: أنواع وإدخال/إخراج وعمليات وأولوية</td><td>قراءة وأنواع 5، مجموع ومتوسط 5، باقي 5، ++ قبل/بعد 5</td></tr>
+<tr><td>2</td><td>لاب 4-6: اختيار وحلقات</td><td>else if 7، for ومجموع 7، while 6</td></tr>
+<tr><td>3</td><td>حلقات متداخلة ورسم وbreak/continue</td><td>هرم 12، continue/break 8</td></tr>
+<tr><td>4</td><td>دوال مدمجة ومن تعريفك وعشوائية</td><td>دالة وإعلان 8، cmath 6، rand ضمن مجال 6</td></tr>
+<tr><td>5</td><td>كل شيء معًا</td><td>دالتان 8، حلقة وتصنيف 7، شرط وحماية 5</td></tr></table>
+<p class="note">اكتب كل برنامج كاملًا قابلًا للتجميع: include وmain وreturn. الحلول النموذجية مخفية خلف زر لكل سؤال، ونواتجها متحققة بالتشغيل.</p></div>
+<article class="card prog" data-tags="أنواع، إدخال/إخراج، عمليات، أولوية" data-title="برنامج 1: السؤال 1 — لاب 1 إلى 3" id="e1">
+<h4>برنامج 1: السؤال 1 — لاب 1 إلى 3</h4>
+<p class="tags">الأفكار: أنواع، إدخال/إخراج، عمليات، أولوية</p>
+<p>(20 علامة) اقرأ اسم طالب وعمره وثلاث علامات صحيحة، واطبع الاسم والمجموع والمتوسط الحقيقي وباقي قسمة المجموع على 2، وقيمة x بعد تنفيذ x=5 ثم طباعة x++ ثم ++x.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="e1"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+int main() {
+    string name; int age, a, b, c;
+    cin &gt;&gt; name &gt;&gt; age &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    int sum = a + b + c;
+    cout &lt;&lt; &quot;Name: &quot; &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    cout &lt;&lt; &quot;Average = &quot; &lt;&lt; (double)sum / 3 &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sum % 2 = &quot; &lt;&lt; sum % 2 &lt;&lt; endl;
+    int x = 5;
+    cout &lt;&lt; x++ &lt;&lt; endl;
+    cout &lt;&lt; ++x &lt;&lt; endl;
+    cout &lt;&lt; x &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">Omar 18 80 90 100</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Name: Omar
+Sum = 270
+Average = 90
+Sum % 2 = 0
+5
+7
+7</pre></div></div>
+
+</details></article><article class="card prog" data-tags="if/else، switch، for، while" data-title="برنامج 2: السؤال 2 — لاب 4 إلى 6 (اختيار وحلقات)" id="e2">
+<h4>برنامج 2: السؤال 2 — لاب 4 إلى 6 (اختيار وحلقات)</h4>
+<p class="tags">الأفكار: if/else، switch، for، while</p>
+<p>(20 علامة) اقرأ علامة واطبع تقديرها الحرفي بسلسلة else if، ثم اطبع الأعداد الزوجية من 2 إلى 10 ومجموعها بحلقة for، ثم عدّ تنازليًا من 3 إلى 1 بـ while.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="e2"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int mark;
+    cin &gt;&gt; mark;
+    if (mark &gt;= 90) cout &lt;&lt; &quot;A&quot; &lt;&lt; endl;
+    else if (mark &gt;= 80) cout &lt;&lt; &quot;B&quot; &lt;&lt; endl;
+    else if (mark &gt;= 70) cout &lt;&lt; &quot;C&quot; &lt;&lt; endl;
+    else if (mark &gt;= 60) cout &lt;&lt; &quot;D&quot; &lt;&lt; endl;
+    else cout &lt;&lt; &quot;F&quot; &lt;&lt; endl;
+    int sum = 0;
+    for (int i = 2; i &lt;= 10; i += 2) {
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+        sum += i;
+    }
+    cout &lt;&lt; endl;
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; sum &lt;&lt; endl;
+    int i = 3;
+    while (i &gt;= 1) {
+        cout &lt;&lt; i &lt;&lt; endl;
+        i--;
+    }
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">87</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">B
+2 4 6 8 10 
+Sum = 30
+3
+2
+1</pre></div></div>
+
+</details></article><article class="card prog" data-tags="nested loops، مسافات، break/continue" data-title="برنامج 3: السؤال 3 — حلقات متداخلة ورسم" id="e3">
+<h4>برنامج 3: السؤال 3 — حلقات متداخلة ورسم</h4>
+<p class="tags">الأفكار: nested loops، مسافات، break/continue</p>
+<p>(20 علامة) اقرأ n واطبع هرمًا وسطيًا، ثم اطبع الأعداد 1..10 متخطيًا مضاعفات 3 بـ continue ومتوقفًا عند 8 بـ break.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="e3"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    for (int i = 1; i &lt;= n; i++) {
+        for (int s = 1; s &lt;= n - i; s++) cout &lt;&lt; &quot; &quot;;
+        for (int j = 1; j &lt;= 2 * i - 1; j++) cout &lt;&lt; &quot;*&quot;;
+        cout &lt;&lt; endl;
+    }
+    for (int i = 1; i &lt;= 10; i++) {
+        if (i % 3 == 0) continue;
+        if (i == 8) break;
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">   *
+  ***
+ *****
+*******
+1 2 4 5 7</pre></div></div>
+
+</details></article><div class="note">في السؤال 4 أرقام <code>rand()</code> تختلف بحسب المترجم (GCC وMSVC لهما سلسلتان مختلفتان)، والناتج المكتوب هنا هو ما يعطيه Visual Studio 2022. المطلوب في الامتحان كتابة الصيغة الصحيحة لا حفظ الأرقام: <code>srand(7)</code> ثم <code>rand() % 10 + 1</code>.</div>
+<article class="card prog" data-tags="cmath، rand/srand، prototype، return" data-title="برنامج 4: السؤال 4 — دوال مدمجة ومن تعريفك" id="e4">
+<h4>برنامج 4: السؤال 4 — دوال مدمجة ومن تعريفك</h4>
+<p class="tags">الأفكار: cmath، rand/srand، prototype، return</p>
+<p>(20 علامة) اكتب دالة square ترجع مربع عدد، واستعمل sqrt وceil وfabs على قيم معطاة، وولّد ببذرة 7 ثلاثة أعداد بين 1 و10.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="e4"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+using namespace std;
+double square(double x);
+int main() {
+    cout &lt;&lt; square(6) &lt;&lt; endl;
+    cout &lt;&lt; sqrt(49) &lt;&lt; endl;
+    cout &lt;&lt; ceil(4.1) &lt;&lt; endl;
+    cout &lt;&lt; fabs(-9.5) &lt;&lt; endl;
+    srand(7);
+    for (int i = 0; i &lt; 3; i++)
+        cout &lt;&lt; rand() % 10 + 1 &lt;&lt; endl;
+    return 0;
+}
+double square(double x) {
+    return x * x;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">(لا إدخال)</code></div><div><b>الناتج على Visual Studio 2022 (MSVC) — أرقام rand تختلف بحسب المترجم:</b><pre class="out" dir="ltr">36
+7
+5
+9.5
+2
+3
+6</pre></div></div>
+
+</details></article><article class="card prog" data-tags="دوال، حلقات، اختيار، إحصاء" data-title="برنامج 5: السؤال 5 — شامل كل شيء" id="e5">
+<h4>برنامج 5: السؤال 5 — شامل كل شيء</h4>
+<p class="tags">الأفكار: دوال، حلقات، اختيار، إحصاء</p>
+<p>(20 علامة) بدالة isEven ودالة factorial: اقرأ 5 أعداد واطبع عدد الزوجية ومجموع الفردية، ثم مضروب أكبرها إن كان بين 0 و10 وإلا اطبع Too big.</p>
+<label class="done"><input type="checkbox" class="chk" data-id="e5"> أنجزته بيدي وشغّلته</label>
+<details><summary>الحل الكامل والناتج المتوقع</summary>
+<pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+bool isEven(int n);
+int factorial(int n);
+int main() {
+    int x, evens = 0, oddSum = 0, mx = 0;
+    for (int i = 1; i &lt;= 5; i++) {
+        cin &gt;&gt; x;
+        if (isEven(x)) evens++;
+        else oddSum += x;
+        if (x &gt; mx) mx = x;
+    }
+    cout &lt;&lt; &quot;Evens = &quot; &lt;&lt; evens &lt;&lt; endl;
+    cout &lt;&lt; &quot;Odd sum = &quot; &lt;&lt; oddSum &lt;&lt; endl;
+    if (mx &gt;= 0 &amp;&amp; mx &lt;= 10)
+        cout &lt;&lt; &quot;Factorial of max = &quot; &lt;&lt; factorial(mx) &lt;&lt; endl;
+    else
+        cout &lt;&lt; &quot;Too big&quot; &lt;&lt; endl;
+    return 0;
+}
+bool isEven(int n) { return n % 2 == 0; }
+int factorial(int n) {
+    int f = 1;
+    for (int i = 1; i &lt;= n; i++) f *= i;
+    return f;
+}</code></pre><div class="io"><div><b>الإدخال التجريبي:</b> <code dir="ltr">4 7 10 3 6</code></div><div><b>الناتج المتوقع (تم التحقق منه بالتشغيل):</b><pre class="out" dir="ltr">Evens = 3
+Odd sum = 10
+Factorial of max = 3628800</pre></div></div>
+
+</details></article>
+</section><section class="page" id="prompt">
+<h2>برومبت جاهز لأي وكيل</h2>
+<p>انسخ البرومبت وأعطه لأي وكيل في أي مكان مع ملف الموقع، ليتصفحه ويتحقق من التغطية ويختبرك موضوعًا موضوعًا بتلميحات لا حلول.</p>
+<div class="card"><h3>النسخة العربية</h3>
+<textarea id="prompt-ar" dir="rtl">أنت وكيل مساعد لطالب يدرس مختبر حاسوب (2) بلغة C++. عندك ملف موقع دراسة اسمه index.html (موقع عربي RTL من ملف واحد). مهمتك:
+1. افتح الملف وتصفّحه كاملًا: الصفحات هي الرئيسية، لاب 1-2 المتغيرات والأنواع، لاب 3 العمليات، لاب 4 الاختيار، لاب 5-6 الحلقات، الحلقات المتداخلة والرسم، لاب 8 الدوال، برامج شاملة، أخطاء شائعة، امتحان نهائي، وجدول تغطية.
+2. تحقق أن كل فكرة في جدول التغطية موجودة فعلًا في صفحتها وبرامجها، وأبلغني بأي فجوة بالاسم لا بتخمين.
+3. اختبرني موضوعًا موضوعًا بالترتيب: اسألني سؤال تتبّع مخرجات أو برنامجًا قصيرًا من اختبارات نهاية الموضوع، وانتظر إجابتي قبل كشف الحل.
+4. إذا علقت، أعطني تلميحًا واحدًا فقط في كل مرة، ولا تعطني الحل الكامل إلا إذا طلبته صراحة بعد محاولتين.
+5. صحّح إجابتي بدقة: ما الصح، وما الخطأ، والقاعدة التي تحكمه، بمثال صغير.
+6. لا تضف مواضيع خارج ملفات اللاب (لا arrays ولا pointers ولا OOP) إلا إذا طلبت.
+7. تذكّر: الميد الخميس 2026-12-17 ويغطي لاب 1-6 رسميًا، والحلقات المتداخلة والدوال تدريب أوسع.
+ابدأ بقراءة الملف ثم اسألني من أي موضوع أبدأ.</textarea>
+<p><button data-copy="prompt-ar">نسخ البرومبت</button></p></div>
+<div class="card"><h3>English version</h3>
+<textarea id="prompt-en" dir="ltr">You are a tutor agent for a student studying Computer Lab (2) in C++. You have a study-site file named index.html (a single-file Arabic RTL site). Your task:
+1. Open and browse the whole file: pages are Home, Lab 1-2 Variables &amp; Types, Lab 3 Operators, Lab 4 Selection, Lab 5-6 Loops, Nested Loops &amp; Drawings, Lab 8 Functions, Comprehensive Programs, Common Errors, Final Exam, and a Coverage Table.
+2. Verify every idea in the coverage table actually appears in its topic page and programs, and report any gap by name, not by guessing.
+3. Quiz me topic by topic in order: ask one output-tracing question or short program from the end-of-topic tests, and wait for my answer before revealing the solution.
+4. If I get stuck, give one hint at a time. Never give the full solution unless I explicitly ask after two attempts.
+5. Mark my answer precisely: what is right, what is wrong, and the governing rule, with a small example.
+6. Do not add topics beyond the lab files (no arrays, pointers, or OOP) unless I ask.
+7. Remember: the midterm is Thursday 2026-12-17 and officially covers Labs 1-6; nested loops and functions are broader training.
+Start by reading the file, then ask me which topic to begin with.</textarea>
+<p><button data-copy="prompt-en">نسخ البرومبت</button></p></div>
+</section><section class="page" id="coverage">
+<div class="pagehead">
+  <h2>التغطية والمصادر</h2>
+  <p class="crumb"><span class="badge">فكرة فكرة</span><span class="badge gray">مبني على نص ملفات اللاب</span></p>
+</div>
+<div class="card">
+  <p>كل فكرة وردت في نص ملفات اللاب، وموضعها في الموقع. عمود «أين تُدرَّب» يشير إلى البرنامج أو الاختبار الذي يستعمل الفكرة فعلًا لا إلى صفحة عامة. وما لم يدخل الموقع مذكور في الاستبعادات أسفل الجدول مع السبب.</p>
+  <div class="tbl"><table class="compact">
+    <tr><th>الفكرة والمصدر</th><th>أين شُرحت</th><th>أين تُدرَّب</th><th>الحالة</th></tr>
+    <tr><td>لاب 1: إنشاء مشروع VS2022، Ctrl+F7، Ctrl+F5</td><td>المتغيرات: لاب 1</td><td>خطوات بلا برنامج</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: الأنواع int double float char bool</td><td>المتغيرات: جدول الأنواع</td><td>برنامج 1، اختبارات 2 و5</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: تعريف وتهيئة وتعريف متعدد</td><td>المتغيرات + مثال الملف 1</td><td>برنامج 1، برنامج 3</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: القيمة غير المعروفة قبل التهيئة</td><td>المتغيرات + الأخطاء</td><td>اختبار 3</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: cin/cout وendl</td><td>المتغيرات + مثال الملف 2</td><td>برامج 1–4</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: التعليقات // و /* */</td><td>المتغيرات + تعليق كتلة في برنامج 2</td><td>برنامج 2</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: أسماء المتغيرات identifiers</td><td>المتغيرات</td><td>اختبار 6</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: جمع متغيرين في ثالث (مثال 1)</td><td>المتغيرات: مثال الملف 1</td><td>برنامج 3 (تبديل)</td><td>مغطى</td></tr>
+    <tr><td>لاب 2: إعادة تعريف المتغير (خطأ في الملف نفسه)</td><td>الأخطاء الشائعة</td><td>—</td><td>مغطى بتحفّظ</td></tr>
+    <tr><td>لاب 3: الإسناد =</td><td>العمليات</td><td>كل البرامج</td><td>مغطى</td></tr>
+    <tr><td>لاب 3: + - * / % والقسمة الصحيحة</td><td>العمليات + مثال الملف 1</td><td>برنامج 1، برنامج 4</td><td>مغطى</td></tr>
+    <tr><td>لاب 3: ++ و -- قبل وبعد</td><td>العمليات + مثال الملف 1</td><td>برنامج 2، اختبار 1</td><td>مغطى</td></tr>
+    <tr><td>لاب 3: المقارنة ونتيجتها 1/0 وقيمة char</td><td>العمليات + مثال الملف 2 (ثماني مقارنات)</td><td>برنامج 3</td><td>مغطى</td></tr>
+    <tr><td>لاب 3: && || ! وجداول الصدق</td><td>العمليات: جداول الصدق</td><td>برنامج 3، اختبار 4</td><td>مغطى</td></tr>
+    <tr><td>لاب 3: الإسناد المركّب += -= *= /= %=</td><td>العمليات</td><td>برنامج 2، اختبار 6</td><td>مغطى</td></tr>
+    <tr><td>لاب 3: أولوية العمليات والترابط</td><td>العمليات: جدول الأولوية والترابط</td><td>مثال الملف 4، برنامج 4، اختبار 3</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: if وأقواسها</td><td>الاختيار + مثال الملف 1</td><td>برنامج 1، اختبار 6</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: if/else زوجي وفردي</td><td>الاختيار</td><td>برنامج 1</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: else if ومجالات العلامات</td><td>الاختيار + مثال الملف 3</td><td>برنامج 3</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: nested if وأكبر ثلاثة</td><td>الاختيار + مثال الملف (أكبر ثلاثة)</td><td>برنامج 2</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: شرط مركّب في مثال الملف 2</td><td>الاختيار: مثال الملف 2</td><td>اختبار 1</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: switch وbreak وdefault وfall-through</td><td>الاختيار</td><td>برنامج 4، اختبارات 2 و3</td><td>مغطى</td></tr>
+    <tr><td>لاب 4: switch على bool وفخ cin >> bool</td><td>الاختيار: مثال الملف 7</td><td>—</td><td>مغطى بتحفّظ</td></tr>
+    <tr><td>لاب 5: for صاعد ونازل وزوجي وفردي</td><td>الحلقات + مثال الملف 1</td><td>برنامج 1</td><td>مغطى</td></tr>
+    <tr><td>لاب 5: مجموع 1..100 ثم 1..n</td><td>الحلقات: مثال الملف 2</td><td>برنامج 1</td><td>مغطى</td></tr>
+    <tr><td>لاب 5: while عدّاد بسيط</td><td>الحلقات: مثال الملف 3</td><td>برنامج 4</td><td>مغطى</td></tr>
+    <tr><td>لاب 5: while وقراءة حتى سالب (sentinel)</td><td>الحلقات + نمط sentinel</td><td>برنامج 4</td><td>مغطى</td></tr>
+    <tr><td>لاب 5: do-while تنفّذ مرة على الأقل</td><td>الحلقات + مثال الملف (do-while)</td><td>برنامج 2، اختبار 2</td><td>مغطى</td></tr>
+    <tr><td>أرقام العدد %10 و/10 (من تمارين التحضير)</td><td>الحلقات: جدول الأنماط</td><td>برنامج 3</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__6: for متداخلة — نصف هرم ومثلث يمين</td><td>المتداخلة + مثال الملف (أرقام متناقصة)</td><td>برنامج 1، برنامج 2</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__6: while متداخلة — حرف X بـ $</td><td>المتداخلة: مثال الملف (X)</td><td>برنامج 4</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__6: do-while متداخلة — أرقام متناقصة</td><td>المتداخلة: مثال الملف 1</td><td>برنامج 3، برنامج 4</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__6: break و continue</td><td>المتداخلة + مثال الملف 2</td><td>اختبار 2، امتحان س3</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__6: الصيغ الثلاث للتداخل</td><td>المتداخلة: الصيغ الثلاث</td><td>برامج 1–4</td><td>مغطى</td></tr>
+    <tr><td>رسمات إضافية: هرم وسطي ومربع مفرّغ (تحضير)</td><td>المتداخلة: جدول المعادلات</td><td>برنامج 3</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__8: fabs floor ceil sqrt pow</td><td>الدوال + مثال الملف 1</td><td>برنامج 1، اختبار 1</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__8: rand بلا بذرة (سلسلة ثابتة)</td><td>الدوال: مثال الملف 2</td><td>اختبار 2</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__8: srand وبذرة من المستخدم</td><td>الدوال + مثال الملف (بذرة)</td><td>برنامج 2</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__8: srand(time(0)) و ctime</td><td>الدوال: مثال الملف 5</td><td>— (المخرجات تتغير كل تشغيل)</td><td>مغطى بتحفّظ</td></tr>
+    <tr><td>Lab_C__8: عدد عشوائي ضمن مجال</td><td>الدوال: مثال الملف 5 + الصيغة</td><td>برنامج 2، اختبار 3</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__8: prototype و definition و call</td><td>الدوال: الأجزاء الثلاثة</td><td>برنامج 3، اختبار 5</td><td>مغطى</td></tr>
+    <tr><td>Lab_C__8: معاملات وإرجاع void وscope</td><td>الدوال: قواعد مهمة</td><td>برنامجا 4 و5، اختبارات 4 و6</td><td>مغطى</td></tr>
+    <tr><td>أفكار تجميع عامة (أولي، مضروب، متناظر، قوي)</td><td>الشاملة</td><td>شامل 2 و4 و5</td><td>مغطى</td></tr>
+  </table></div>
+  <p class="tags">«مغطى بتحفّظ» تعني أن المحتوى موجود لكن ناتجه لا يمكن تثبيته: برامج rand() تختلف بحسب المترجم، وswitch على bool يعتمد على قبول cin للقيمة 0 أو 1 فقط.</p>
+</div>
+<div class="card">
+  <h3>الاستبعادات الموثقة</h3>
+  <ul>
+    <li><code>Lab_6.pdf</code>: صفحات مصوّرة بلا نص قابل للاستخراج، فلا يمكن التحقق من محتواه. لم يُبنَ عليه شرح؛ ما يتعلق بالحلقات مأخوذ من <code>Lab5_C.pdf</code> وما يتعلق بالتداخل من <code>Lab_C__6.pdf</code>.</li>
+    <li>صفحة 8 من <code>Lab_C__6.pdf</code> عنوانها «More Example as Self_Study» وصورتها بلا نص، فلم تدخل.</li>
+    <li><code>Lab4_copy.pdf</code>: OOP وconstructors — ليس من مادة هذا الملف.</li>
+    <li>سلايدات C++ (محاضرات Computer 2): arrays وpointers وstrings المتقدمة خارج ملفات اللاب. أُبقيت <code>string</code> الأساسية فقط لأن برامج التحضير تقرأ اسمًا، مع <code>#include &lt;string&gt;</code> وتنبيه أنها ليست من الميد.</li>
+    <li>ملفات المهام الخارجية (C++Tasks وما شابه) غير موجودة مع ملفات اللاب المرفقة، فلا يُدّعى أنها مصدر؛ البرامج التي تتشابه معها مكتوبة هنا كأفكار تجميع ومسماة «أفكار تجميع عامة».</li>
+  </ul>
+</div>
+<div class="card">
+  <h3>كيف تحققنا</h3>
+  <ul>
+    <li>كل كتلة C++ في الموقع (56) استُخرجت آليًا، ثم جُمّعت وشُغّلت مرتين: مرة بـ <code>g++ 15.2 -std=c++17</code> ومرة بـ <code>MSVC 14.50</code> (نفس مترجم Visual Studio 2022) بمدخلها المكتوب، وقُورن ناتجها حرفيًا بالمكتوب في الصفحة. النتيجة في المترجمين واحدة: 50 مطابقة حرفيًا، و5 تختلف في مسافات نهاية السطر غير المرئية فقط (نجوم ومسافات جداول)، وواحدة لبذرتها الوقت فلا يمكن تثبيت مخرجاتها. أي 55 من 56 محسومة، والخامسة موثّقة في موضعها.</li>
+    <li>مراجعة مستقلة ثانية قرأت ملفات اللاب نصًا بنص وقارنتها بالموقع، وكل ملاحظاتها عولجت في هذا الإصدار. ولم تُترجم الوثائق الرسمية الصفحات المصوّرة، فما لا نص له مذكور في الاستبعادات ولم يُدّعَ عنه شيء.</li>
+    <li>مؤلفات الملفات: الجداول والأمثلة منقولة من نص الملف، والشرح الإضافي مكتوب للفهم لا منقول.</li>
+  </ul>
+</div>
+</section></main></div>
+<script>
+/* ============================================================
+   مختبر حاسوب (2) — site behaviour. No dependencies.
+   Router · theme · search · progress · copy · TOC · nav · print
+   ============================================================ */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var LS = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  function guard(name, fn) { try { fn(); } catch (e) { console.warn('[site] ' + name + ' failed:', e); } }
+
+  var pages = $$('section.page');
+  var navlinks = $$('.sidebar .navlink');
+  var byId = {};
+  pages.forEach(function (p) { byId[p.id] = p; });
+  var order = navlinks.map(function (a) { return a.getAttribute('href').slice(1); });
+
+  /* ---------------- theme ---------------- */
+  guard('theme', function () {
+    var btn = $('#themebtn'), root = document.documentElement;
+    var media = window.matchMedia('(prefers-color-scheme: dark)');
+    function apply(mode) {
+      var dark = mode === 'dark' || (mode !== 'light' && media.matches);
+      root.setAttribute('data-theme', mode === 'auto' ? (media.matches ? 'dark' : 'light') : mode);
+      var isDark = root.getAttribute('data-theme') === 'dark' || (root.getAttribute('data-theme') !== 'light' && media.matches);
+      if (btn) {
+        var modeLabel = mode === 'auto' ? 'تلقائي' : (mode === 'dark' ? 'ليلي' : 'نهاري');
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        btn.title = 'الوضع: ' + modeLabel + ' — اضغط للتبديل';
+        var ic = btn.querySelector('.ticon'), tx = btn.querySelector('.ttext');
+        if (ic) ic.textContent = mode === 'auto' ? '◐' : (isDark ? '☀' : '☾');
+        if (tx) tx.textContent = modeLabel;
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', isDark ? '#0c1216' : '#f5f7f9');
+    }
+    apply(LS.get('lab2-theme') || 'auto');
+    if (btn) btn.addEventListener('click', function () {
+      var cur = LS.get('lab2-theme') || 'auto';
+      var next = cur === 'auto' ? 'dark' : (cur === 'dark' ? 'light' : 'auto');
+      LS.set('lab2-theme', next);
+      apply(next);
+    });
+    media.addEventListener && media.addEventListener('change', function () { apply(LS.get('lab2-theme') || 'auto'); });
+  });
+
+  /* ---------------- copy buttons on code blocks ---------------- */
+  guard('copy', function () {
+    $$('pre.code').forEach(function (pre) {
+      var raw = pre.textContent;
+      var wrap = document.createElement('div');
+      wrap.className = 'codeblock';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      var bar = document.createElement('div');
+      bar.className = 'codebar';
+      var lang = document.createElement('span');
+      lang.className = 'lang';
+      lang.textContent = 'C++';
+      var spin = document.createElement('span');
+      spin.className = 'spin';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copybtn';
+      btn.innerHTML = '<span aria-hidden="true">⧉</span><span>نسخ</span>';
+      btn.setAttribute('aria-label', 'انسخ هذا الكود');
+      bar.appendChild(lang); bar.appendChild(spin); bar.appendChild(btn);
+      wrap.insertBefore(bar, pre);
+      btn.addEventListener('click', function () {
+        var done = function (ok) {
+          btn.classList.toggle('ok', ok);
+          btn.querySelector('span:last-child').textContent = ok ? 'تم النسخ' : 'تعذّر النسخ';
+          setTimeout(function () {
+            btn.classList.remove('ok');
+            btn.querySelector('span:last-child').textContent = 'نسخ';
+          }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(raw).then(function () { done(true); }, function () { done(legacy(raw)); });
+        } else { done(legacy(raw)); }
+        function legacy(text) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed'; ta.style.top = '-1000px';
+            document.body.appendChild(ta); ta.select();
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return ok;
+          } catch (e) { return false; }
+        }
+      });
+    });
+  });
+
+  /* ---------------- conservative C++ highlighting (runtime only) ---------------- */
+  guard('highlight', function () {
+    var KW = /\b(?:int|double|float|char|bool|void|long|short|unsigned|signed|const|return|if|else|for|while|do|switch|case|default|break|continue|true|false|using|namespace|struct|class|static|sizeof|string)\b/;
+    var TOKEN = /(\/\*[\s\S]*?\*\/|\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(^\s*#[a-z]+[^\n]*)|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/gm;
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    $$('pre.code > code').forEach(function (code) {
+      if (code.dataset.hl) return;
+      var text = code.textContent;
+      var out = '', last = 0, m;
+      TOKEN.lastIndex = 0;
+      while ((m = TOKEN.exec(text))) {
+        out += esc(text.slice(last, m.index));
+        if (m[1]) out += '<span class="tok-com">' + esc(m[1]) + '</span>';
+        else if (m[2]) out += '<span class="tok-str">' + esc(m[2]) + '</span>';
+        else if (m[3]) out += '<span class="tok-pre">' + esc(m[3]) + '</span>';
+        else if (m[4]) out += '<span class="tok-num">' + esc(m[4]) + '</span>';
+        else if (m[5] && KW.test(m[5])) out += '<span class="tok-kw">' + esc(m[5]) + '</span>';
+        else out += esc(m[0]);
+        last = m.index + m[0].length;
+      }
+      out += esc(text.slice(last));
+      // Only swap in the highlighted markup if the visible text is unchanged.
+      var probe = document.createElement('code');
+      probe.innerHTML = out;
+      if (probe.textContent === text) { code.innerHTML = out; code.dataset.hl = '1'; }
+    });
+  });
+
+  /* ---------------- wrap tables for narrow screens ---------------- */
+  guard('tables', function () {
+    $$('main table').forEach(function (t) {
+      if (t.parentNode.classList.contains('tbl')) return;
+      var w = document.createElement('div');
+      w.className = 'tbl';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    });
+  });
+
+  /* ---------------- per-page TOC ---------------- */
+  guard('toc', function () {
+    pages.forEach(function (p) {
+      var hs = $$(':scope > h3, :scope > .card h3', p);
+      if (hs.length < 3) return;
+      var box = document.createElement('details');
+      box.className = 'toc';
+      box.innerHTML = '<summary>في هذه الصفحة (' + hs.length + ')</summary><ol></ol>';
+      var ol = box.querySelector('ol');
+      hs.forEach(function (h, i) {
+        if (!h.id) h.id = p.id + '-h' + (i + 1);
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = '#' + h.id;
+        a.textContent = h.textContent.replace(/\s+/g, ' ').trim();
+        li.appendChild(a); ol.appendChild(li);
+      });
+      box.open = window.matchMedia('(min-width:1100px)').matches;
+      var head = p.querySelector('.pagehead');
+      if (head && head.nextSibling) p.insertBefore(box, head.nextSibling);
+      else p.insertBefore(box, p.firstChild);
+    });
+  });
+
+  /* ---------------- router ---------------- */
+  var current = null;
+  function show(id, anchor) {
+    if (!byId[id]) id = 'home';
+    pages.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+    navlinks.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = (byId[id].dataset.title || byId[id].querySelector('h2').textContent.trim()) + ' — مختبر حاسوب (2)';
+    current = id;
+    LS.set('lab2-last', id);
+    var target = anchor && document.getElementById(anchor);
+    requestAnimationFrame(function () {
+      if (target) {
+        var d = target.closest('details');
+        if (d) d.open = true;
+        target.scrollIntoView({ block: 'start' });
+        target.classList.remove('flash');
+        void target.offsetWidth;
+        target.classList.add('flash');
+      } else { window.scrollTo(0, 0); }
+    });
+    closeMenu();
+    var h2 = byId[id].querySelector('h2');
+    if (h2) { h2.setAttribute('tabindex', '-1'); }
+  }
+  function route() {
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (!h) { h = LS.get('lab2-last') || 'home'; if (h === 'home') { show('home'); return; } location.replace('#' + h); return; }
+    var pid = h;
+    var anchor = null;
+    if (!byId[h]) {
+      // maybe an element anchor inside a page
+      var el = document.getElementById(h);
+      var sec = el && el.closest('section.page');
+      if (sec) { pid = sec.id; anchor = h; }
+    }
+    show(pid, anchor);
+  }
+  window.addEventListener('hashchange', route);
+  guard('route-init', route);
+
+  /* ---------------- mobile menu ---------------- */
+  function closeMenu() {
+    var sb = $('.sidebar');
+    if (sb) sb.classList.remove('open');
+    var b = $('#menubtn');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+  guard('menu', function () {
+    var sb = $('.sidebar'), b = $('#menubtn');
+    if (!sb || !b) return;
+    b.addEventListener('click', function () {
+      var open = !sb.classList.contains('open');
+      sb.classList.toggle('open', open);
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', function (e) {
+      if (!sb.classList.contains('open')) return;
+      if (sb.contains(e.target) || b.contains(e.target)) return;
+      closeMenu();
+    });
+  });
+
+  /* ---------------- progress ---------------- */
+  guard('progress', function () {
+    var boxes = $$('.chk');
+    function read(c) { return LS.get('lab2-' + c.dataset.id) === '1'; }
+    boxes.forEach(function (c) { c.checked = read(c); });
+    function paint() {
+      var doneTotal = 0;
+      boxes.forEach(function (c) { if (c.checked) doneTotal++; });
+      var per = {};
+      boxes.forEach(function (c) {
+        var sec = c.closest('section.page');
+        var k = sec ? sec.id : '?';
+        per[k] = per[k] || { d: 0, t: 0 };
+        per[k].t++;
+        if (c.checked) per[k].d++;
+      });
+      navlinks.forEach(function (a) {
+        var id = a.getAttribute('href').slice(1);
+        var el = a.querySelector('.ncount');
+        if (!el) return;
+        var v = per[id];
+        el.textContent = v ? (v.d + '/' + v.t) : '—';
+        el.title = v ? (v.d + ' من ' + v.t + ' منجز') : 'لا يوجد تتبع';
+      });
+      var bar = $('#pbar-i'), txt = $('#ptext'), pct = boxes.length ? Math.round(doneTotal / boxes.length * 100) : 0;
+      if (bar) bar.style.width = pct + '%';
+      if (txt) txt.textContent = 'أنجزت ' + doneTotal + ' من ' + boxes.length + ' برنامجًا (' + pct + '%)';
+      var hp = $('#homeprog'), hb = $('#homebar');
+      if (hp) hp.textContent = 'أنجزت ' + doneTotal + ' من ' + boxes.length + ' برنامجًا (' + pct + '%)';
+      if (hb) hb.style.width = pct + '%';
+      var pageBox = $('#pageprogress');
+      if (pageBox && current) {
+        var v = per[current];
+        pageBox.textContent = v ? ('في هذه الصفحة: ' + v.d + ' من ' + v.t) : 'لا تتبع في هذه الصفحة';
+      }
+    }
+    boxes.forEach(function (c) {
+      c.addEventListener('change', function () {
+        LS.set('lab2-' + c.dataset.id, c.checked ? '1' : '0');
+        paint();
+      });
+    });
+    var reset = $('#resetprogress');
+    if (reset) reset.addEventListener('click', function () {
+      if (!window.confirm('أصفّر تتبع التقدم في كل الصفحات؟ لا يمكن التراجع.')) return;
+      boxes.forEach(function (c) { LS.del('lab2-' + c.dataset.id); c.checked = false; });
+      paint();
+    });
+    paint();
+    window.__paintProgress = paint;
+  });
+
+  /* ---------------- prev / next ---------------- */
+  guard('pagenav', function () {
+    var names = {};
+    navlinks.forEach(function (a) { names[a.getAttribute('href').slice(1)] = a.querySelector('.nlabel').textContent.trim(); });
+    order.forEach(function (id, i) {
+      var p = byId[id];
+      if (!p) return;
+      var nav = document.createElement('nav');
+      nav.className = 'pagenav';
+      nav.setAttribute('aria-label', 'التنقل بين الصفحات');
+      var prev = order[i - 1], next = order[i + 1];
+      nav.innerHTML =
+        (prev ? '<a class="prev" href="#' + prev + '"><span class="dir">السابق</span><span class="ttl">' + names[prev] + '</span></a>' : '<span></span>') +
+        '<a class="totop" href="#' + id + '">أعلى الصفحة ↑</a>' +
+        (next ? '<a class="next" href="#' + next + '"><span class="dir">التالي</span><span class="ttl">' + names[next] + '</span></a>' : '<span></span>');
+      p.appendChild(nav);
+    });
+  });
+
+  /* ---------------- search ---------------- */
+  guard('search', function () {
+    var input = $('#search'), box = $('#results');
+    if (!input || !box) return;
+    var norm = function (s) {
+      return (s || '')
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+        .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .toLowerCase().trim();
+    };
+    var pageName = {};
+    navlinks.forEach(function (a) { pageName[a.getAttribute('href').slice(1)] = a.querySelector('.nlabel').textContent.trim(); });
+    var index = [];
+    pages.forEach(function (p) {
+      var pn = pageName[p.id] || p.id;
+      $$('article.card', p).forEach(function (art) {
+        var h4 = art.querySelector('h4');
+        if (!h4) return;
+        var title = h4.textContent.replace(/\s+/g, ' ').trim();
+        var tags = art.dataset.tags || '';
+        var body = art.textContent.replace(/\s+/g, ' ').trim();
+        index.push({ id: art.id || '', page: p.id, pageName: pn, title: title, tags: tags, text: body, nTitle: norm(title), nTags: norm(tags), nText: norm(body) });
+      });
+      // headings as searchable entries too
+      $$('h3', p).forEach(function (h) {
+        var t = h.textContent.replace(/\s+/g, ' ').trim();
+        index.push({ id: h.id || '', page: p.id, pageName: pn, title: t, tags: '', text: t, nTitle: norm(t), nTags: '', nText: norm(t), head: true });
+      });
+    });
+    function snippet(rec, q) {
+      var i = rec.nText.indexOf(q);
+      if (i < 0) return '';
+      var s = Math.max(0, i - 40), e = Math.min(rec.text.length, i + q.length + 60);
+      return (s > 0 ? '…' : '') + rec.text.slice(s, e).trim() + (e < rec.text.length ? '…' : '');
+    }
+    var sel = -1;
+    function render(q) {
+      var nq = norm(q);
+      box.innerHTML = '';
+      if (nq.length < 2) { box.classList.remove('on'); return; }
+      var hits = [];
+      for (var i = 0; i < index.length; i++) {
+        var r = index[i], score = 0;
+        if (r.nTitle.indexOf(nq) >= 0) score = 100;
+        else if (r.nTags.indexOf(nq) >= 0) score = 60;
+        else if (r.nText.indexOf(nq) >= 0) score = 30;
+        if (score) { r._s = score; hits.push(r); }
+      }
+      hits.sort(function (a, b) { return b._s - a._s || a.pageName.localeCompare(b.pageName); });
+      var head = document.createElement('div');
+      head.className = 'rhead';
+      head.innerHTML = '<span id="rcount">' + (hits.length ? hits.length + ' نتيجة' : 'لا نتائج') + '</span><span>Enter يفتح أول نتيجة · Esc يغلق</span>';
+      box.appendChild(head);
+      if (!hits.length) {
+        var em = document.createElement('div');
+        em.className = 'empty';
+        em.textContent = 'لا شيء يطابق «' + q + '». جرّب كلمة أقصر مثل: switch، حلقة، مضروب، cmath.';
+        box.appendChild(em);
+      }
+      hits.slice(0, 25).forEach(function (r, k) {
+        var a = document.createElement('a');
+        a.href = '#' + (r.id || r.page);
+        a.dataset.page = r.page;
+        var sn = snippet(r, nq);
+        a.innerHTML = '<span class="rtitle">' + mark(r.title, q) + '</span>' +
+          '<span class="rmeta">' + escapeHtml(r.pageName) + (r.head ? ' · عنوان' : '') + (r.tags ? ' · ' + escapeHtml(r.tags) : '') + '</span>' +
+          (sn ? '<span class="rtext">' + mark(sn, q) + '</span>' : '');
+        a.addEventListener('click', function () { box.classList.remove('on'); input.blur(); });
+        box.appendChild(a);
+      });
+      box.classList.add('on');
+      sel = -1;
+    }
+    function escapeHtml(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function mark(text, q) {
+      var safe = escapeHtml(text);
+      var nq = norm(q);
+      if (!nq) return safe;
+      // highlight on the normalised form is unsafe for RTL editing, so highlight literal substrings too
+      var lower = safe.toLowerCase();
+      var terms = [q.trim().toLowerCase()];
+      var normSafe = norm(safe);
+      var out = '', i = 0;
+      var at = normSafe.indexOf(nq);
+      if (at < 0) return safe;
+      // map normalised index back by walking the escaped string
+      var count = 0, startIdx = -1, endIdx = -1;
+      for (var k = 0; k < safe.length; k++) {
+        var ch = norm(safe[k]);
+        if (!ch) continue;
+        if (count === at && startIdx < 0) startIdx = k;
+        count += ch.length;
+        if (count >= at + nq.length && startIdx >= 0) { endIdx = k + 1; break; }
+      }
+      if (startIdx < 0 || endIdx < 0) return safe;
+      return safe.slice(0, startIdx) + '<mark>' + safe.slice(startIdx, endIdx) + '</mark>' + safe.slice(endIdx);
+    }
+    function openSel(k) {
+      var links = $$('a', box);
+      if (!links.length) return;
+      sel = (k + links.length) % links.length;
+      links.forEach(function (a, i) { a.classList.toggle('sel', i === sel); });
+      links[sel].scrollIntoView({ block: 'nearest' });
+    }
+    var t = null;
+    input.addEventListener('input', function () { clearTimeout(t); t = setTimeout(function () { render(input.value); }, 90); });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var links = $$('a', box);
+        if (links.length) { e.preventDefault(); (sel >= 0 ? links[sel] : links[0]).click(); }
+      } else if (e.key === 'ArrowDown') { e.preventDefault(); openSel(sel + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); openSel(sel - 1); }
+      else if (e.key === 'Escape') { box.classList.remove('on'); input.blur(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!box.contains(e.target) && e.target !== input) box.classList.remove('on');
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== input && !/input|textarea/i.test(document.activeElement.tagName)) {
+        e.preventDefault(); input.focus(); input.select();
+      }
+    });
+    var form = $('#searchform');
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); });
+  });
+
+  /* ---------------- print ---------------- */
+  guard('print', function () {
+    var reopen = [];
+    function before() {
+      reopen = [];
+      $$('details:not([open])').forEach(function (d) { reopen.push(d); d.open = true; });
+    }
+    function after() { reopen.forEach(function (d) { d.open = false; }); reopen = []; }
+    window.addEventListener('beforeprint', before);
+    window.addEventListener('afterprint', after);
+    $$('[data-print]').forEach(function (b) {
+      b.addEventListener('click', function () { before(); window.print(); setTimeout(after, 800); });
+    });
+  });
+
+  /* ---------------- countdown to the midterm ---------------- */
+  guard('countdown', function () {
+    var el = $('#countdown');
+    if (!el) return;
+    var exam = new Date('2026-12-17T09:30:00+03:00');
+    var now = new Date();
+    var day = 86400000;
+    var start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var examDay = new Date(2026, 11, 17);
+    var days = Math.round((examDay - start) / day);
+    if (days > 1) el.textContent = 'باقي ' + days + ' أيام';
+    else if (days === 1) el.textContent = 'غدًا';
+    else if (days === 0) el.textContent = 'اليوم — بالتوفيق';
+    else el.textContent = 'انتهى موعد الميد';
+  });
+
+  /* ---------------- exam timer ---------------- */
+  guard('timer', function () {
+    var clock = $('#clock');
+    if (!clock) return;
+    var wrap = clock.closest('.timer');
+    var start = $('#tstart'), pause = $('#tpause'), reset = $('#treset');
+    var total = 60 * 60, left = total, id = null, running = false;
+    function paint() {
+      var m = Math.floor(left / 60), s = left % 60;
+      clock.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      wrap.classList.toggle('low', left <= 600 && left > 0);
+      wrap.classList.toggle('done', left === 0);
+    }
+    function tick() {
+      if (left <= 0) { stop(); clock.textContent = '00:00'; return; }
+      left--; paint();
+    }
+    function stop() { running = false; if (id) clearInterval(id); id = null; if (start) start.textContent = 'متابعة'; }
+    if (start) start.addEventListener('click', function () {
+      if (running) return;
+      running = true; start.textContent = 'يعمل…';
+      id = setInterval(tick, 1000);
+    });
+    if (pause) pause.addEventListener('click', stop);
+    if (reset) reset.addEventListener('click', function () { stop(); left = total; if (start) start.textContent = 'ابدأ'; paint(); });
+    paint();
+  });
+})();
+</script>
+</body>
+</html>
