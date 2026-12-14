@@ -1,0 +1,1006 @@
+{
+ "t1p1": {
+  "stdin": "Omar 18 3.5 A 1",
+  "stdout": "Enter name age gpa grade passed: Name: Omar\nAge: 18\nGPA: 3.5\nGrade: A\nPassed: 1",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter name age gpa grade passed: "
+   },
+   {
+    "t": "in",
+    "text": "Omar 18 3.5 A 1"
+   },
+   {
+    "t": "out",
+    "text": "Name: Omar\nAge: 18\nGPA: 3.5\nGrade: A\nPassed: 1\n"
+   }
+  ]
+ },
+ "t1p2": {
+  "stdin": "4.5 2",
+  "stdout": "Enter length and width: Area = 9\nPerimeter = 13",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter length and width: "
+   },
+   {
+    "t": "in",
+    "text": "4.5 2"
+   },
+   {
+    "t": "out",
+    "text": "Area = 9\nPerimeter = 13\n"
+   }
+  ]
+ },
+ "t1p3": {
+  "stdin": "3 9",
+  "stdout": "Enter a and b: a = 9\nb = 3",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter a and b: "
+   },
+   {
+    "t": "in",
+    "text": "3 9"
+   },
+   {
+    "t": "out",
+    "text": "a = 9\nb = 3\n"
+   }
+  ]
+ },
+ "t1p4": {
+  "stdin": "3661",
+  "stdout": "Enter seconds: 1 h 1 m 1 s",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter seconds: "
+   },
+   {
+    "t": "in",
+    "text": "3661"
+   },
+   {
+    "t": "out",
+    "text": "1 h 1 m 1 s\n"
+   }
+  ]
+ },
+ "t1q1": {
+  "stdin": "",
+  "stdout": "2 2.5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "2 2.5\n"
+   }
+  ]
+ },
+ "t1q2": {
+  "stdin": "",
+  "stdout": "A",
+  "segments": [
+   {
+    "t": "out",
+    "text": "A\n"
+   }
+  ]
+ },
+ "t1q3": {
+  "stdin": "",
+  "stdout": "5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "5\n"
+   }
+  ]
+ },
+ "t1q4": {
+  "stdin": "20 3.5",
+  "stdout": "Enter age and gpa: Age: 20 GPA: 3.5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter age and gpa: "
+   },
+   {
+    "t": "in",
+    "text": "20 3.5"
+   },
+   {
+    "t": "out",
+    "text": "Age: 20 GPA: 3.5\n"
+   }
+  ]
+ },
+ "t1q5": {
+  "stdin": "",
+  "stdout": "0",
+  "segments": [
+   {
+    "t": "out",
+    "text": "0\n"
+   }
+  ]
+ },
+ "t1q6": {
+  "stdin": "",
+  "stdout": "90 95",
+  "segments": [
+   {
+    "t": "out",
+    "text": "90 95\n"
+   }
+  ]
+ },
+ "t2p1": {
+  "stdin": "7 2",
+  "stdout": "Enter two integers: Sum = 9\nDifference = 5\nProduct = 14\nDivision = 3\nModulus = 1\nReal division = 3.5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter two integers: "
+   },
+   {
+    "t": "in",
+    "text": "7 2"
+   },
+   {
+    "t": "out",
+    "text": "Sum = 9\nDifference = 5\nProduct = 14\nDivision = 3\nModulus = 1\nReal division = 3.5\n"
+   }
+  ]
+ },
+ "t2p2": {
+  "stdin": "",
+  "stdout": "5\n7\n7\n12\n24",
+  "segments": [
+   {
+    "t": "out",
+    "text": "5\n7\n7\n12\n24\n"
+   }
+  ]
+ },
+ "t2p3": {
+  "stdin": "20 55",
+  "stdout": "Enter age and mark: In range: 1\nPassed: 0\nBoth: 0\nEither: 1\nNot passed: 1",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter age and mark: "
+   },
+   {
+    "t": "in",
+    "text": "20 55"
+   },
+   {
+    "t": "out",
+    "text": "In range: 1\nPassed: 0\nBoth: 0\nEither: 1\nNot passed: 1\n"
+   }
+  ]
+ },
+ "t2p4": {
+  "stdin": "",
+  "stdout": "3\nTotal = 30.5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "3\nTotal = 30.5\n"
+   }
+  ]
+ },
+ "t2q1": {
+  "stdin": "",
+  "stdout": "5\n7\n7",
+  "segments": [
+   {
+    "t": "out",
+    "text": "5\n7\n7\n"
+   }
+  ]
+ },
+ "t2q2": {
+  "stdin": "",
+  "stdout": "3 3.5 1",
+  "segments": [
+   {
+    "t": "out",
+    "text": "3 3.5 1\n"
+   }
+  ]
+ },
+ "t2q3": {
+  "stdin": "",
+  "stdout": "3",
+  "segments": [
+   {
+    "t": "out",
+    "text": "3\n"
+   }
+  ]
+ },
+ "t2q4": {
+  "stdin": "",
+  "stdout": "110",
+  "segments": [
+   {
+    "t": "out",
+    "text": "110\n"
+   }
+  ]
+ },
+ "t2q5": {
+  "stdin": "",
+  "stdout": "not five",
+  "segments": [
+   {
+    "t": "out",
+    "text": "not five\n"
+   }
+  ]
+ },
+ "t2q6": {
+  "stdin": "",
+  "stdout": "3",
+  "segments": [
+   {
+    "t": "out",
+    "text": "3\n"
+   }
+  ]
+ },
+ "t3p1": {
+  "stdin": "-4",
+  "stdout": "Enter a number: Even\nNegative",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "-4"
+   },
+   {
+    "t": "out",
+    "text": "Even\nNegative\n"
+   }
+  ]
+ },
+ "t3p2": {
+  "stdin": "8 15 15",
+  "stdout": "Enter three numbers: Max = 15\nSecond is a max",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter three numbers: "
+   },
+   {
+    "t": "in",
+    "text": "8 15 15"
+   },
+   {
+    "t": "out",
+    "text": "Max = 15\nSecond is a max\n"
+   }
+  ]
+ },
+ "t3p3": {
+  "stdin": "87",
+  "stdout": "Enter mark: B",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter mark: "
+   },
+   {
+    "t": "in",
+    "text": "87"
+   },
+   {
+    "t": "out",
+    "text": "B\n"
+   }
+  ]
+ },
+ "t3p4": {
+  "stdin": "C",
+  "stdout": "Enter char value: Well done!\nYour mark is C",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter char value: "
+   },
+   {
+    "t": "in",
+    "text": "C"
+   },
+   {
+    "t": "out",
+    "text": "Well done!\nYour mark is C\n"
+   }
+  ]
+ },
+ "t3q1": {
+  "stdin": "",
+  "stdout": "8 6",
+  "segments": [
+   {
+    "t": "out",
+    "text": "8 6\n"
+   }
+  ]
+ },
+ "t3q2": {
+  "stdin": "",
+  "stdout": "Well done!",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Well done!\n"
+   }
+  ]
+ },
+ "t3q3": {
+  "stdin": "",
+  "stdout": "Excellent!\nWell done!",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Excellent!\nWell done!\n"
+   }
+  ]
+ },
+ "t3q4": {
+  "stdin": "",
+  "stdout": "1\n0\n0\n1",
+  "segments": [
+   {
+    "t": "out",
+    "text": "1\n0\n0\n1\n"
+   }
+  ]
+ },
+ "t3q5": {
+  "stdin": "",
+  "stdout": "A",
+  "segments": [
+   {
+    "t": "out",
+    "text": "A\n"
+   }
+  ]
+ },
+ "t3q6": {
+  "stdin": "",
+  "stdout": "done",
+  "segments": [
+   {
+    "t": "out",
+    "text": "done\n"
+   }
+  ]
+ },
+ "t4p1": {
+  "stdin": "6",
+  "stdout": "Enter n: Sum = 21\nAverage = 3.5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter n: "
+   },
+   {
+    "t": "in",
+    "text": "6"
+   },
+   {
+    "t": "out",
+    "text": "Sum = 21\nAverage = 3.5\n"
+   }
+  ]
+ },
+ "t4p2": {
+  "stdin": "5",
+  "stdout": "Enter a positive integer: Factorial = 120",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter a positive integer: "
+   },
+   {
+    "t": "in",
+    "text": "5"
+   },
+   {
+    "t": "out",
+    "text": "Factorial = 120\n"
+   }
+  ]
+ },
+ "t4p3": {
+  "stdin": "1204",
+  "stdout": "Enter a number: Digits = 4\nSum = 7\nReverse = 4021",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "1204"
+   },
+   {
+    "t": "out",
+    "text": "Digits = 4\nSum = 7\nReverse = 4021\n"
+   }
+  ]
+ },
+ "t4p4": {
+  "stdin": "4 7 10 -1",
+  "stdout": "Enter a number: Enter a number: Enter a number: Enter a number: Sum = 21\nEvens = 2",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "4"
+   },
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "7"
+   },
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "10"
+   },
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "-1"
+   },
+   {
+    "t": "out",
+    "text": "Sum = 21\nEvens = 2\n"
+   }
+  ]
+ },
+ "t4q1": {
+  "stdin": "",
+  "stdout": "30",
+  "segments": [
+   {
+    "t": "out",
+    "text": "30\n"
+   }
+  ]
+ },
+ "t4q2": {
+  "stdin": "",
+  "stdout": "10 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "10 \n"
+   }
+  ]
+ },
+ "t4q3": {
+  "stdin": "",
+  "stdout": "10 9 8 7 6 5 4 3 2 1 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "10 9 8 7 6 5 4 3 2 1 \n"
+   }
+  ]
+ },
+ "t4q4": {
+  "stdin": "",
+  "stdout": "sum from 0 = 55\nsum from 1 = 56\nfact from 1 = 120\nfact from 0 = 0",
+  "segments": [
+   {
+    "t": "out",
+    "text": "sum from 0 = 55\nsum from 1 = 56\nfact from 1 = 120\nfact from 0 = 0\n"
+   }
+  ]
+ },
+ "t4q5": {
+  "stdin": "",
+  "stdout": "1 2 3 4 5 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "1 2 3 4 5 \n"
+   }
+  ]
+ },
+ "t4q6": {
+  "stdin": "",
+  "stdout": "3 6 9 12 15 18 21 24 27 30 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "3 6 9 12 15 18 21 24 27 30 \n"
+   }
+  ]
+ },
+ "t5p1": {
+  "stdin": "5",
+  "stdout": "Enter number of rows: * \n* * \n* * * \n* * * * \n* * * * * ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter number of rows: "
+   },
+   {
+    "t": "in",
+    "text": "5"
+   },
+   {
+    "t": "out",
+    "text": "* \n* * \n* * * \n* * * * \n* * * * * \n"
+   }
+  ]
+ },
+ "t5p2": {
+  "stdin": "6",
+  "stdout": "Enter number of rows:      *\n    **\n   ***\n  ****\n *****\n******",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter number of rows: "
+   },
+   {
+    "t": "in",
+    "text": "6"
+   },
+   {
+    "t": "out",
+    "text": "     *\n    **\n   ***\n  ****\n *****\n******\n"
+   }
+  ]
+ },
+ "t5p3": {
+  "stdin": "4",
+  "stdout": "Enter n:    *\n  ***\n *****\n*******\n****\n*  *\n*  *\n****",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter n: "
+   },
+   {
+    "t": "in",
+    "text": "4"
+   },
+   {
+    "t": "out",
+    "text": "   *\n  ***\n *****\n*******\n****\n*  *\n*  *\n****\n"
+   }
+  ]
+ },
+ "t5p4": {
+  "stdin": "",
+  "stdout": "$   $\n $ $ \n  $  \n $ $ \n$   $\n1\t2\t3\t\n2\t4\t6\t\n3\t6\t9\t",
+  "segments": [
+   {
+    "t": "out",
+    "text": "$   $\n $ $ \n  $  \n $ $ \n$   $\n1\t2\t3\t\n2\t4\t6\t\n3\t6\t9\t\n"
+   }
+  ]
+ },
+ "t5p5": {
+  "stdin": "5",
+  "stdout": "Enter number of rows:     1\n   222\n  33333\n 4444444\n555555555",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter number of rows: "
+   },
+   {
+    "t": "in",
+    "text": "5"
+   },
+   {
+    "t": "out",
+    "text": "    1\n   222\n  33333\n 4444444\n555555555\n"
+   }
+  ]
+ },
+ "t5p6": {
+  "stdin": "7",
+  "stdout": "Enter size: N     N\nNN    N\nN N   N\nN  N  N\nN   N N\nN    NN\nN     N",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter size: "
+   },
+   {
+    "t": "in",
+    "text": "7"
+   },
+   {
+    "t": "out",
+    "text": "N     N\nNN    N\nN N   N\nN  N  N\nN   N N\nN    NN\nN     N\n"
+   }
+  ]
+ },
+ "t5p7": {
+  "stdin": "7",
+  "stdout": "Enter size: X     X\n X   X \n  X X  \n   X   \n  X X  \n X   X \nX     X",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter size: "
+   },
+   {
+    "t": "in",
+    "text": "7"
+   },
+   {
+    "t": "out",
+    "text": "X     X\n X   X \n  X X  \n   X   \n  X X  \n X   X \nX     X\n"
+   }
+  ]
+ },
+ "t5q1": {
+  "stdin": "",
+  "stdout": "     *\n    ***\n   *****\n  *******\n *********\n***********",
+  "segments": [
+   {
+    "t": "out",
+    "text": "     *\n    ***\n   *****\n  *******\n *********\n***********\n"
+   }
+  ]
+ },
+ "t5q2": {
+  "stdin": "",
+  "stdout": "1 2 \n1 2 4 5 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "1 2 \n1 2 4 5 \n"
+   }
+  ]
+ },
+ "t5q3": {
+  "stdin": "",
+  "stdout": "****\n*  *\n*  *\n****",
+  "segments": [
+   {
+    "t": "out",
+    "text": "****\n*  *\n*  *\n****\n"
+   }
+  ]
+ },
+ "t5q4": {
+  "stdin": "",
+  "stdout": "X   X\n X X \n  X  \n X X \nX   X",
+  "segments": [
+   {
+    "t": "out",
+    "text": "X   X\n X X \n  X  \n X X \nX   X\n"
+   }
+  ]
+ },
+ "t5q5": {
+  "stdin": "",
+  "stdout": "10",
+  "segments": [
+   {
+    "t": "out",
+    "text": "10\n"
+   }
+  ]
+ },
+ "t5q6": {
+  "stdin": "",
+  "stdout": "1 2 3 \n2 4 6 \n3 6 9 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "1 2 3 \n2 4 6 \n3 6 9 \n"
+   }
+  ]
+ },
+ "t6p1": {
+  "stdin": "",
+  "stdout": "Floor of x = 10\nCeil of x = 11\nSquare root of x = 3.20156\nfabs(y) = 20.66\npow(2,10) = 1024",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Floor of x = 10\nCeil of x = 11\nSquare root of x = 3.20156\nfabs(y) = 20.66\npow(2,10) = 1024\n"
+   }
+  ]
+ },
+ "t6p2": {
+  "stdin": "",
+  "stdout": "2\n5\n2\n3\n4",
+  "segments": [
+   {
+    "t": "out",
+    "text": "2\n5\n2\n3\n4\n"
+   }
+  ]
+ },
+ "t6p3": {
+  "stdin": "",
+  "stdout": "30",
+  "segments": [
+   {
+    "t": "out",
+    "text": "30\n"
+   }
+  ]
+ },
+ "t6p4": {
+  "stdin": "",
+  "stdout": "1\n120\n11 13 17 19 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "1\n120\n11 13 17 19 \n"
+   }
+  ]
+ },
+ "t6p5": {
+  "stdin": "",
+  "stdout": "*\n**\n***\n****\n0.125",
+  "segments": [
+   {
+    "t": "out",
+    "text": "*\n**\n***\n****\n0.125\n"
+   }
+  ]
+ },
+ "t6q1": {
+  "stdin": "",
+  "stdout": "10 11 3.5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "10 11 3.5\n"
+   }
+  ]
+ },
+ "t6q2": {
+  "stdin": "",
+  "stdout": "41 18467",
+  "segments": [
+   {
+    "t": "out",
+    "text": "41 18467\n"
+   }
+  ]
+ },
+ "t6q3": {
+  "stdin": "",
+  "stdout": "13 14 14 6 12 ",
+  "segments": [
+   {
+    "t": "out",
+    "text": "13 14 14 6 12 \n"
+   }
+  ]
+ },
+ "t6q4": {
+  "stdin": "",
+  "stdout": "5",
+  "segments": [
+   {
+    "t": "out",
+    "text": "5\n"
+   }
+  ]
+ },
+ "t6q5": {
+  "stdin": "",
+  "stdout": "7",
+  "segments": [
+   {
+    "t": "out",
+    "text": "7\n"
+   }
+  ]
+ },
+ "t6q6": {
+  "stdin": "",
+  "stdout": "42",
+  "segments": [
+   {
+    "t": "out",
+    "text": "42\n"
+   }
+  ]
+ },
+ "c1": {
+  "stdin": "90 40 70 100",
+  "stdout": "Passed = 3\nAverage = 75\nMax = 100\nMin = 40",
+  "segments": [
+   {
+    "t": "in",
+    "text": "90 40 70 100"
+   },
+   {
+    "t": "out",
+    "text": "Passed = 3\nAverage = 75\nMax = 100\nMin = 40\n"
+   }
+  ]
+ },
+ "c2": {
+  "stdin": "",
+  "stdout": "11 13 17 19 23 29 \nCount = 6\nSum = 112",
+  "segments": [
+   {
+    "t": "out",
+    "text": "11 13 17 19 23 29 \nCount = 6\nSum = 112\n"
+   }
+  ]
+ },
+ "c3": {
+  "stdin": "1 3 4 2 10 0 0",
+  "stdout": "1 Add  2 Divide  0 Exit: Enter two numbers: Result = 7\n1 Add  2 Divide  0 Exit: Enter two numbers: Cannot divide by zero\n1 Add  2 Divide  0 Exit: Bye",
+  "segments": [
+   {
+    "t": "out",
+    "text": "1 Add  2 Divide  0 Exit: "
+   },
+   {
+    "t": "in",
+    "text": "1"
+   },
+   {
+    "t": "out",
+    "text": "Enter two numbers: "
+   },
+   {
+    "t": "in",
+    "text": "3 4"
+   },
+   {
+    "t": "out",
+    "text": "Result = 7\n1 Add  2 Divide  0 Exit: "
+   },
+   {
+    "t": "in",
+    "text": "2"
+   },
+   {
+    "t": "out",
+    "text": "Enter two numbers: "
+   },
+   {
+    "t": "in",
+    "text": "10 0"
+   },
+   {
+    "t": "out",
+    "text": "Cannot divide by zero\n1 Add  2 Divide  0 Exit: "
+   },
+   {
+    "t": "in",
+    "text": "0"
+   },
+   {
+    "t": "out",
+    "text": "Bye\n"
+   }
+  ]
+ },
+ "c4": {
+  "stdin": "145",
+  "stdout": "Enter a number: Not palindrome\nStrong",
+  "segments": [
+   {
+    "t": "out",
+    "text": "Enter a number: "
+   },
+   {
+    "t": "in",
+    "text": "145"
+   },
+   {
+    "t": "out",
+    "text": "Not palindrome\nStrong\n"
+   }
+  ]
+ },
+ "c5": {
+  "stdin": "5 10 -2 7 7 0",
+  "stdout": "Sum = 22\nAverage = 4.4\nMax = 10\nMin = -2\nPositive = 3\nEven = 3\nPrime = 2",
+  "segments": [
+   {
+    "t": "in",
+    "text": "5 10 -2 7 7 0"
+   },
+   {
+    "t": "out",
+    "text": "Sum = 22\nAverage = 4.4\nMax = 10\nMin = -2\nPositive = 3\nEven = 3\nPrime = 2\n"
+   }
+  ]
+ },
+ "e1": {
+  "stdin": "Omar 18 80 90 100",
+  "stdout": "Name: Omar\nSum = 270\nAverage = 90\nSum % 2 = 0\n5\n7\n7",
+  "segments": [
+   {
+    "t": "in",
+    "text": "Omar 18 80 90 100"
+   },
+   {
+    "t": "out",
+    "text": "Name: Omar\nSum = 270\nAverage = 90\nSum % 2 = 0\n5\n7\n7\n"
+   }
+  ]
+ },
+ "e2": {
+  "stdin": "87",
+  "stdout": "B\n2 4 6 8 10 \nSum = 30\n3\n2\n1",
+  "segments": [
+   {
+    "t": "in",
+    "text": "87"
+   },
+   {
+    "t": "out",
+    "text": "B\n2 4 6 8 10 \nSum = 30\n3\n2\n1\n"
+   }
+  ]
+ },
+ "e3": {
+  "stdin": "4",
+  "stdout": "   *\n  ***\n *****\n*******\n1 2 4 5 7 ",
+  "segments": [
+   {
+    "t": "in",
+    "text": "4"
+   },
+   {
+    "t": "out",
+    "text": "   *\n  ***\n *****\n*******\n1 2 4 5 7 \n"
+   }
+  ]
+ },
+ "e4": {
+  "stdin": "",
+  "stdout": "36\n7\n5\n9.5\n2\n3\n6",
+  "segments": [
+   {
+    "t": "out",
+    "text": "36\n7\n5\n9.5\n2\n3\n6\n"
+   }
+  ]
+ },
+ "e5": {
+  "stdin": "4 7 10 3 6",
+  "stdout": "Evens = 3\nOdd sum = 10\nFactorial of max = 3628800",
+  "segments": [
+   {
+    "t": "in",
+    "text": "4 7 10 3 6"
+   },
+   {
+    "t": "out",
+    "text": "Evens = 3\nOdd sum = 10\nFactorial of max = 3628800\n"
+   }
+  ]
+ }
+}

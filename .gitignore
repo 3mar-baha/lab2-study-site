@@ -3,3 +3,7 @@ tools/verify-report.json
 tools/verify-msvc-report.json
 .playwright-mcp/
 *.png
+# Question authoring pipeline
+tools/questions/work/
+tools/questions/jobs.json
+tools/questions/results.json

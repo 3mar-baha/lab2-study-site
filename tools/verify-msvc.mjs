@@ -9,10 +9,10 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const SITE = join(here, '..', 'index.html');
-const VSDEVCMD = process.env.VSDEVCMD || 'C:/Program Files/Microsoft Visual Studio/18/Community/Common7/Tools/VsDevCmd.bat';
+const VSDEVCMD = 'C:/Program Files/Microsoft Visual Studio/18/Community/Common7/Tools/VsDevCmd.bat';
 const html = readFileSync(SITE, 'utf8');
 const unesc = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-  .replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+  .replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&#10;/g, '\n').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
 
 const pages = [];
 const secRe = /<section class="page" id="([^"]+)"/g;
@@ -24,14 +24,22 @@ const pageOf = (i) => (pages.find((p) => i >= p.start && i < p.end) || { id: '?'
 const items = [];
 const artRe = /<article class="card ([^"]*)"([^>]*)>/g;
 while ((m = artRe.exec(html))) {
-  if (!/\b(prog|worked)\b/.test(m[1])) continue;
+  if (!/\b(prog|worked|test)\b/.test(m[1])) continue;
   const s = m.index, e = html.indexOf('</article>', s);
   const block = html.slice(s, e < 0 ? html.length : e);
   const h4 = (block.match(/<h4>([\s\S]*?)<\/h4>/) || [, ''])[1].replace(/<[^>]+>/g, '').trim();
   const code = unesc((block.match(/<pre class="code"[^>]*><code>([\s\S]*?)<\/code><\/pre>/) || [, ''])[1]);
-  const inMatch = block.match(/الإدخال التجريبي:<\/b>\s*<code[^>]*>([\s\S]*?)<\/code>/);
-  const stdin = inMatch ? unesc(inMatch[1]) : null;
-  const out = unesc((block.match(/<pre class="out"[^>]*>([\s\S]*?)<\/pre>/) || [, ''])[1]);
+  let stdin, out;
+  const dsAttr = m[2].match(/data-stdin="([^"]*)"/);
+  const doAttr = m[2].match(/data-stdout="([^"]*)"/);
+  if (doAttr) {
+    stdin = dsAttr ? unesc(dsAttr[1]) : '';
+    out = unesc(doAttr[1]);
+  } else {
+    const inMatch = block.match(/الإدخال التجريبي:<\/b>\s*<code[^>]*>([\s\S]*?)<\/code>/);
+    stdin = inMatch ? unesc(inMatch[1]) : null;
+    out = unesc((block.match(/<pre class="out"[^>]*>([\s\S]*?)<\/pre>/) || [, ''])[1]);
+  }
   items.push({ page: pageOf(s), title: h4, code, stdin, out, varies: /data-varies="1"/.test(m[2]) });
 }
 
@@ -42,7 +50,7 @@ mkdirSync(work, { recursive: true });
 items.forEach((it, i) => {
   const id = String(i + 1).padStart(2, '0');
   writeFileSync(join(work, `p${id}.cpp`), it.code, 'utf8');
-  const isNoInput = it.stdin === null || /^\s*\(لا إدخال\)\s*$/.test(it.stdin);
+  const isNoInput = it.stdin === null || it.stdin === '' || /^\s*\(لا إدخال\)\s*$/.test(it.stdin);
   writeFileSync(join(work, `p${id}.in`), isNoInput ? '' : it.stdin.replace(/\\n$/, '') + '\r\n', 'utf8');
 });
 
@@ -97,4 +105,3 @@ for (const r of results.filter((x) => !['PASS', 'PASS_TRAILING_WS'].includes(x.s
 writeFileSync(join(here, 'verify-msvc-report.json'), JSON.stringify({ results }, null, 2), 'utf8');
 const ok = (counts.PASS || 0) + (counts.PASS_TRAILING_WS || 0);
 console.log(`\nMSVC RESULT: ${counts.PASS || 0}/${results.length} exact, ${ok}/${results.length} verified, ${results.length - ok} differ`);
-

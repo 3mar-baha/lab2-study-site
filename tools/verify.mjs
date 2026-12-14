@@ -5,8 +5,8 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
-import { fileURLToPath } from 'node:url';
 
+import { fileURLToPath } from 'node:url';
 const here = fileURLToPath(new URL('.', import.meta.url));
 const htmlPath = process.argv[2] && !process.argv[2].startsWith('--')
   ? process.argv[2] : join(here, '..', 'index.html');
@@ -15,7 +15,7 @@ const html = readFileSync(htmlPath, 'utf8');
 
 const unesc = (s) => s
   .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"')
-  .replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&nbsp;/g, ' ')
+  .replace(/&#x27;/g, "'").replace(/&#39;/g, "'").replace(/&#10;/g, '\n').replace(/&nbsp;/g, ' ')
   .replace(/&amp;/g, '&');
 
 // Split into page sections first so each program knows its page id.
@@ -30,7 +30,7 @@ const items = [];
 const artRe = /<article class="card ([^"]*)"([^>]*)>/g;
 while ((m = artRe.exec(html))) {
   const cls = m[1];
-  if (!/\b(prog|worked)\b/.test(cls)) continue;
+  if (!/\b(prog|worked|test)\b/.test(cls)) continue;
   const blockStart = m.index;
   const blockEnd = html.indexOf('</article>', blockStart);
   const block = html.slice(blockStart, blockEnd < 0 ? html.length : blockEnd);
@@ -39,10 +39,19 @@ while ((m = artRe.exec(html))) {
   const codeRaw = (block.match(/<pre class="code"[^>]*><code>([\s\S]*?)<\/code><\/pre>/) || [, ''])[1];
   const code = unesc(codeRaw);
   // documented stdin: <b>الإدخال التجريبي:</b> <code dir="ltr">...</code>
-  const inMatch = block.match(/الإدخال التجريبي:<\/b>\s*<code[^>]*>([\s\S]*?)<\/code>/);
-  const stdin = inMatch ? unesc(inMatch[1]) : null;
-  const outRaw = (block.match(/<pre class="out"[^>]*>([\s\S]*?)<\/pre>/) || [, ''])[1];
-  const out = unesc(outRaw);
+  let stdin, out;
+  const dsAttr = m[2].match(/data-stdin="([^"]*)"/);
+  const doAttr = m[2].match(/data-stdout="([^"]*)"/);
+  if (doAttr) {
+    // unified question card: stdin/stdout live in attributes
+    stdin = dsAttr ? unesc(dsAttr[1]) : '';
+    out = unesc(doAttr[1]);
+  } else {
+    const inMatch = block.match(/الإدخال التجريبي:<\/b>\s*<code[^>]*>([\s\S]*?)<\/code>/);
+    stdin = inMatch ? unesc(inMatch[1]) : null;
+    const outRaw = (block.match(/<pre class="out"[^>]*>([\s\S]*?)<\/pre>/) || [, ''])[1];
+    out = unesc(outRaw);
+  }
   items.push({
     page: pageOf(blockStart), kind: cls.trim(), title: h4, tags: tagsAttr,
     code, stdin, out, file: null,
@@ -51,7 +60,7 @@ while ((m = artRe.exec(html))) {
 }
 
 // ---- classify ----
-const isNoInput = (s) => s === null || /^\s*\(لا إدخال\)\s*$/.test(s);
+const isNoInput = (s) => s === null || s === '' || /^\s*\(لا إدخال\)\s*$/.test(s);
 const usesRand = (c) => /\brand\s*\(/.test(c);
 
 const work = join(tmpdir(), 'lab2-audit-' + process.pid);
@@ -121,11 +130,9 @@ for (const r of bad) {
   if (r.detail) console.log('  ' + r.detail.split('\n').join('\n  '));
 }
 if (verbose || bad.length) {
-  writeFileSync(here + 'verify-report.json', JSON.stringify({ htmlPath, results }, null, 2), 'utf8');
+  writeFileSync(join(here, 'verify-report.json'), JSON.stringify({ htmlPath, results }, null, 2), 'utf8');
   console.log('\nreport: tools/verify-report.json');
 }
 const pass = counts.PASS || 0, ws = counts.PASS_TRAILING_WS || 0;
 console.log(`\nRESULT: ${pass}/${results.length} exact, ${pass + ws}/${results.length} exact-or-trailing-ws, ${bad.length} need attention`);
 process.exit(0);
-
-
