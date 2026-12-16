@@ -466,14 +466,14 @@ article.q .tags{margin-bottom:.2em}
       <div class="pmeta"><span id="ptext">…</span></div>
     </div>
     <button class="btn ghost" type="button" id="resetprogress" style="font-size:.8rem;padding:.35em .7em;min-height:34px">تصفير التتبع</button>
-    <div class="visits" title="عدّاد عام يزيد مرة واحدة لكل متصفح، ويحتاج اتصالًا بالإنترنت"><span aria-hidden="true">👥</span><span>الزوار:</span><b data-visits>—</b></div>
+    <div class="visits" aria-label="عدد الزوار"><b data-visits>—</b></div>
   </div>
 </aside>
 <main id="main">
 <section class="page" id="home">
 <div class="pagehead">
   <h2>خطة المادة والمصادر</h2>
-  <p class="crumb"><span class="badge">الميد الخميس 2026-12-17</span><span class="badge gray">59 برنامجًا ومثالًا، ناتجها من التشغيل</span><span class="visits" title="عدّاد عام يزيد مرة واحدة لكل متصفح، ويحتاج اتصالًا بالإنترنت"><span aria-hidden="true">👥</span> الزوار: <b data-visits>—</b></span></p>
+  <p class="crumb"><span class="badge">الميد الخميس 2026-12-17</span><span class="badge gray">59 برنامجًا ومثالًا، ناتجها من التشغيل</span><span class="visits" aria-label="عدد الزوار"><b data-visits>—</b></span></p>
 </div>
 <div class="card">
   <h3>الميد</h3>
@@ -4434,28 +4434,24 @@ Start by reading the attached files, show me a short evaluation, then ask only t
     });
   });
 
-  /* ---- visitor counter (one increment per browser, then read) ---- */
+  /* ---- visitor counter: one increment per page load, plain number ---- */
   var els = document.querySelectorAll('[data-visits]');
   if (!els.length) return;
   function setAll(v) { Array.prototype.forEach.call(els, function (e) { e.textContent = v; }); }
   var NS = '3mar-baha-lab2', KEY = 'visits';
   var base = 'https://abacus.jasoncameron.dev/';
-  var seen = LSget('lab2-visit-seen');
-  var url = base + (seen ? 'get/' : 'hit/') + NS + '/' + KEY;
-  function hit() { return fetch(base + 'hit/' + NS + '/' + KEY, { cache: 'no-store' }); }
+  function cached() { var c = LSget('lab2-visits-last'); return c ? c : '—'; }
+  setAll(cached());
   try {
-    fetch(url, { cache: 'no-store' }).then(function (r) {
-      if (r.status === 404 && seen) return hit();
-      return r;
-    }).then(function (r) {
+    fetch(base + 'hit/' + NS + '/' + KEY, { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('http ' + r.status);
       return r.json();
     }).then(function (j) {
       if (!j || typeof j.value !== 'number') throw new Error('bad payload');
       setAll(j.value);
-      if (!seen) LSset('lab2-visit-seen', '1');
-    }).catch(function () { setAll('—'); });
-  } catch (e) { setAll('—'); }
+      LSset('lab2-visits-last', String(j.value));
+    }).catch(function () { setAll(cached()); });
+  } catch (e) { setAll(cached()); }
 })();
 </script>
 </body>
