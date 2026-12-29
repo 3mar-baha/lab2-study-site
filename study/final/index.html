@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الامتحان الشامل — النمط الثالث | مختبر حاسوب (٢)</title>
+<meta name="description" content="امتحان شامل مختلط من أحد عشر سؤالًا بعد إتمام الأفكار">
+<link rel="stylesheet" href="../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../app.css">
+<script defer src="../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../inventory/">جرد أوراق السنوات</a><a class="nav-main active" href="../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head exam-head"><p class="kicker">النمط الثالث · الإتقان الكلي</p><h1>الامتحان الشامل</h1><p class="dek">أحد عشر سؤالًا مخلوطًا، سؤال لكل فكرة. لا تفتح هذا الامتحان قبل إتمام النمطين ١ و٢ في الأفكار السبع. اكتب الحلول كلها أولًا ثم قارن؛ يمكنك فتح كل حل على حدة بعد المحاولة الكاملة.</p><div class="exam-rule"><span>الزمن المقترح: ٩٠ دقيقة</span><span>بلا تلميحات</span><span>الحلول مغلقة</span></div></div><div><div data-b="1" class="timer"><span data-b="2" class="timer-label"><!--b:3-->مؤقّت الامتحان — ٩٠ دقيقة</span><span data-b="4" class="timer-clock"><!--b:5-->90:00</span><button data-b="6" type="button" class="timer-btn"><!--b:7-->ابدأ</button><button data-b="8" type="button" class="timer-btn"><!--b:9-->إيقاف مؤقت</button><button data-b="10" type="button" class="timer-btn"><!--b:11-->تصفير</button></div></div><article class="question pattern-3" id="types-sum-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>أجر عامل</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ ساعات int، أجر الساعة float، علاوة double، واطبع Pay = لمجموع (الساعات × الأجر) + العلاوة.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>int hours ثم float rate ثم double bonus.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>سطر: Pay = ثم الناتج.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>استعمل الأنواع الثلاثة.</li><li>اجمع في double.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 8 2.5 30.25</span>
+<span class="term-out">Pay = 50.25</span></pre></div></div><label class="work-label" for="ans-types-sum-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-types-sum-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int hours; float rate; double bonus;
+    cin &gt;&gt; hours &gt;&gt; rate &gt;&gt; bonus;
+    double pay = hours * (double)rate + bonus;
+    cout &lt;&lt; &quot;Pay = &quot; &lt;&lt; pay &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="max3-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>أعلى ثلاث علامات</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ ثلاث علامات صحيحة واطبع Highest mark: ثم أعلاها؛ عند التساوي يُطبع مرة واحدة. ممنوع else واستعمل if مع &amp;&amp;.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>ثلاث علامات بين 0 و100.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Highest mark: ثم القيمة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>if مع &amp;&amp; فقط.</li><li>بلا else.</li><li>طباعة واحدة عند التساوي.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 72 90 90</span>
+<span class="term-out">Highest mark: 90</span></pre></div></div><label class="work-label" for="ans-max3-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-max3-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int A, B, C; cin &gt;&gt; A &gt;&gt; B &gt;&gt; C;
+    if (A &gt;= B &amp;&amp; A &gt;= C) cout &lt;&lt; &quot;Highest mark: &quot; &lt;&lt; A &lt;&lt; endl;
+    if (B &gt; A &amp;&amp; B &gt;= C) cout &lt;&lt; &quot;Highest mark: &quot; &lt;&lt; B &lt;&lt; endl;
+    if (C &gt; A &amp;&amp; C &gt; B) cout &lt;&lt; &quot;Highest mark: &quot; &lt;&lt; C &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="grades-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>درجة الأمان</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ درجة أمان 0–100؛ إن كانت خارج المجال اجعلها 1. أصدر حرف الفئة: 85 فأكثر A، 70 فأكثر B، 55 فأكثر C، 40 فأكثر D، 25 فأكثر E، وإلا F. ثم switch: A=Excellent, B=Strong, C=Fair, D=Weak, E=Poor, F=Danger.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>درجة صحيحة.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>سطر الحرف ثم سطر الرسالة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>else if ثم switch.</li><li>الحماية خارج 0–100.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 58</span>
+<span class="term-out">C
+Fair</span></pre></div></div><label class="work-label" for="ans-grades-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-grades-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int score; cin &gt;&gt; score;
+    if (score &lt; 0 || score &gt; 100) score = 1;
+    char g;
+    if (score &gt;= 85) { cout &lt;&lt; &quot;A&quot; &lt;&lt; endl; g = &#39;A&#39;; }
+    else if (score &gt;= 70) { cout &lt;&lt; &quot;B&quot; &lt;&lt; endl; g = &#39;B&#39;; }
+    else if (score &gt;= 55) { cout &lt;&lt; &quot;C&quot; &lt;&lt; endl; g = &#39;C&#39;; }
+    else if (score &gt;= 40) { cout &lt;&lt; &quot;D&quot; &lt;&lt; endl; g = &#39;D&#39;; }
+    else if (score &gt;= 25) { cout &lt;&lt; &quot;E&quot; &lt;&lt; endl; g = &#39;E&#39;; }
+    else { cout &lt;&lt; &quot;F&quot; &lt;&lt; endl; g = &#39;F&#39;; }
+    switch (g) {
+        case &#39;A&#39;: cout &lt;&lt; &quot;Excellent&quot; &lt;&lt; endl; break;
+        case &#39;B&#39;: cout &lt;&lt; &quot;Strong&quot; &lt;&lt; endl; break;
+        case &#39;C&#39;: cout &lt;&lt; &quot;Fair&quot; &lt;&lt; endl; break;
+        case &#39;D&#39;: cout &lt;&lt; &quot;Weak&quot; &lt;&lt; endl; break;
+        case &#39;E&#39;: cout &lt;&lt; &quot;Poor&quot; &lt;&lt; endl; break;
+        case &#39;F&#39;: cout &lt;&lt; &quot;Danger&quot; &lt;&lt; endl; break;
+    }
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="billing-while-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>مواقف السيارات</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ منطقة الوقوف A أو B، ثم ساعات صحيحة. إن كانت الساعات سالبة اطبع Wrong hours ثم أعد القراءة. المنطقة A: حتى 3 ساعات بـ2.5، وما فوقها 4.0. المنطقة B: حتى ساعتين بـ1.5، وما فوقها 2.75. اطبع Fee = ثم الأجرة.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>حرف A أو B.</li><li>ساعات صحيحة.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>رسالة عند السالب ثم Fee = القيمة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>while للتحقق.</li><li>if متداخلة للشرائح.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ B</span>
+<span class="term-in">❯ -2</span>
+<span class="term-in">❯ 4</span>
+<span class="term-out">Wrong hours
+Fee = 2.75</span></pre></div></div><label class="work-label" for="ans-billing-while-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-billing-while-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char zone; int hours; cin &gt;&gt; zone &gt;&gt; hours;
+    while (hours &lt; 0) { cout &lt;&lt; &quot;Wrong hours&quot; &lt;&lt; endl; cin &gt;&gt; hours; }
+    double fee = 0;
+    if (zone == &#39;A&#39;) { if (hours &lt;= 3) fee = 2.5; else fee = 4.0; }
+    else if (zone == &#39;B&#39;) { if (hours &lt;= 2) fee = 1.5; else fee = 2.75; }
+    else { cout &lt;&lt; &quot;Invalid zone&quot; &lt;&lt; endl; return 0; }
+    cout &lt;&lt; &quot;Fee = &quot; &lt;&lt; fee &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="calculator-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>حاسبة أجرة النقل</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ الوزن kg والمسافة km عددين عشريين، ثم نوع الشاحنة: l خفيفة أو h ثقيلة. أعد طلب النوع إن كان غير ذلك. احسب الأجرة = الوزن × المسافة × المعامل (0.5 للخفيفة و0.8 للثقيلة). اطبع Fare = القيمة. اسأل «Another? y/n» وتكرر عند y/Y فقط.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>وزن ومسافة ونوع وشاحنة ثم اختيار التكرار.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Fare = النتيجة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>do-while للتكرار.</li><li>تحقق من نوع الشاحنة.</li><li>معامل مختلف لكل نوع.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 10 20 h</span>
+<span class="term-in">❯ Y</span>
+<span class="term-in">❯ 5 8 l</span>
+<span class="term-in">❯ n</span>
+<span class="term-out">Fare = 160
+Another? y/n: Fare = 20
+Another? y/n: </span></pre></div></div><label class="work-label" for="ans-calculator-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-calculator-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double kg, km; char kind, again;
+    do {
+        cin &gt;&gt; kg &gt;&gt; km &gt;&gt; kind;
+        while (kind != &#39;l&#39; &amp;&amp; kind != &#39;h&#39;) cin &gt;&gt; kind;
+        double factor = (kind == &#39;l&#39;) ? 0.5 : 0.8;
+        cout &lt;&lt; &quot;Fare = &quot; &lt;&lt; kg * km * factor &lt;&lt; endl;
+        cout &lt;&lt; &quot;Another? y/n: &quot;; cin &gt;&gt; again;
+        while (again != &#39;y&#39; &amp;&amp; again != &#39;Y&#39; &amp;&amp; again != &#39;n&#39; &amp;&amp; again != &#39;N&#39;) cin &gt;&gt; again;
+    } while (again == &#39;y&#39; || again == &#39;Y&#39;);
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="z-pattern-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>رسم حرف T</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ الحجم n واطبع حرف T: الصف الأول كله نجوم، ثم نجمة واحدة في منتصف كل صف تالٍ. استعمل حلقتين متداخلتين.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>حجم صحيح.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>n سطرًا يشكّل T.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>حلقتان متداخلتان.</li><li>شرط الحد العلوي ومنتصف الأعمدة.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 5</span>
+<span class="term-out">*****
+  *  
+  *  
+  *  
+  *  </span></pre></div></div><label class="work-label" for="ans-z-pattern-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-z-pattern-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int n; cin &gt;&gt; n;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            if (i == 0 || j == n / 2) cout &lt;&lt; &quot;*&quot;;
+            else cout &lt;&lt; &quot; &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="series-m-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>متسلسلة العوامل ومثلث مقلوب</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ N. احسب M = مجموع (i! + 1)/(i + 2) من 1 إلى N. اطبع M أولًا. إن كانت M&gt;15 اطبع مثلثًا مقلوبًا من النجوم يبدأ عرضه N وينقص واحدًا كل سطر، وإلا اطبع N سطرًا فيه نجمة واحدة في العمود الأول ثم i نجمة في الصف i.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N صحيح.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>M ثم الرسمة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>حلقة داخلية للمضروب.</li><li>double للقسمة.</li><li>if على M.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 3</span>
+<span class="term-out">M = 2.81667
+*
+**
+***</span></pre></div></div><label class="work-label" for="ans-series-m-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-series-m-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int N; double M = 0;
+    cin &gt;&gt; N;
+    for (int i = 1; i &lt;= N; i++) {
+        int f = 1;
+        for (int j = 1; j &lt;= i; j++) f *= j;
+        M += (f + 1.0) / (i + 2.0);
+    }
+    cout &lt;&lt; &quot;M = &quot; &lt;&lt; M &lt;&lt; endl;
+    if (M &gt; 15) {
+        for (int i = N; i &gt;= 1; i--) {
+            for (int j = 1; j &lt;= i; j++) cout &lt;&lt; &quot;*&quot;;
+            cout &lt;&lt; endl;
+        }
+    } else {
+        for (int i = 1; i &lt;= N; i++) {
+            for (int j = 1; j &lt;= i; j++) cout &lt;&lt; &quot;*&quot;;
+            cout &lt;&lt; endl;
+        }
+    }
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="array1d-max-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>أكبر عدد زوجي في قائمة</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ خمسة أعداد صحيحة في مصفوفة. اكتب دالة MaxEven تستقبل المصفوفة وترجع أكبر عدد زوجي، أو ترجع -1 إن لم يوجد أي زوجي. اطبع من main: Max even = ثم النتيجة.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>خمسة أعداد صحيحة: -8 5 0 7 12.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Max even = 12.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>الدالة ترجع int.</li><li>افحص الزوجية بـ A[i] % 2 == 0.</li><li>الحالة الخاصة لا زوجي ترجع -1.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ -8 5 0 7 12</span>
+<span class="term-out">Max even = 12</span></pre></div></div><label class="work-label" for="ans-array1d-max-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-array1d-max-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int MaxEven(int A[], int n) {
+    int best = -1;
+    for (int i = 0; i &lt; n; i++)
+        if (A[i] % 2 == 0 &amp;&amp; (best == -1 || A[i] &gt; best)) best = A[i];
+    return best;
+}
+int main() {
+    int A[5];
+    for (int i = 0; i &lt; 5; i++) cin &gt;&gt; A[i];
+    cout &lt;&lt; &quot;Max even = &quot; &lt;&lt; MaxEven(A, 5) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="array2d-border-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>فوق القطر الرئيسي</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اقرأ مصفوفة int من 4×4. اكتب دالة AboveCount تستقبل المصفوفة وترجع عدد العناصر الواقعة فوق القطر الرئيسي (أي j &gt; i). اطبع من main: Above diagonal = ثم العدد.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>16 عددًا صحيحًا.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Above diagonal = ثم العدد.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>الدالة ترجع int.</li><li>الشرط j &gt; i فقط.</li><li>لا تحسب القطر نفسه.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 1 2 3 4</span>
+<span class="term-in">❯ 5 6 7 8</span>
+<span class="term-in">❯ 9 10 11 12</span>
+<span class="term-in">❯ 13 14 15 16</span>
+<span class="term-out">Above diagonal = 6</span></pre></div></div><label class="work-label" for="ans-array2d-border-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-array2d-border-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int AboveCount(int A[4][4]) {
+    int count = 0;
+    for (int i = 0; i &lt; 4; i++)
+        for (int j = 0; j &lt; 4; j++)
+            if (j &gt; i) count++;
+    return count;
+}
+int main() {
+    int A[4][4];
+    for (int i = 0; i &lt; 4; i++) for (int j = 0; j &lt; 4; j++) cin &gt;&gt; A[i][j];
+    cout &lt;&lt; &quot;Above diagonal = &quot; &lt;&lt; AboveCount(A) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><article class="question pattern-3" id="solve-function-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>دالة مكعب عدد</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اكتب دالة void Cube(int n) تستقبل n صحيحًا: إن كان n سالبًا اطبع negative input، وإلا اطبع Cube = ثم n×n×n. استدعها من main على n=4.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>n صحيح، المثال 4.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Cube = 64.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>الدالة void.</li><li>حماية السالب.</li><li>احسب بالضرب لا pow.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in dim">— لا إدخال —</span>
+<span class="term-out">Cube = 64</span></pre></div></div><label class="work-label" for="ans-solve-function-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-solve-function-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+void Cube(int n) {
+    if (n &lt; 0) cout &lt;&lt; &quot;negative input&quot; &lt;&lt; endl;
+    else cout &lt;&lt; &quot;Cube = &quot; &lt;&lt; n * n * n &lt;&lt; endl;
+}
+int main() { Cube(4); return 0; }</code></pre></div></details></article><article class="question pattern-3" id="sum-primes-p3"><header class="q-head"><div class="pattern-mark"><span class="pnum">٣</span><span class="plabel">النمط الثالث · إتقان</span></div><h2>مجموع مربعات كاملة</h2></header><div class="brief"><span class="otag">سؤال الامتحان الشامل</span><p>اكتب دالة IsSquare(int n) ترجع bool، ودالة SquareSum(int A, int B) ترجع مجموع الأعداد التي هي مربعات كاملة في [A,B]. اطبع من main مع A=3 وB=30: Square sum = ثم المجموع (المربعات 4، 9، 16، 25).</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>A=3، B=30.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Square sum = 54.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>IsSquare ترجع bool.</li><li>SquareSum ترجع int.</li><li>افحص sqrt دون أخطاء تقريب: أعد j*j==n.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li><li>&lt;cmath&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in dim">— لا إدخال —</span>
+<span class="term-out">Square sum = 54</span></pre></div></div><label class="work-label" for="ans-sum-primes-p3">ورقة الإجابة — اكتب حلك قبل الإفصاح</label><textarea class="work" id="ans-sum-primes-p3" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — بعد التسليم أو المحاولة الكاملة</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+using namespace std;
+bool IsSquare(int n) {
+    if (n &lt; 0) return false;
+    int j = (int)sqrt((double)n);
+    return j * j == n;
+}
+int SquareSum(int A, int B) {
+    int total = 0;
+    for (int n = A; n &lt;= B; n++) if (IsSquare(n)) total += n;
+    return total;
+}
+int main() { cout &lt;&lt; &quot;Square sum = &quot; &lt;&lt; SquareSum(3, 30) &lt;&lt; endl; return 0; }</code></pre></div></details></article><div class="hand-in"><h2>بعد الكتابة</h2><p>راجع كل إجابة على حدة، ثم افتح حلولها وقارن. لا تُغلق هذه الصفحة قبل أن تكتب محاولة لكل سؤال.</p><div class="exam-end">نهاية الامتحان الشامل — ١١ سؤالًا</div></div></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>

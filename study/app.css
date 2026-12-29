@@ -1,0 +1,11 @@
+/* extras for the normal stack */
+.draft-status{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:5px 0 12px;font-family:var(--sans);font-size:.74rem;color:var(--muted)}
+.draft-msg{color:var(--green)}
+.draft-clear{font-family:var(--sans);font-size:.72rem;padding:3px 9px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:2px}
+.draft-clear:hover{border-color:var(--ox);color:var(--ox-dark)}
+.exam-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 22px;padding:10px 12px;border:1px solid var(--rule);background:var(--paper2)}
+.submit-exam{font-family:var(--sans);font-weight:700;font-size:.84rem;background:var(--ox);color:#fff;border:1px solid var(--ox-dark);padding:7px 14px;cursor:pointer;border-radius:2px}
+.submit-exam:hover:not(:disabled){background:var(--ox-dark)}
+.submit-exam:disabled{background:var(--green);border-color:var(--green);cursor:default}
+.submit-note{font-family:var(--sans);font-size:.74rem;color:var(--muted);max-width:520px;line-height:1.7}
+@media print{.draft-status,.exam-actions,.draft-clear{display:none!important}}

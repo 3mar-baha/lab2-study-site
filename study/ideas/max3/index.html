@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٠٢ — أكبر ثلاثة أعداد بـ if و&amp;&amp; | مختبر حاسوب (٢)</title>
+<meta name="description" content="أكبر ثلاثة بجمل if فقط مع &amp;&amp;، دون else، مع اختيار أول أكبر عند التساوي.">
+<link rel="stylesheet" href="../../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../../app.css">
+<script defer src="../../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../../inventory/">جرد أوراق السنوات</a><a class="nav-main" href="../../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea active" href="../../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="../../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="../../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٠٢ من ١١ · لاب 4 — الاختيار · سهل</p><h1>أكبر ثلاثة أعداد بـ if و&amp;&amp;</h1><p class="dek">أكبر ثلاثة بجمل if فقط مع &amp;&amp;، دون else، مع اختيار أول أكبر عند التساوي.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="../../final/">٣ · الامتحان الشامل</a></div><div><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="max3-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>أكبر ثلاثة أعداد بدون else</h2><p class="source"><span>المصدر</span> Quiz-7.pdf — السؤال المطلوب</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Write a C++ program that :
+    • Reads three integers A, B, and C.
+    • Determines the maximum value among them.
+    • Prints the maximum value.
+    • Do not use else statements.
+    • Use only if statements with the logical operator &amp;&amp;.</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>اقرأ ثلاثة أعداد صحيحة.</li><li>المثال: 8 ثم 12 ثم 15.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>اطبع Max value is: ثم أكبر عدد، مرة واحدة فقط.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>لا تستعمل else إطلاقًا.</li><li>استعمل if مع &amp;&amp; فقط.</li><li>عند التساوي يُطبع أكبر واحد مرة واحدة.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 8 12 15</span>
+<span class="term-out">Enter value A: Enter value B: Enter value C: Max value is: 15</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>كل جملة if تفحص مرشحًا واحدًا: A ثم B ثم C.</li><li>الشروط الثلاثة متنافية: لو كان B هو الأكبر فشرط A يفشل؛ ولو كان A وB متساويين في الأعلى يفوز A فقط.</li><li>استعمال &gt;= في الفرعين الثاني والثالث كان سيطبع القيمة مرتين عند التساوي، ولذلك نكسر التساوي بـ &gt;.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int A, B, C;
+    cout &lt;&lt; &quot;Enter value A: &quot;; cin &gt;&gt; A;
+    cout &lt;&lt; &quot;Enter value B: &quot;; cin &gt;&gt; B;
+    cout &lt;&lt; &quot;Enter value C: &quot;; cin &gt;&gt; C;
+    if (A &gt;= B &amp;&amp; A &gt;= C) cout &lt;&lt; &quot;Max value is: &quot; &lt;&lt; A &lt;&lt; endl;
+    if (B &gt; A &amp;&amp; B &gt;= C) cout &lt;&lt; &quot;Max value is: &quot; &lt;&lt; B &lt;&lt; endl;
+    if (C &gt; A &amp;&amp; C &gt; B) cout &lt;&lt; &quot;Max value is: &quot; &lt;&lt; C &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>نسيان &amp;&amp; أو استعمال ||.</li><li>طباعة القيمة مرتين عند التساوي.</li><li>إضافة else للمخرج رغم منع السؤال لها.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="max3-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>أعلى ثلاثة عروض</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>ثلاث شركات تقدّم عروضًا لتنظيف مبنى. اقرأ العروض A وB وC واطبع عرض الفائز؛ عند التساوي يفوز الأسبق في الطلب. ممنوع else.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>3 عروض صحيحة.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Winning bid: ثم العرض الفائز.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>if مع &amp;&amp; فقط.</li><li>بلا else.</li><li>التساوي يفوز بالأسبق.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 450 390 390</span>
+<span class="term-out">Winning bid: 390</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>هذه المرة نريد الأصغر لأن العرض الأقل أفضل.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>اجعل الشرط الأول يفوز عند التساوي.</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>B يفوز فقط إذا كان أصغر من A وليس أكبر من C.</p></details><label class="work-label" for="ans-max3-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-max3-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int A, B, C;
+    cin &gt;&gt; A &gt;&gt; B &gt;&gt; C;
+    if (A &lt;= B &amp;&amp; A &lt;= C) cout &lt;&lt; &quot;Winning bid: &quot; &lt;&lt; A &lt;&lt; endl;
+    if (B &lt; A &amp;&amp; B &lt;= C) cout &lt;&lt; &quot;Winning bid: &quot; &lt;&lt; B &lt;&lt; endl;
+    if (C &lt; A &amp;&amp; C &lt; B) cout &lt;&lt; &quot;Winning bid: &quot; &lt;&lt; C &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/types-sum/"><small>الفكرة السابقة</small><span>٠١ — الأنواع والإدخال والجمع</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../ideas/grades/"><small>الفكرة التالية</small><span>٠٣ — سلسلة التقديرات وswitch</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>

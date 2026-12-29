@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٠٥ — الآلة الحاسبة بـ do-while | مختبر حاسوب (٢)</title>
+<meta name="description" content="قائمة آلة حاسبة: تحقق من العامل وre-ask عند القسمة على صفر، ثم تكرار بـ do-while.">
+<link rel="stylesheet" href="../../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../../app.css">
+<script defer src="../../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../../inventory/">جرد أوراق السنوات</a><a class="nav-main" href="../../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="../../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea active" href="../../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="../../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٠٥ من ١١ · لاب 5–6 — الحلقات · متوسط</p><h1>الآلة الحاسبة بـ do-while</h1><p class="dek">قائمة آلة حاسبة: تحقق من العامل وre-ask عند القسمة على صفر، ثم تكرار بـ do-while.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="../../final/">٣ · الامتحان الشامل</a></div><div><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="calculator-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>آلة حاسبة بأربع عمليات وتكرار</h2><p class="source"><span>المصدر</span> Quiz 6 - Do while.txt — Calculator Quiz</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Calculator Quiz
+1. Ask the user to enter two numbers, A and B. Then ask the user to enter an operator (+, -, *, /).
+ - If the user chooses '/', make sure that B is not equal to 0.
+ - If the user enters an invalid operator, keep asking until they enter a correct one.
+2. Display the result in the following format: A operator B = result
+3. After showing the result, ask the user if they want to perform another calculation using 'Y'/'N' or 'y'/'n' using do while loop.
+ - If the user enters any other character, keep asking them again until they enter a valid character.</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>A ثم B عددان عشريان.</li><li>العامل + أو - أو * أو /.</li><li>اختيار التكرار Y/N أو y/n.</li><li>المثال: 12 4 * Y 9 0 / 5 N.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>عند عامل غير صالح أعد الطلب برسالة.</li><li>عند القسمة على صفر أعد قراءة B.</li><li>اطبع A عامل B = الناتج، ثم اسأل عن التكرار.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>استعمل do-while للتكرار.</li><li>تحقق من العامل بحلقة حتى يكون صحيحًا.</li><li>احم القسمة على صفر.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 12 4 *</span>
+<span class="term-in">❯ Y</span>
+<span class="term-in">❯ 9 0 /</span>
+<span class="term-in">❯ 5</span>
+<span class="term-in">❯ N</span>
+<span class="term-out">A B op: 12 * 4 = 48
+Do you want play again (y/n): A B op: Cannot divide by zero, enter B again: 9 / 5 = 1.8
+Do you want play again (y/n): </span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>do-while ينفّذ الدورة مرة ثم يفحص شرط التكرار، فهو مناسب للقوائم التي يجب عرضها مرة على الأقل.</li><li>قبل الحساب نتحقق من العامل؛ لو كان '/' ثم B=0 نعيد قراءة B فقط حتى يصبح غير صفر.</li><li>switch ينفّذ العملية، والفاصلة المنقوطة بعد while (again...) ضرورية.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double A, B; char op, again;
+    do {
+        cout &lt;&lt; &quot;A B op: &quot;; cin &gt;&gt; A &gt;&gt; B &gt;&gt; op;
+        while (op != &#39;+&#39; &amp;&amp; op != &#39;-&#39; &amp;&amp; op != &#39;*&#39; &amp;&amp; op != &#39;/&#39;) {
+            cout &lt;&lt; &quot;Invalid operator, try again: &quot;; cin &gt;&gt; op;
+        }
+        if (op == &#39;/&#39;) {
+            while (B == 0) { cout &lt;&lt; &quot;Cannot divide by zero, enter B again: &quot;; cin &gt;&gt; B; }
+        }
+        double r = 0;
+        switch (op) {
+            case &#39;+&#39;: r = A + B; break;
+            case &#39;-&#39;: r = A - B; break;
+            case &#39;*&#39;: r = A * B; break;
+            case &#39;/&#39;: r = A / B; break;
+        }
+        cout &lt;&lt; A &lt;&lt; &#39; &#39; &lt;&lt; op &lt;&lt; &#39; &#39; &lt;&lt; B &lt;&lt; &quot; = &quot; &lt;&lt; r &lt;&lt; endl;
+        cout &lt;&lt; &quot;Do you want play again (y/n): &quot;; cin &gt;&gt; again;
+        while (again != &#39;Y&#39; &amp;&amp; again != &#39;y&#39; &amp;&amp; again != &#39;N&#39; &amp;&amp; again != &#39;n&#39;) {
+            cout &lt;&lt; &quot;Invalid choice, try again: &quot;; cin &gt;&gt; again;
+        }
+    } while (again == &#39;Y&#39; || again == &#39;y&#39;);
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>نسيان '*' في شرط صحة العامل (خطأ موجود في حل الملف).</li><li>القسمة على صفر رغم أن النص اشترط حمايتها.</li><li>نسيان الفاصلة المنقوطة بعد while الخاصة بالتكرار.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="calculator-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>مدرب العمليات الثنائية</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اقرأ X ثم Y عددين عشريين، ثم حرف العملية: a للجمع، s للطرح، m للضرب، d للقسمة. أعد طلب الحرف حتى يكون صالحًا. إن كانت d وY=0 أعد قراءة Y حتى تصبح غير صفر. اطبع X حرفًا Y = الناتج، ثم اسأل «Continue? y/n» وتكرر بـ do-while عند y أو Y.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>عددان عشريان ثم حرف ثم y/n.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>رسائل إعادة الطلب ثم الناتج.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>do-while للتكرار.</li><li>تحقق من الحرف.</li><li>حماية القسمة على صفر.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 20 4 m</span>
+<span class="term-in">❯ Y</span>
+<span class="term-in">❯ 7 0 d</span>
+<span class="term-in">❯ 2</span>
+<span class="term-in">❯ N</span>
+<span class="term-out">X Y op: 20 m 4 = 80
+Continue? y/n: X Y op: Zero divisor, Y again: 7 d 2 = 3.5
+Continue? y/n: </span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>اجعل شروط while تغطي الحروف الأربعة كاملة.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>عند d افحص Y ثم أعد قراءتها فقط.</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>استعمل do-while لأن السؤال يطلب التكرار.</p></details><label class="work-label" for="ans-calculator-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-calculator-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double X, Y; char op, again;
+    do {
+        cout &lt;&lt; &quot;X Y op: &quot;; cin &gt;&gt; X &gt;&gt; Y &gt;&gt; op;
+        while (op != &#39;a&#39; &amp;&amp; op != &#39;s&#39; &amp;&amp; op != &#39;m&#39; &amp;&amp; op != &#39;d&#39;) { cout &lt;&lt; &quot;Invalid op: &quot;; cin &gt;&gt; op; }
+        if (op == &#39;d&#39;) { while (Y == 0) { cout &lt;&lt; &quot;Zero divisor, Y again: &quot;; cin &gt;&gt; Y; } }
+        double r = 0;
+        if (op == &#39;a&#39;) r = X + Y;
+        else if (op == &#39;s&#39;) r = X - Y;
+        else if (op == &#39;m&#39;) r = X * Y;
+        else r = X / Y;
+        cout &lt;&lt; X &lt;&lt; &#39; &#39; &lt;&lt; op &lt;&lt; &#39; &#39; &lt;&lt; Y &lt;&lt; &quot; = &quot; &lt;&lt; r &lt;&lt; endl;
+        cout &lt;&lt; &quot;Continue? y/n: &quot;; cin &gt;&gt; again;
+        while (again != &#39;y&#39; &amp;&amp; again != &#39;Y&#39; &amp;&amp; again != &#39;n&#39; &amp;&amp; again != &#39;N&#39;) { cout &lt;&lt; &quot;Invalid choice: &quot;; cin &gt;&gt; again; }
+    } while (again == &#39;y&#39; || again == &#39;Y&#39;);
+    return 0;
+}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/billing-while/"><small>الفكرة السابقة</small><span>٠٤ — فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../ideas/z-pattern/"><small>الفكرة التالية</small><span>٠٦ — رسم حرف Z بحلقات متداخلة</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>

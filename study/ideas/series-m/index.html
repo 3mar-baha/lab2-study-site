@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٠٧ — متسلسلة المضروب واختيار رسمة | مختبر حاسوب (٢)</title>
+<meta name="description" content="حساب M = مجموع i!/(2i+3) بحلقتين ومتغير double، ثم if على قيمة M لاختيار شكل X أو مثلث الأعداد.">
+<link rel="stylesheet" href="../../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../../app.css">
+<script defer src="../../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../../inventory/">جرد أوراق السنوات</a><a class="nav-main" href="../../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="../../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="../../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea active" href="../../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٠٧ من ١١ · لاب 5–7 — الحلقات والرسم · صعب</p><h1>متسلسلة المضروب واختيار رسمة</h1><p class="dek">حساب M = مجموع i!/(2i+3) بحلقتين ومتغير double، ثم if على قيمة M لاختيار شكل X أو مثلث الأعداد.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="../../final/">٣ · الامتحان الشامل</a></div><div><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="series-m-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>متسلسلة i!/(2i+3) ثم نمط دايناميكي</h2><p class="source"><span>المصدر</span> 11.pdf — Write a C++ program</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Write a C++ program that :
+ 1. Defines a variable named N.
+ 2. Asks the user to enter the value of N.
+ 3. Find the following M = f(x) = Σ from i=1 to N of i! / (2*i+3).
+ Based on the value of M:
+ - If M is greater than 10, print the letter X using a pattern of size N.
+ - Otherwise, print a following pattern based on the size N:
+ 1
+ 22
+ 333
+ 4444</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N صحيح موجب.</li><li>المثال: 4.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>اطبع Value of M: ثم M.</li><li>إن كان M&gt;10 اطبع X بنجوم؛ وإلا اطبع مثلث الأعداد.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>احسب i! و(2i+3) داخل الحلقة.</li><li>استعمل double للمتسلسلة والكسر.</li><li>استعمل if لاختيار أحد النمطين.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 4</span>
+<span class="term-out">Enter the value of N: Value of M: 3.3342
+   1
+  22
+ 333
+4444</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>في كل دورة نحسب i! بحلقة داخلية تبدأ من 1، ثم نضيف i!/(2i+3) إلى M. القسمة decimal لأن 3.0 تجعل المقام double.</li><li>N=4: الحدود 1/5 + 2/7 + 6/9 + 24/11 ≈ 3.3342 وهي أصغر من 10.</li><li>لذلك يسلك الفرع else: مثلث الأعداد بمحاذاة اليمين؛ لكل صف i فراغات N−i ثم الرقم i مكررًا i مرة.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int N; double M = 0;
+    cout &lt;&lt; &quot;Enter the value of N: &quot;; cin &gt;&gt; N;
+    for (int i = 1; i &lt;= N; i++) {
+        int fact = 1;
+        for (int j = 1; j &lt;= i; j++) fact *= j;
+        M += fact / (2.0 * i + 3.0);
+    }
+    cout &lt;&lt; &quot;Value of M: &quot; &lt;&lt; M &lt;&lt; endl;
+    if (M &gt; 10) {
+        for (int i = 1; i &lt;= N; i++) {
+            for (int j = 1; j &lt;= N; j++) {
+                if (j == i || j == N + 1 - i) cout &lt;&lt; &quot;*&quot;;
+                else cout &lt;&lt; &quot; &quot;;
+            }
+            cout &lt;&lt; endl;
+        }
+    } else {
+        for (int i = 1; i &lt;= N; i++) {
+            for (int j = 1; j &lt;= N - i; j++) cout &lt;&lt; &quot; &quot;;
+            for (int j = 1; j &lt;= i; j++) cout &lt;&lt; i;
+            cout &lt;&lt; endl;
+        }
+    }
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>قسمة int/int فتضيع الكسور (3/9 = 0).</li><li>إعادة تهيئة fact في كل دورة.</li><li>استعمال الشرط N&gt;10 بدل M&gt;10.</li><li>نسيان المسافات في مثلث الأعداد.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="series-m-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>متسلسلة المربعات ومربع مفرّغ</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اقرأ N. احسب S = مجموع i^2/(i+4) من i=1 إلى N. إن كانت S&gt;20 اطبع مربعًا مفرّغًا من النجوم بضلع N، وإلا اطبع N سطرًا؛ الصف i فيه i نجمة متوزعة بمحاذاة اليسار. اطبع Value of S: ثم S أولًا.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N صحيح.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Value of S: ثم S، ثم الرسمة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>double للمتسلسلة.</li><li>if على S لا على N.</li><li>حلقتان متداخلتان للرسم.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 5</span>
+<span class="term-out">Value of S: 6.93016
+*
+**
+***
+****
+*****</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>S = 1/5 + 4/6 + 9/7 + 16/8 + 25/9.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>هل S أكبر من 20؟</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>سلسلة نجوم يسارية بسيطة إن لم تتجاوز 20.</p></details><label class="work-label" for="ans-series-m-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-series-m-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int N; double S = 0;
+    cin &gt;&gt; N;
+    for (int i = 1; i &lt;= N; i++) S += (double)(i * i) / (i + 4.0);
+    cout &lt;&lt; &quot;Value of S: &quot; &lt;&lt; S &lt;&lt; endl;
+    if (S &gt; 20) {
+        for (int i = 0; i &lt; N; i++) {
+            for (int j = 0; j &lt; N; j++) {
+                if (i == 0 || i == N - 1 || j == 0 || j == N - 1) cout &lt;&lt; &quot;*&quot;;
+                else cout &lt;&lt; &quot; &quot;;
+            }
+            cout &lt;&lt; endl;
+        }
+    } else {
+        for (int i = 1; i &lt;= N; i++) {
+            for (int j = 1; j &lt;= i; j++) cout &lt;&lt; &quot;*&quot;;
+            cout &lt;&lt; endl;
+        }
+    }
+    return 0;
+}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/z-pattern/"><small>الفكرة السابقة</small><span>٠٦ — رسم حرف Z بحلقات متداخلة</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../ideas/array1d-max/"><small>الفكرة التالية</small><span>٠٨ — أكبر عنصر في مصفوفة أحادية</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>
