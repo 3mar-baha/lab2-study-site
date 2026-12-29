@@ -1,6 +1,6 @@
 {
-  "compiled": 87,
-  "passed": 87,
+  "compiled": 96,
+  "passed": 96,
   "results": [
     {
       "id": "types-sum-p1",
@@ -436,6 +436,51 @@
       "id": "longest-sequence-p3",
       "status": "PASS",
       "stdout": "Longest = 4\n"
+    },
+    {
+      "id": "random-diagonal-p1",
+      "status": "PASS",
+      "stdout": "51 -1 -1 -1 -1 -1 \n-1 15 -1 -1 -1 -1 \n-1 -1 20 -1 -1 -1 \n-1 -1 -1 41 -1 -1 \n-1 -1 -1 -1 54 -1 \n-1 -1 -1 -1 -1 26 \n"
+    },
+    {
+      "id": "random-diagonal-p2",
+      "status": "PASS",
+      "stdout": "3 -2 -2 -2 -2 \n-2 6 -2 -2 -2 \n-2 -2 9 -2 -2 \n-2 -2 -2 12 -2 \n-2 -2 -2 -2 15 \n"
+    },
+    {
+      "id": "random-diagonal-p3",
+      "status": "PASS",
+      "stdout": "0 0 0 0 10 \n0 0 0 11 0 \n0 0 12 0 0 \n0 13 0 0 0 \n14 0 0 0 0 \n"
+    },
+    {
+      "id": "recursive-sum-p1",
+      "status": "PASS",
+      "stdout": "55\n"
+    },
+    {
+      "id": "recursive-sum-p2",
+      "status": "PASS",
+      "stdout": "120\n"
+    },
+    {
+      "id": "recursive-sum-p3",
+      "status": "PASS",
+      "stdout": "30\n"
+    },
+    {
+      "id": "recursive-max-array-p1",
+      "status": "PASS",
+      "stdout": "Max = 19\n"
+    },
+    {
+      "id": "recursive-max-array-p2",
+      "status": "PASS",
+      "stdout": "Min = 3\n"
+    },
+    {
+      "id": "recursive-max-array-p3",
+      "status": "PASS",
+      "stdout": "Count = 2\n"
     }
   ]
 }
