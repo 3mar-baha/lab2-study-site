@@ -1,6 +1,6 @@
 {
-  "compiled": 123,
-  "passed": 123,
+  "compiled": 132,
+  "passed": 132,
   "results": [
     {
       "id": "types-sum-p1",
@@ -616,6 +616,51 @@
       "id": "exam3-main-p3",
       "status": "PASS",
       "stdout": "9\n20\n"
+    },
+    {
+      "id": "final1-filli-p1",
+      "status": "PASS",
+      "stdout": "First row:\n-59 76 3 69 -26 -54 -79 -88 \n"
+    },
+    {
+      "id": "final1-filli-p2",
+      "status": "PASS",
+      "stdout": "First row:\n2 4 6 8 10 \n"
+    },
+    {
+      "id": "final1-filli-p3",
+      "status": "PASS",
+      "stdout": "1 0 0 0 \n0 1 0 0 \n0 0 1 0 \n0 0 0 1 \n"
+    },
+    {
+      "id": "final1-printi-p1",
+      "status": "PASS",
+      "stdout": "1 2 3 \n9 10 11 \n"
+    },
+    {
+      "id": "final1-printi-p2",
+      "status": "PASS",
+      "stdout": "1 2 \n5 6 \n9 10 \n"
+    },
+    {
+      "id": "final1-printi-p3",
+      "status": "PASS",
+      "stdout": "2 3 \n6 7 \n"
+    },
+    {
+      "id": "final1-sum-even-positive-p1",
+      "status": "PASS",
+      "stdout": "Sum = 66\n"
+    },
+    {
+      "id": "final1-sum-even-positive-p2",
+      "status": "PASS",
+      "stdout": "Sum = 5\n"
+    },
+    {
+      "id": "final1-sum-even-positive-p3",
+      "status": "PASS",
+      "stdout": "Sum = -12\n"
     }
   ]
 }
