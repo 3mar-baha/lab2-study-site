@@ -1,6 +1,6 @@
 {
-  "compiled": 147,
-  "passed": 147,
+  "compiled": 153,
+  "passed": 153,
   "results": [
     {
       "id": "types-sum-p1",
@@ -736,6 +736,36 @@
       "id": "final1-main-p3",
       "status": "PASS",
       "stdout": "5\n3\n16\n"
+    },
+    {
+      "id": "exam2-fill-p1",
+      "status": "PASS",
+      "stdout": "Z Z Z Z Z Z Z Z \n# X * * * * Z * \n# # X * * Z * * \n# # # X Z * * * \n# # # Z X * * * \n# # Z # # X * * \n# Z # # # # X * \nZ Z Z Z Z Z Z Z \n"
+    },
+    {
+      "id": "exam2-fill-p2",
+      "status": "PASS",
+      "stdout": "; ; O ; ; \n; O O O ; \nO O O O O \n; O O O ; \n; ; O ; ; \n"
+    },
+    {
+      "id": "exam2-fill-p3",
+      "status": "PASS",
+      "stdout": "* * * * * \n* . . . * \n* . . . * \n* . . . * \n* * * * * \n"
+    },
+    {
+      "id": "exam2-showcount-p1",
+      "status": "PASS",
+      "stdout": "X = 6\nZ = 22\n# = 18\n* = 18\n"
+    },
+    {
+      "id": "exam2-showcount-p2",
+      "status": "PASS",
+      "stdout": "X = 3\nO = 3\n"
+    },
+    {
+      "id": "exam2-showcount-p3",
+      "status": "PASS",
+      "stdout": "Vowels = 5\n"
     }
   ]
 }
