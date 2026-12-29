@@ -1,6 +1,6 @@
 {
-  "compiled": 108,
-  "passed": 108,
+  "compiled": 114,
+  "passed": 114,
   "results": [
     {
       "id": "types-sum-p1",
@@ -541,6 +541,36 @@
       "id": "vs2022-first-project-p3",
       "status": "PASS",
       "stdout": "C++ path\nCompile\nRun\n"
+    },
+    {
+      "id": "exam3-fillmatrix-p1",
+      "status": "PASS",
+      "stdout": "7 7 7 7 7 \n76 7 7 7 7 \n88 99 7 7 7 \n69 64 51 7 7 \n95 89 69 79 7 \n"
+    },
+    {
+      "id": "exam3-fillmatrix-p2",
+      "status": "PASS",
+      "stdout": "0 0 0 0 \n1 0 0 0 \n2 3 0 0 \n3 4 5 0 \n"
+    },
+    {
+      "id": "exam3-fillmatrix-p3",
+      "status": "PASS",
+      "stdout": "0 5 5 5 5 \n0 0 5 5 5 \n0 0 0 5 5 \n0 0 0 0 5 \n0 0 0 0 0 \n"
+    },
+    {
+      "id": "exam3-rowsums-p1",
+      "status": "PASS",
+      "stdout": "15 40 65 90 115 \n"
+    },
+    {
+      "id": "exam3-rowsums-p2",
+      "status": "PASS",
+      "stdout": "28 32 36 40 \n"
+    },
+    {
+      "id": "exam3-rowsums-p3",
+      "status": "PASS",
+      "stdout": "2.5 6.5 10.5 14.5 \n"
     }
   ]
 }
