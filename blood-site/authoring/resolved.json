@@ -3440,6 +3440,89 @@
     "code": "#include <iostream>\nusing namespace std;\nvoid UpdateColumn(int A[4][4]){ for(int i=0;i<4;i++)A[i][3]*=4; for(int i=0;i<4;i++){for(int j=0;j<4;j++)cout<<A[i][j]<<\" \";cout<<endl;} }\nint main(){ int A[4][4]; for(int i=0;i<4;i++)for(int j=0;j<4;j++)A[i][j]=i*4+j+1; UpdateColumn(A); return 0; }",
     "stdout": "1 2 3 16 \n5 6 7 32 \n9 10 11 48 \n13 14 15 64 \n"
    }
+  },
+  {
+   "id": "exam3-main",
+   "num": "٤١",
+   "title": "main امتحان 3: تنسيق سبع دوال",
+   "lab": "امتحان 3 القديم — Q8 (Lab12 + Lab13)",
+   "difficulty": "صعب",
+   "summary": "برنامج كامل: يملأ 5×5 ويطبعها ويحدّث الصف الثالث ويجمع الصفوف ويجد أكبر مجموع ويستدعي Solve على x من المستخدم ثم يطبع الحدود.",
+   "p1": {
+    "title": "تنفيذ main لامتحان 3",
+    "source": "امتحان 3.pdf — السؤال Q8",
+    "original": "Q8) the implementation of the main function: (12 Marks)\n1) Print Your university ID and your name\n2) Declare 2D array A with Size 5*5 of Integer\n3) Call FillMatrix using Array A as Parmeter\n4) Call print using Array A as Parmeter\n5) Call Update using Array A as Parmeter\n6) Declare an integer variable size and assign it to 5\n7) Declare 1d array B using size variable to Array Size\n8) Call SUMR using Array A and B as Parameters\n9) Call Maxelements using Array B and size as Parameters\n10) Define x as an integer variable and insert it by user\n11) Call Solve using x as Parmeter\n12) Call DrawBorder using Array A as Parmeter",
+    "inputs": [
+     "x صحيح موجب، المثال 2."
+    ],
+    "outputs": [
+     "يطبع المصفوفة، ثم المحدّثة، ثم مجموعات الصفوف، ثم أكبر مجموع، ثم Solve(2)، ثم حدود المصفوفة."
+    ],
+    "constraints": [
+     "ابدأ بتصريح الدوال قبل main.",
+     "main ينسّق الاستدعاءات بالترتيب.",
+     "اطبع نتيجة MaxElement لإظهارها."
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<cstdlib>"
+    ],
+    "stdin": "2",
+    "code": "#include <iostream>\n#include <cmath>\n#include <cstdlib>\nusing namespace std;\nvoid FillMatrix(int A[5][5]) { for(int i=0;i<5;i++)for(int j=0;j<5;j++) A[i][j]=(j<i)?rand()%66+35:7; }\nvoid Print(int A[5][5]) { for(int i=0;i<5;i++){for(int j=0;j<5;j++)cout<<A[i][j]<<\" \";cout<<endl;} }\nvoid Update(int A[5][5]) { for(int j=0;j<5;j++)A[2][j]*=3; cout<<\"After update:\"<<endl; Print(A); }\nvoid SUMR(int A[5][5], int B[5]) { for(int i=0;i<5;i++){int s=0;for(int j=0;j<5;j++)s+=A[i][j];B[i]=s;} for(int i=0;i<5;i++)cout<<B[i]<<\" \";cout<<endl; }\nint MaxElement(int B[5], int size) { int m=B[0]; for(int i=1;i<size;i++)if(B[i]>m)m=B[i]; return m; }\nvoid Solve(int x) { if(x>0)cout<<sqrt(x+1)/fabs(3.0*x)+pow(x,5)<<endl; else cout<<\"Wrong Inputs\"<<endl; }\nvoid DrawBorder(int A[5][5]) { for(int i=0;i<5;i++){for(int j=0;j<5;j++){if(i==0||i==4||j==0||j==4)cout<<A[i][j]<<\" \";else cout<<\"  \";}cout<<endl;} }\nint main() {\n    cout << \"Name UID\" << endl;\n    int A[5][5]; srand(1); FillMatrix(A); Print(A);\n    Update(A);\n    int size=5; int B[size]; SUMR(A,B);\n    cout << \"Max row sum = \" << MaxElement(B,size) << endl;\n    int x; cin >> x; Solve(x);\n    DrawBorder(A);\n    return 0;\n}",
+    "explain": [
+     "نبدأ بتصريح الدوال السبع قبل main ثم نعرّفها بعده.",
+     "main يملأ A ببذرة ثابتة للعرض، يطبعها، ثم Update يضرب الصف الثالث في 3 ويطبع المحدّثة.",
+     "SUMR يخزن مجموع كل صف في B ويطبعها، ثم MaxElement يرجع أكبر مجموع (110) ونطبعه، ثم Solve(2)=32.2887، وأخيرًا DrawBorder يطبع إطار A بعد التحديث."
+    ],
+    "traps": [
+     "استدعاء دالة قبل تعريفها أو تصريحها.",
+     "نسيان تمرير size إلى MaxElement.",
+     "طباعة B قبل أن يعبئها SUMR."
+    ],
+    "stdout": "Name UID\n7 7 7 7 7 \n76 7 7 7 7 \n88 99 7 7 7 \n69 64 51 7 7 \n95 89 69 79 7 \nAfter update:\n7 7 7 7 7 \n76 7 7 7 7 \n264 297 21 21 21 \n69 64 51 7 7 \n95 89 69 79 7 \n35 104 624 198 339 \nMax row sum = 624\n32.2887\n7 7 7 7 7 \n76       7 \n264       21 \n69       7 \n95 89 69 79 7 \n"
+   },
+   "p2": {
+    "title": "main مصغّر: دالتان فقط",
+    "context": "اكتب main يصرّح Fill وPrint: Fill تملأ 3×3 بالقيمة i+j+1، وPrint تطبعها، ثم استدعِهما بالترتيب واطبع Done في النهاية.",
+    "inputs": [],
+    "outputs": [
+     "المصفوفة ثم Done."
+    ],
+    "constraints": [
+     "تصريح قبل main",
+     "استدعاء Fill ثم Print ثم Done"
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nvoid Fill(int A[3][3]);\nvoid Print(int A[3][3]);\nvoid Fill(int A[3][3]){for(int i=0;i<3;i++)for(int j=0;j<3;j++)A[i][j]=i+j+1;}\nvoid Print(int A[3][3]){for(int i=0;i<3;i++){for(int j=0;j<3;j++)cout<<A[i][j]<<\" \";cout<<endl;}}\nint main(){int A[3][3];Fill(A);Print(A);cout<<\"Done\"<<endl;return 0;}",
+    "hints": [
+     "صرّح بالدالتين قبل main.",
+     "املأ ثم اطبع لا العكس.",
+     "اطبع Done بعد نجاح الاستدعاءين."
+    ],
+    "stdout": "1 2 3 \n2 3 4 \n3 4 5 \nDone\n"
+   },
+   "p3": {
+    "title": "main: تجميع جمع وضرب",
+    "context": "اكتب دالتين Add(a,b) ترجع a+b وMul(a,b) ترجع a*b، ثم main يطبع ناتج Add(4,5) ثم Mul(4,5).",
+    "inputs": [],
+    "outputs": [
+     "9 ثم 20."
+    ],
+    "constraints": [
+     "دالتان ترجعان int",
+     "استدعاء من main"
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nint Add(int a,int b){return a+b;}\nint Mul(int a,int b){return a*b;}\nint main(){cout<<Add(4,5)<<endl;cout<<Mul(4,5)<<endl;return 0;}",
+    "stdout": "9\n20\n"
+   }
   }
  ],
  "papers": [

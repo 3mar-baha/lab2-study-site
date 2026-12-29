@@ -1,6 +1,6 @@
 {
-  "compiled": 120,
-  "passed": 120,
+  "compiled": 123,
+  "passed": 123,
   "results": [
     {
       "id": "types-sum-p1",
@@ -601,6 +601,21 @@
       "id": "exam3-update-p3",
       "status": "PASS",
       "stdout": "1 2 3 16 \n5 6 7 32 \n9 10 11 48 \n13 14 15 64 \n"
+    },
+    {
+      "id": "exam3-main-p1",
+      "status": "PASS",
+      "stdout": "Name UID\n7 7 7 7 7 \n76 7 7 7 7 \n88 99 7 7 7 \n69 64 51 7 7 \n95 89 69 79 7 \nAfter update:\n7 7 7 7 7 \n76 7 7 7 7 \n264 297 21 21 21 \n69 64 51 7 7 \n95 89 69 79 7 \n35 104 624 198 339 \nMax row sum = 624\n32.2887\n7 7 7 7 7 \n76       7 \n264       21 \n69       7 \n95 89 69 79 7 \n"
+    },
+    {
+      "id": "exam3-main-p2",
+      "status": "PASS",
+      "stdout": "1 2 3 \n2 3 4 \n3 4 5 \nDone\n"
+    },
+    {
+      "id": "exam3-main-p3",
+      "status": "PASS",
+      "stdout": "9\n20\n"
     }
   ]
 }
