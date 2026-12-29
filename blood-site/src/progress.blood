@@ -1,0 +1,162 @@
+/// Three-pattern progress tracker island. One instance per idea (state = idea id).
+/// Persists three flags in localStorage under lab2-progress-<idea>.
+namespace lab2progress
+
+@derive(Copy, Eq, Show)
+pub enum Msg {
+    Toggle(u32)
+}
+
+pub struct State {
+    pub idea: str
+    pub p1: bool
+    pub p2: bool
+    pub p3: bool
+}
+
+@derive(Copy)
+pub struct Params {
+    pub idea: str
+}
+
+priv fn key_of(idea: str) -> str {
+    "lab2-progress-${idea}"
+}
+
+pub fn init_state(raw: str) -> State {
+    State { idea: raw.trim().clone(), p1: false, p2: false, p3: false }
+}
+
+priv fn encode(s: State) -> str {
+    let a = if s.p1 { "1" } else { "0" }
+    let b = if s.p2 { "1" } else { "0" }
+    let c = if s.p3 { "1" } else { "0" }
+    "${a}${b}${c}"
+}
+
+priv fn load(mut s: State, raw: str) {
+    if raw.len() >= 3u64 {
+        s.p1 = raw.byte(0u64) == 49u8
+        s.p2 = raw.byte(1u64) == 49u8
+        s.p3 = raw.byte(2u64) == 49u8
+    }
+}
+
+priv fn init(mut s: State, mut cmds: web.Cmds<Msg>) {
+    cmds.storage_get(1u32, key_of(s.idea))
+}
+
+@derive(Copy, Eq, Show)
+pub enum Msg2 { Noop }
+
+pub fn on(mut s: State, move msg: Msg, _ev: web.Event, mut cmds: web.Cmds<Msg>) -> bool {
+    match msg {
+        .Toggle(i) => {
+            match i {
+                0u32 => s.p1 = !s.p1,
+                1u32 => s.p2 = !s.p2,
+                _ => s.p3 = !s.p3,
+            }
+        }
+    }
+    cmds.storage_set(key_of(s.idea), encode(s))
+    true
+}
+
+pub fn notify(mut s: State, ev: web.HostEvent, _cmds: web.Cmds<Msg>) -> bool {
+    match ev {
+        .Storage(id, val) if id == 1u32 => {
+            load(mut s, val)
+            true
+        }
+        _ => false,
+    }
+}
+
+priv fn pill(mut v: web.View<Msg>, idx: u32, label: str, title: str, on: bool) {
+    v.button { v =>
+        v.type_attr("button")
+        v.class(if on { "track-pill track-on" } else { "track-pill" })
+        v.attr("title", title)
+        v.attr("aria-pressed", if on { "true" } else { "false" })
+        v.on_click(.Toggle(idx))
+        v.text(label)
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("tracker")
+        v.span { v =>
+            v.class("tracker-title")
+            v.text("تقدمك في هذه الفكرة")
+        }
+        v.div { v =>
+            v.class("tracker-row")
+            pill(mut v, 0u32, "١ · درست الأصل", "درست سؤال النمط الأول وشرحه", s.p1)
+            pill(mut v, 1u32, "٢ · حللت المشابه", "حللت سؤال النمط الثاني بنفسك", s.p2)
+            pill(mut v, 2u32, "٣ · أتقنت في الامتحان", "أجبت عن نصيب هذه الفكرة في النمط الثالث", s.p3)
+        }
+        v.p { v =>
+            v.class("tracker-note")
+            v.text(if s.p1 && s.p2 && s.p3 { "أتممت الأنماط الثلاثة لهذه الفكرة." } else { "اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح." })
+        }
+    }
+}
+
+@export("bw_open")
+pub fn bw_open(init_bytes: [u8]) -> u64 {
+    let raw = std.text.from_utf8_lossy(init_bytes)
+    std.hot.box_new(web.IslandHost.new<State, Msg>(init_state(raw)))
+}
+
+@export("bw_close")
+pub fn bw_close(handle: u64) -> u32 {
+    if std.hot.try_box_drop<web.IslandHost<State, Msg>>(handle) { 1u32 } else { 0u32 }
+}
+
+@export("bw_mount")
+pub fn bw_mount(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.mount_with(init, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_resume")
+pub fn bw_resume(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.resume_with(init, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_event")
+pub fn bw_event(handle: u64, slot: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let val = std.text.from_utf8_lossy(payload)
+    let n = h.dispatch(slot, val, on, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_notify")
+pub fn bw_notify(handle: u64, kind: u32, req_id: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let val = std.text.from_utf8_lossy(payload)
+    h.cmds.clear()
+    let dirty = notify(mut h.state, web.HostEvent.decode(kind, req_id, val), h.cmds)
+    let n = h.settle(dirty, on, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_flush")
+pub fn bw_flush(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.flush(mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+

@@ -1,0 +1,9 @@
+Package {
+    name: "lab2search"
+    src: "."
+    entry: "lab2search.bw_open"
+    deps: [Dep { name: "web", caps: [] }]
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["bw_*"] }
+}

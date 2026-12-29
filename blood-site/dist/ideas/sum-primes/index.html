@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>١١ — دالة تجمع الأولية بين عددين | مختبر حاسوب (٢)</title>
+<meta name="description" content="دالة Sum تستدعي IsPrime لتجمع الأولية في [X,Y] وتطبعها ثم ترجع المجموع.">
+<link rel="stylesheet" href="/assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+<script>window.__bw_q=[];document.addEventListener('click',function(e){if(window.__bw_ready)return;var el=e.target&&e.target.closest&&e.target.closest('[data-bw-island]');if(el){if(e.target.closest('a[href]'))return;e.preventDefault();window.__bw_q.push([el,e.target])}},true)</script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="/">الفهرس وطريقة الدراسة</a><a class="nav-main" href="/inventory/">جرد أوراق السنوات</a><a class="nav-main" href="/final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="/ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="/ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="/ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="/ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="/ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="/ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="/ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="/ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="/ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="/ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea active" href="/ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ١١ من ١١ · لاب 9 — الدوال، الجزء الثاني · صعب</p><h1>دالة تجمع الأولية بين عددين</h1><p class="dek">دالة Sum تستدعي IsPrime لتجمع الأولية في [X,Y] وتطبعها ثم ترجع المجموع.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div><div data-bw-island="progress-sum-primes" data-bw-src="/assets/progress.c7ce08c941a2.wasm" data-bw-on="visible" data-bw-state="sum-primes"><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="sum-primes-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>Sum primes بين X وY</h2><p class="source"><span>المصدر</span> امتحان 2.pdf — السؤال Q5</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Q5) Write a function Sum that receives a tow Integers from main as a parameter, then return a Sum of Prime Numbers between X and Y (6 Marks)</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>عددان صحيحان X ثم Y من main، المثال 10 ثم 20.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>تطبع الدالة الأعداد الأولية في المجال مفصولة بمسافة ثم سطرًا جديدًا.</li><li>ترجع المجموع، وتطبع main: Sum = ثم القيمة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>اكتب دالة مساعدة IsPrime ترجع bool.</li><li>الدالة Sum ترجع int.</li><li>العدد 1 ليس أوليًا؛ الشرط i &lt; Number.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in dim">— لا إدخال —</span>
+<span class="term-out">Sum = 11 13 17 19 
+60</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>IsPrime تقصي القسمة على أي عدد بين 2 وn−1؛ n&lt;2 فورًا false.</li><li>Sum تمر من X إلى Y شاملة الطرفين وتجمع ما يوافق IsPrime فقط.</li><li>في 10..20 الأولية 11 و13 و17 و19 ومجموعها 60.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود" data-bw-copy="#include &lt;iostream&gt;
+using namespace std;
+bool IsPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; i &lt; n; i++) if (n % i == 0) return false;
+    return true;
+}
+int Sum(int X, int Y) {
+    int total = 0;
+    for (int i = X; i &lt;= Y; i++)
+        if (IsPrime(i)) { cout &lt;&lt; i &lt;&lt; &quot; &quot;; total += i; }
+    cout &lt;&lt; endl;
+    return total;
+}
+int main() {
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; Sum(10, 20) &lt;&lt; endl;
+    return 0;
+}" data-bw-copied="تم النسخ ✓">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+bool IsPrime(int n) {
+    if (n &lt; 2) return false;
+    for (int i = 2; i &lt; n; i++) if (n % i == 0) return false;
+    return true;
+}
+int Sum(int X, int Y) {
+    int total = 0;
+    for (int i = X; i &lt;= Y; i++)
+        if (IsPrime(i)) { cout &lt;&lt; i &lt;&lt; &quot; &quot;; total += i; }
+    cout &lt;&lt; endl;
+    return total;
+}
+int main() {
+    cout &lt;&lt; &quot;Sum = &quot; &lt;&lt; Sum(10, 20) &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>نسيان أن 1 ليس أوليًا فيخرج كأولي عندما X&lt;=1.</li><li>إرجاع أول عدد أولي فقط بدل المجموع.</li><li>شرط i&lt;=n في IsPrime فلا يهم؛ الأهم n&lt;2.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="sum-primes-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>عدّ المضاعفات في مجال</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اكتب دالة CountMultiples(int A, int B, int K) ترجع عدد المضاعفات الصحيحة الموجبة للعدد K في [A,B]، ودالة مساعدة IsMultiple(int n,int k) ترجع bool. استدعها من main مع A=5 وB=22 وK=3 واطبع Count = ثم العدد.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>A=5، B=22، K=3 ثوابت في main.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>Count = 6.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>دالة مساعدة IsMultiple ترجع bool.</li><li>CountMultiples ترجع int.</li><li>المضاعف يشمل 21 وليس 3 لأن المجال يبدأ من 5.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in dim">— لا إدخال —</span>
+<span class="term-out">Count = 6</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>ابدأ من A إلى B شاملة.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>العدد مضاعف لـK إذا كان باقي قسمته على K صفرًا.</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>المضاعفات في المجال: 6، 9، 12، 15، 18، 21.</p></details><label class="work-label" for="ans-sum-primes-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-sum-primes-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود" data-bw-copy="#include &lt;iostream&gt;
+using namespace std;
+bool IsMultiple(int n, int k) { return k != 0 &amp;&amp; n % k == 0; }
+int CountMultiples(int A, int B, int K) {
+    int c = 0;
+    for (int n = A; n &lt;= B; n++) if (IsMultiple(n, K)) c++;
+    return c;
+}
+int main() { cout &lt;&lt; &quot;Count = &quot; &lt;&lt; CountMultiples(5, 22, 3) &lt;&lt; endl; return 0; }" data-bw-copied="تم النسخ ✓">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+bool IsMultiple(int n, int k) { return k != 0 &amp;&amp; n % k == 0; }
+int CountMultiples(int A, int B, int K) {
+    int c = 0;
+    for (int n = A; n &lt;= B; n++) if (IsMultiple(n, K)) c++;
+    return c;
+}
+int main() { cout &lt;&lt; &quot;Count = &quot; &lt;&lt; CountMultiples(5, 22, 3) &lt;&lt; endl; return 0; }</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="/ideas/solve-function/"><small>الفكرة السابقة</small><span>١٠ — دالة تحسب قيمة وتطبعها</span></a><a class="to-index" href="/">الفهرس</a><a class="pn next" href="/final/"><small>بعد إتمام الأفكار</small><span>الامتحان الشامل — النمط ٣</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="/inventory/">المنهجية والفجوات</a></footer>
+</div>
+<script type="module" src="/assets/blood-dom.4bd58b47543f.js"></script>
+</body>
+</html>

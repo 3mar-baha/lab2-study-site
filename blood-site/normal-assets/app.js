@@ -1,0 +1,133 @@
+/* Normal-stack behaviours for the study book. No dependencies. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var speech = { done: 'تم', copy: 'نسخ الكود', copied: 'تم النسخ ✓', couldNot: 'انسخ يدويًا' };
+
+  function toast(el, msg) {
+    var old = el.textContent; el.textContent = msg;
+    clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = old; }, 1800);
+  }
+
+  /* ---------- progress per idea and pattern ---------- */
+  $$('.tracker').forEach(function (box) {
+    var idea = (location.pathname.match(/\/ideas\/([^/]+)\//) || [])[1];
+    if (!idea) return;
+    var key = 'lab2-progress-' + idea;
+    var pills = $$('.track-pill', box);
+    var state = (store.get(key) || '000').split('');
+    function paint() {
+      pills.forEach(function (b, i) { b.classList.toggle('track-on', state[i] === '1'); b.setAttribute('aria-pressed', state[i] === '1' ? 'true' : 'false'); });
+      var note = $('.tracker-note', box);
+      if (note) note.textContent = state.join('') === '111' ? 'أتممت الأنماط الثلاثة لهذه الفكرة.' : 'اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.';
+    }
+    pills.forEach(function (b, i) {
+      b.addEventListener('click', function () { state[i] = state[i] === '1' ? '0' : '1'; store.set(key, state.join('')); paint(); });
+    });
+    paint();
+  });
+
+  /* ---------- search / filter ---------- */
+  var finder = $('.finder');
+  if (finder) {
+    var input = $('.finder-input', finder);
+    var items = $$('.finder-list li', finder);
+    var count = $('.finder-count', finder);
+    function filter() {
+      var raw = (input.value || '').trim().toLowerCase();
+      var shown = 0;
+      items.forEach(function (li) {
+        var hay = li.textContent.toLowerCase();
+        var ok = raw === '' || hay.indexOf(raw) !== -1;
+        li.style.display = ok ? '' : 'none'; if (ok) shown++;
+      });
+      if (count) count.textContent = raw === '' ? 'كل الأفكار (' + items.length + '). اكتب كلمة لتصفية القائمة.' : shown + ' نتيجة لـ «' + input.value.trim() + '». القائمة تُرشَّح دون إعادة تحميل.';
+    }
+    input.addEventListener('input', filter);
+    filter();
+  }
+
+  /* ---------- timer ---------- */
+  var timer = $('.timer');
+  if (timer) {
+    var clock = $('.timer-clock', timer);
+    var btns = $$('.timer-btn', timer);
+    var left = 5400, tick = null, running = false;
+    function draw() {
+      var m = Math.floor(left / 60), s = left % 60;
+      if (clock) clock.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function stop() { running = false; if (tick) clearInterval(tick); tick = null; }
+    if (btns[0]) btns[0].addEventListener('click', function () {
+      if (running || left <= 0) return; running = true;
+      tick = setInterval(function () { if (left > 0) { left--; draw(); } if (left <= 0) stop(); }, 1000);
+    });
+    if (btns[1]) btns[1].addEventListener('click', stop);
+    if (btns[2]) btns[2].addEventListener('click', function () { stop(); left = 5400; draw(); });
+    draw();
+  }
+
+  /* ---------- copy code ---------- */
+  $$('.copybtn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var block = btn.closest('.codeblock'), code = block ? $('pre.code code', block) : null;
+      if (!code) return;
+      var text = code.textContent;
+      function legacy() {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); return ok;
+      }
+      function done(ok) { btn.textContent = ok ? speech.copied : speech.couldNot; setTimeout(function () { btn.textContent = speech.copy; }, 1800); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacy()); });
+      else done(legacy());
+    });
+  });
+
+  /* ---------- draft saving for every workspace textarea ---------- */
+  $$('textarea.work').forEach(function (ta) {
+    var key = 'lab2-draft-' + (ta.id || 'x');
+    var saved = store.get(key);
+    if (saved !== null) ta.value = saved;
+    var bar = document.createElement('div'); bar.className = 'draft-status';
+    var msg = document.createElement('span'); msg.className = 'draft-msg';
+    msg.textContent = saved ? 'استُعيدت مسودتك المحفوظة.' : 'مسودة الحل تُحفظ تلقائيًا في هذا المتصفح.';
+    var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'draft-clear'; clear.textContent = 'امسح المسودة';
+    bar.appendChild(msg); bar.appendChild(clear); ta.parentNode.insertBefore(bar, ta.nextSibling);
+    var t = null;
+    function save() {
+      if (ta.value) store.set(key, ta.value); else store.set(key, '');
+      msg.textContent = 'حُفظت المسودة ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+    }
+    ta.addEventListener('input', function () { clearTimeout(t); t = setTimeout(save, 350); });
+    ta.addEventListener('blur', function () { clearTimeout(t); save(); });
+    clear.addEventListener('click', function () { if (!ta.value) return; ta.value = ''; store.set(key, ''); msg.textContent = 'مُسحت المسودة.'; ta.focus(); });
+  });
+
+  /* ---------- final exam: submit and reveal all ---------- */
+  var examHead = $('.exam-rule');
+  if (examHead) {
+    var wrap = document.createElement('div'); wrap.className = 'exam-actions';
+    var submit = document.createElement('button'); submit.type = 'button'; submit.className = 'submit-exam'; submit.textContent = 'سلّم الامتحان واعرض كل الحلول';
+    var note = document.createElement('span'); note.className = 'submit-note'; note.textContent = 'اكتب محاولة لكل سؤال أولًا. التسليم يفتح الحلول النموذجية للأسئلة كلها مرة واحدة.';
+    wrap.appendChild(submit); wrap.appendChild(note); examHead.parentNode.insertBefore(wrap, examHead.nextSibling);
+    function revealAll(state) {
+      $$('details.solution').forEach(function (d) { d.open = state; });
+    }
+    submit.addEventListener('click', function () {
+      var ok = store.get('lab2-exam-submitted');
+      if (ok !== '1' && !window.confirm('هل انتهيت من محاولة جميع الأسئلة؟ ستُفتح الحلول النموذجية كلها.')) return;
+      store.set('lab2-exam-submitted', '1');
+      revealAll(true);
+      submit.textContent = 'تم التسليم — الحلول مفتوحة'; submit.disabled = true;
+      note.textContent = 'فُتحت الحلول بعد التسليم. يمكنك مراجعة كل سؤال ثم العودة إلى الفكرة عبر الفهرس.';
+    });
+    if (store.get('lab2-exam-submitted') === '1') { submit.disabled = true; submit.textContent = 'تم التسليم — الحلول مفتوحة'; }
+  }
+})();

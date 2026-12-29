@@ -1,0 +1,101 @@
+namespace lab2timer
+
+@derive(Copy, Eq, Show)
+pub enum Msg { Start, Pause, Reset }
+
+pub struct State { pub left: u32, pub running: bool }
+
+pub fn init_state(raw: str) -> State { State { left: 5400u32, running: false } }
+
+pub fn on(mut s: State, move msg: Msg, _ev: web.Event, mut cmds: web.Cmds<Msg>) -> bool {
+    match msg {
+        .Start => { if !s.running && s.left > 0u32 { s.running = true; cmds.timeout(1u32, 1000u32) } }
+        .Pause => s.running = false,
+        .Reset => { s.left = 5400u32; s.running = false }
+    }
+    true
+}
+
+pub fn notify(mut s: State, ev: web.HostEvent, mut cmds: web.Cmds<Msg>) -> bool {
+    match ev {
+        .Timeout(1u32) if s.running => {
+            if s.left > 0u32 { s.left -= 1u32 }
+            if s.left > 0u32 { cmds.timeout(1u32, 1000u32) } else { s.running = false }
+            true
+        }
+        _ => false,
+    }
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    let m = s.left / 60u32
+    let sec = s.left % 60u32
+    let ms = if m < 10u32 { "0${m}" } else { "${m}" }
+    let ss = if sec < 10u32 { "0${sec}" } else { "${sec}" }
+    v.div { v =>
+        v.class("timer")
+        v.span { v => v.class("timer-label"); v.text("مؤقّت الامتحان — ٩٠ دقيقة") }
+        v.span { v => v.class("timer-clock"); v.text("${ms}:${ss}") }
+        v.button { v => v.type_attr("button"); v.class("timer-btn"); v.on_click(.Start); v.text("ابدأ") }
+        v.button { v => v.type_attr("button"); v.class("timer-btn"); v.on_click(.Pause); v.text("إيقاف مؤقت") }
+        v.button { v => v.type_attr("button"); v.class("timer-btn"); v.on_click(.Reset); v.text("تصفير") }
+    }
+}
+
+@export("bw_open")
+pub fn bw_open(init_bytes: [u8]) -> u64 {
+    std.hot.box_new(web.IslandHost.new<State, Msg>(init_state("")))
+}
+
+@export("bw_close")
+pub fn bw_close(handle: u64) -> u32 {
+    if std.hot.try_box_drop<web.IslandHost<State, Msg>>(handle) { 1u32 } else { 0u32 }
+}
+
+@export("bw_mount")
+pub fn bw_mount(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.mount_with(init, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+priv fn init(mut _s: State, mut _cmds: web.Cmds<Msg>) {}
+
+@export("bw_resume")
+pub fn bw_resume(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.resume_with(init, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_event")
+pub fn bw_event(handle: u64, slot: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let val = std.text.from_utf8_lossy(payload)
+    let n = h.dispatch(slot, val, on, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_notify")
+pub fn bw_notify(handle: u64, kind: u32, req_id: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let val = std.text.from_utf8_lossy(payload)
+    h.cmds.clear()
+    let dirty = notify(mut h.state, web.HostEvent.decode(kind, req_id, val), mut h.cmds)
+    let n = h.settle(dirty, on, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_flush")
+pub fn bw_flush(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.flush(mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+

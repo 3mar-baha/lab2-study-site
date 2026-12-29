@@ -1,0 +1,27 @@
+{
+  "base_path": "",
+  "runtime": "/assets/blood-dom.4bd58b47543f.js",
+  "assets": {
+    "book.css": "/assets/book.83c73df19672.css",
+    "progress.wasm": "/assets/progress.c7ce08c941a2.wasm",
+    "search.wasm": "/assets/search.2bd7bb313224.wasm",
+    "timer.wasm": "/assets/timer.3d0b09edbf7c.wasm",
+    "blood-dom.js": "/assets/blood-dom.4bd58b47543f.js"
+  },
+  "pages": [
+    {"route":"/","file":"index.html","tier":2,"html_bytes":17030,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/types-sum/","file":"ideas/types-sum/index.html","tier":2,"html_bytes":13196,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/max3/","file":"ideas/max3/index.html","tier":2,"html_bytes":14343,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/grades/","file":"ideas/grades/index.html","tier":2,"html_bytes":17095,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/billing-while/","file":"ideas/billing-while/index.html","tier":2,"html_bytes":16504,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/calculator/","file":"ideas/calculator/index.html","tier":2,"html_bytes":18538,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/z-pattern/","file":"ideas/z-pattern/index.html","tier":2,"html_bytes":13528,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/series-m/","file":"ideas/series-m/index.html","tier":2,"html_bytes":15865,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/array1d-max/","file":"ideas/array1d-max/index.html","tier":2,"html_bytes":13568,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/array2d-border/","file":"ideas/array2d-border/index.html","tier":2,"html_bytes":15033,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/solve-function/","file":"ideas/solve-function/index.html","tier":2,"html_bytes":13223,"js_bytes":39338,"islands":1},
+    {"route":"/ideas/sum-primes/","file":"ideas/sum-primes/index.html","tier":2,"html_bytes":13922,"js_bytes":39338,"islands":1},
+    {"route":"/inventory/","file":"inventory/index.html","tier":0,"html_bytes":15741,"js_bytes":0,"islands":0},
+    {"route":"/final/","file":"final/index.html","tier":2,"html_bytes":44702,"js_bytes":39338,"islands":1}
+  ]
+}

@@ -1,0 +1,1092 @@
+{
+ "ideas": [
+  {
+   "id": "types-sum",
+   "num": "٠١",
+   "title": "الأنواع والإدخال والجمع",
+   "lab": "لاب 2–3 — الأساسيات",
+   "difficulty": "سهل",
+   "summary": "قراءة int وfloat وdouble وجمعها في double مع الانتباه إلى دقة الأنواع.",
+   "p1": {
+    "title": "قراءة ثلاثة أنواع وجمعها",
+    "source": "Quiz-Lab-W1.pdf — Quiz 2، السؤال Q2",
+    "original": "Write a C++ program as following:\nQ2: Read 3 number (int,float,double)and then sum of them.",
+    "inputs": [
+     "اقرأ int ثم float ثم double بهذا الترتيب.",
+     "المدخلات التجريبية: 5 ثم 2.5 ثم 1.25."
+    ],
+    "outputs": [
+     "اطبع سطرًا واحدًا: Sum = ثم المجموع كنوع double."
+    ],
+    "constraints": [
+     "استعمل الأنواع الثلاثة صراحة.",
+     "اجمع في double لا float."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "5 2.5 1.25",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; float m; double k;\n    cout << \"Enter int, float and double: \";\n    cin >> n >> m >> k;\n    double sum = n + m + k;\n    cout << \"Sum = \" << sum << endl;\n    return 0;\n}",
+    "explain": [
+     "النوع يحدد كيف تُقرأ القيمة: int للصحيح، float للعشري مفرد الدقة، double للعشري مزدوج الدقة.",
+     "عند الجمع تُرقّى القيم إلى double لأن double أعلى دقة، لذلك الناتج 8.75 بلا فقد ظاهر.",
+     "لو جمعت في float لظهر فقد في المنازل العشرية عند قيم أكبر، ولو جمعت في int لضاع الكسر."
+    ],
+    "traps": [
+     "الاعتماد على float لجمع عشري مزدوج الدقة.",
+     "طباعة الناتج في int فيضيع 0.75."
+    ],
+    "stdout": "Enter int, float and double: Sum = 8.75\n"
+   },
+   "p2": {
+    "title": "حديقة حيوانات: وزن وصندوق",
+    "context": "متجر أعلاف: اقرأ عدد الأكياس int ووزن الكيس float وسعر الكيلو double، ثم اطبع Total = لمجموع (العدد × الوزن × السعر).",
+    "inputs": [
+     "ثلاث قيم: int bags ثم float kg ثم double price."
+    ],
+    "outputs": [
+     "سطر: Total = ثم حاصل الضرب."
+    ],
+    "constraints": [
+     "استعمل المتغيرات الثلاثة بالأنواع المحددة.",
+     "الحساب والنتيجة في double."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "4 1.5 2.5",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int bags; float kg; double price;\n    cout << \"bags kg price: \";\n    cin >> bags >> kg >> price;\n    double total = bags * (double)kg * price;\n    cout << \"Total = \" << total << endl;\n    return 0;\n}",
+    "hints": [
+     "ما نوع حاصل int × float × double؟",
+     "حوّل kg إلى double مبكرًا لتوضيح الدقة.",
+     "المطلوب 4 × 1.5 × 2.5."
+    ],
+    "stdout": "bags kg price: Total = 15\n"
+   },
+   "p3": {
+    "title": "أجر عامل",
+    "context": "اقرأ ساعات int، أجر الساعة float، علاوة double، واطبع Pay = لمجموع (الساعات × الأجر) + العلاوة.",
+    "inputs": [
+     "int hours ثم float rate ثم double bonus."
+    ],
+    "outputs": [
+     "سطر: Pay = ثم الناتج."
+    ],
+    "constraints": [
+     "استعمل الأنواع الثلاثة.",
+     "اجمع في double."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "8 2.5 30.25",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int hours; float rate; double bonus;\n    cin >> hours >> rate >> bonus;\n    double pay = hours * (double)rate + bonus;\n    cout << \"Pay = \" << pay << endl;\n    return 0;\n}",
+    "stdout": "Pay = 50.25\n"
+   }
+  },
+  {
+   "id": "max3",
+   "num": "٠٢",
+   "title": "أكبر ثلاثة أعداد بـ if و&&",
+   "lab": "لاب 4 — الاختيار",
+   "difficulty": "سهل",
+   "summary": "أكبر ثلاثة بجمل if فقط مع &&، دون else، مع اختيار أول أكبر عند التساوي.",
+   "p1": {
+    "title": "أكبر ثلاثة أعداد بدون else",
+    "source": "Quiz-7.pdf — السؤال المطلوب",
+    "original": "Write a C++ program that :\n    • Reads three integers A, B, and C.\n    • Determines the maximum value among them.\n    • Prints the maximum value.\n    • Do not use else statements.\n    • Use only if statements with the logical operator &&.",
+    "inputs": [
+     "اقرأ ثلاثة أعداد صحيحة.",
+     "المثال: 8 ثم 12 ثم 15."
+    ],
+    "outputs": [
+     "اطبع Max value is: ثم أكبر عدد، مرة واحدة فقط."
+    ],
+    "constraints": [
+     "لا تستعمل else إطلاقًا.",
+     "استعمل if مع && فقط.",
+     "عند التساوي يُطبع أكبر واحد مرة واحدة."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "8 12 15",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int A, B, C;\n    cout << \"Enter value A: \"; cin >> A;\n    cout << \"Enter value B: \"; cin >> B;\n    cout << \"Enter value C: \"; cin >> C;\n    if (A >= B && A >= C) cout << \"Max value is: \" << A << endl;\n    if (B > A && B >= C) cout << \"Max value is: \" << B << endl;\n    if (C > A && C > B) cout << \"Max value is: \" << C << endl;\n    return 0;\n}",
+    "explain": [
+     "كل جملة if تفحص مرشحًا واحدًا: A ثم B ثم C.",
+     "الشروط الثلاثة متنافية: لو كان B هو الأكبر فشرط A يفشل؛ ولو كان A وB متساويين في الأعلى يفوز A فقط.",
+     "استعمال >= في الفرعين الثاني والثالث كان سيطبع القيمة مرتين عند التساوي، ولذلك نكسر التساوي بـ >."
+    ],
+    "traps": [
+     "نسيان && أو استعمال ||.",
+     "طباعة القيمة مرتين عند التساوي.",
+     "إضافة else للمخرج رغم منع السؤال لها."
+    ],
+    "stdout": "Enter value A: Enter value B: Enter value C: Max value is: 15\n"
+   },
+   "p2": {
+    "title": "أعلى ثلاثة عروض",
+    "context": "ثلاث شركات تقدّم عروضًا لتنظيف مبنى. اقرأ العروض A وB وC واطبع عرض الفائز؛ عند التساوي يفوز الأسبق في الطلب. ممنوع else.",
+    "inputs": [
+     "3 عروض صحيحة."
+    ],
+    "outputs": [
+     "Winning bid: ثم العرض الفائز."
+    ],
+    "constraints": [
+     "if مع && فقط.",
+     "بلا else.",
+     "التساوي يفوز بالأسبق."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "450 390 390",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int A, B, C;\n    cin >> A >> B >> C;\n    if (A <= B && A <= C) cout << \"Winning bid: \" << A << endl;\n    if (B < A && B <= C) cout << \"Winning bid: \" << B << endl;\n    if (C < A && C < B) cout << \"Winning bid: \" << C << endl;\n    return 0;\n}",
+    "hints": [
+     "هذه المرة نريد الأصغر لأن العرض الأقل أفضل.",
+     "اجعل الشرط الأول يفوز عند التساوي.",
+     "B يفوز فقط إذا كان أصغر من A وليس أكبر من C."
+    ],
+    "stdout": "Winning bid: 390\n"
+   },
+   "p3": {
+    "title": "أعلى ثلاث علامات",
+    "context": "اقرأ ثلاث علامات صحيحة واطبع Highest mark: ثم أعلاها؛ عند التساوي يُطبع مرة واحدة. ممنوع else واستعمل if مع &&.",
+    "inputs": [
+     "ثلاث علامات بين 0 و100."
+    ],
+    "outputs": [
+     "Highest mark: ثم القيمة."
+    ],
+    "constraints": [
+     "if مع && فقط.",
+     "بلا else.",
+     "طباعة واحدة عند التساوي."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "72 90 90",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int A, B, C; cin >> A >> B >> C;\n    if (A >= B && A >= C) cout << \"Highest mark: \" << A << endl;\n    if (B > A && B >= C) cout << \"Highest mark: \" << B << endl;\n    if (C > A && C > B) cout << \"Highest mark: \" << C << endl;\n    return 0;\n}",
+    "stdout": "Highest mark: 90\n"
+   }
+  },
+  {
+   "id": "grades",
+   "num": "٠٣",
+   "title": "سلسلة التقديرات وswitch",
+   "lab": "لاب 4 — الاختيار",
+   "difficulty": "متوسط",
+   "summary": "تصنيف علامة بسلاسل else if ثم ترجمة الحرف برسالة عبر switch مع حماية المدخل.",
+   "p1": {
+    "title": "علامة إلى تقدير ثم رسالة",
+    "source": "Quiz 2.pdf — C++ Programming Assignment",
+    "original": "Tasks:\n1. Print your information.\n2. Ask for a mark: Let the user enter their mark. Print the grade (A, B, C, D, E, or F) based on that mark.\n3. Use a switch statement: Print a message according to the grade: A → Very Good, B → Good, C → Nice Try, D → Try Hard, E → Close to Fail, F → Fail.\nNotes: A more than 94; B more than 80; C more than 70; D more than 60; E more than 50; F less than 50. If user enter marks more than 100 or less than 0 make it 1.",
+    "inputs": [
+     "اقرأ Mark صحيحًا.",
+     "المثال: 85."
+    ],
+    "outputs": [
+     "سطر الحرف ثم سطر الرسالة.",
+     "85 ← B ثم Good."
+    ],
+    "constraints": [
+     "استعمل سلسلة else if للتقدير.",
+     "استعمل switch على الحرف للرسالة.",
+     "إن كانت العلامة <0 أو >100 فاجعلها 1."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "85",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int mark;\n    cout << \"Please enter Your Mark: \"; cin >> mark;\n    if (mark > 100 || mark < 0) mark = 1;\n    char grade;\n    if (mark > 94) { cout << \"A\" << endl; grade = 'A'; }\n    else if (mark > 80) { cout << \"B\" << endl; grade = 'B'; }\n    else if (mark > 70) { cout << \"C\" << endl; grade = 'C'; }\n    else if (mark > 60) { cout << \"D\" << endl; grade = 'D'; }\n    else if (mark > 50) { cout << \"E\" << endl; grade = 'E'; }\n    else { cout << \"F\" << endl; grade = 'F'; }\n    switch (grade) {\n        case 'A': cout << \"Very Good\" << endl; break;\n        case 'B': cout << \"Good\" << endl; break;\n        case 'C': cout << \"Nice Try\" << endl; break;\n        case 'D': cout << \"Try Hard\" << endl; break;\n        case 'E': cout << \"Close to Fail\" << endl; break;\n        case 'F': cout << \"Fail\" << endl; break;\n    }\n    return 0;\n}",
+    "explain": [
+     "الحماية أولًا: أي علامة خارج 0–100 تصبح 1 فتسقط في F.",
+     "سلسلة else if تكفي لأن كل فرع يقطع ما فوقه؛ 85 ليست >94 لكنها >80 فتصبح B.",
+     "ثم switch على الحرف يختار الرسالة؛ break يمنع السقوط إلى الحالة التالية."
+    ],
+    "traps": [
+     "استعمال if منفصلة بلا else فيطبع أكثر من تقدير.",
+     "كتابة الرسائل بحروف صغيرة أو أخطاء إملائية كما في حل الملف (vary good).",
+     "نسيان break."
+    ],
+    "stdout": "Please enter Your Mark: B\nGood\n"
+   },
+   "p2": {
+    "title": "فئة العمر ورسالة",
+    "context": "اقرأ عمرًا صحيحًا 0–120؛ إن كان خارج المجال اجعله 1. صنّف: أقل من 13 ← C، أقل من 18 ← T، أقل من 30 ← Y، أقل من 60 ← A، وإلا S. اطبع الحرف ثم استعمل switch: C=Child, T=Teen, Y=Young, A=Adult, S=Senior.",
+    "inputs": [
+     "عمر صحيح."
+    ],
+    "outputs": [
+     "سطر الحرف ثم سطر الرسالة."
+    ],
+    "constraints": [
+     "else if للفئة.",
+     "switch للرسالة.",
+     "الحماية: خارج 0–120 ← 1."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "16",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int age; cin >> age;\n    if (age < 0 || age > 120) age = 1;\n    char band;\n    if (age < 13) { cout << \"C\" << endl; band = 'C'; }\n    else if (age < 18) { cout << \"T\" << endl; band = 'T'; }\n    else if (age < 30) { cout << \"Y\" << endl; band = 'Y'; }\n    else if (age < 60) { cout << \"A\" << endl; band = 'A'; }\n    else { cout << \"S\" << endl; band = 'S'; }\n    switch (band) {\n        case 'C': cout << \"Child\" << endl; break;\n        case 'T': cout << \"Teen\" << endl; break;\n        case 'Y': cout << \"Young\" << endl; break;\n        case 'A': cout << \"Adult\" << endl; break;\n        case 'S': cout << \"Senior\" << endl; break;\n    }\n    return 0;\n}",
+    "hints": [
+     "ابدأ بالحماية خارج المجال.",
+     "كل فرع else if يقطع ما قبله فالحد الأعلى للحماية فقط.",
+     "16 أقل من 18 وليست أقل من 13."
+    ],
+    "stdout": "T\nTeen\n"
+   },
+   "p3": {
+    "title": "درجة الأمان",
+    "context": "اقرأ درجة أمان 0–100؛ إن كانت خارج المجال اجعلها 1. أصدر حرف الفئة: 85 فأكثر A، 70 فأكثر B، 55 فأكثر C، 40 فأكثر D، 25 فأكثر E، وإلا F. ثم switch: A=Excellent, B=Strong, C=Fair, D=Weak, E=Poor, F=Danger.",
+    "inputs": [
+     "درجة صحيحة."
+    ],
+    "outputs": [
+     "سطر الحرف ثم سطر الرسالة."
+    ],
+    "constraints": [
+     "else if ثم switch.",
+     "الحماية خارج 0–100."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "58",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int score; cin >> score;\n    if (score < 0 || score > 100) score = 1;\n    char g;\n    if (score >= 85) { cout << \"A\" << endl; g = 'A'; }\n    else if (score >= 70) { cout << \"B\" << endl; g = 'B'; }\n    else if (score >= 55) { cout << \"C\" << endl; g = 'C'; }\n    else if (score >= 40) { cout << \"D\" << endl; g = 'D'; }\n    else if (score >= 25) { cout << \"E\" << endl; g = 'E'; }\n    else { cout << \"F\" << endl; g = 'F'; }\n    switch (g) {\n        case 'A': cout << \"Excellent\" << endl; break;\n        case 'B': cout << \"Strong\" << endl; break;\n        case 'C': cout << \"Fair\" << endl; break;\n        case 'D': cout << \"Weak\" << endl; break;\n        case 'E': cout << \"Poor\" << endl; break;\n        case 'F': cout << \"Danger\" << endl; break;\n    }\n    return 0;\n}",
+    "stdout": "C\nFair\n"
+   }
+  },
+  {
+   "id": "billing-while",
+   "num": "٠٤",
+   "title": "فاتورة الكهرباء والتحقق بحلقة while",
+   "lab": "لاب 4–5",
+   "difficulty": "متوسط",
+   "summary": "if متداخلة لشرائح الكهرباء مع إعادة قراءة المدخل السالب بحلقة while ورسالة تلميح.",
+   "p1": {
+    "title": "فاتورة كهرباء المنزل والمتجر",
+    "source": "Quiz 4 -while.pdf — Electricity Company Billing System",
+    "original": "Write a C++ program for an electricity company in Jordan to calculate the electricity bill based on the type of service and power consumption.\nConditions:\n1. write your name and you ID using communt\n2. If the service is provided to a home: If the home consumes less than 100 kW, the price per kW is 0.05 JD. If the home consumes 100 kW or more, the price per kW is 0.10 JD.\n3. If the service is provided to a store: If the store consumes less than 150 kW, the price per kW is 0.09 JD. If the store consumes 150 kW or more, the price per kW is 0.16 JD.\nYour program should: Ask the user to enter the type of service (home ‘H’ or store ‘S’). Ask the user to enter the power consumption in kW. Calculate and display the total bill. if KW user inter it less than 0 use while loop and hint message to ask user enter value again",
+    "inputs": [
+     "حرف الخدمة H أو S.",
+     "كمية صحيحة kW.",
+     "المثال: S ثم -5 ثم 200."
+    ],
+    "outputs": [
+     "إذا كانت الكمية سالبة اطبع رسالة إعادة الإدخال ثم أعد القراءة.",
+     "اطبع Total bill = ثم الفاتورة ثم JD."
+    ],
+    "constraints": [
+     "استعمل while لإعادة القراءة عند KW < 0.",
+     "H: أقل من 100 بـ0.05 وإلا 0.10.",
+     "S: أقل من 150 بـ0.09 وإلا 0.16."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "S\n-5\n200",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    char ser; int kw;\n    cout << \"Please enter Service type Home 'H' or Store 'S' : \"; cin >> ser;\n    cout << \"Please enter K wats : \"; cin >> kw;\n    while (kw < 0) {\n        cout << \"wrong value ... enter a positive number : \";\n        cin >> kw;\n    }\n    double bill = 0;\n    if (ser == 'H') {\n        if (kw >= 100) bill = kw * 0.10; else bill = kw * 0.05;\n    } else if (ser == 'S') {\n        if (kw >= 150) bill = kw * 0.16; else bill = kw * 0.09;\n    } else {\n        cout << \"Invalid service\" << endl;\n        return 0;\n    }\n    cout << \"Total bill = \" << bill << \" JD\" << endl;\n    return 0;\n}",
+    "explain": [
+     "حلقة while تُفحص قبل الدخول: ما دام KW سالبًا ستطلب قيمة جديدة؛ لذلك لا يمكن أن تُحسب فاتورة سالبة.",
+     "بعد التحقق يأتي الاختيار المتداخل: نوع الخدمة أولًا ثم شريحة الكمية.",
+     "المثال: -5 تُرفض ثم 200 مقبولة. المتجر 200 ≥150 فالناتج 200 × 0.16 = 32 JD."
+    ],
+    "traps": [
+     "استعمال > بدل >= فتذهب حالة 100 و150 إلى الشريحة الأرخص.",
+     "نسيان تحديث KW داخل while.",
+     "احتساب الفاتورة قبل التحقق."
+    ],
+    "stdout": "Please enter Service type Home 'H' or Store 'S' : Please enter K wats : wrong value ... enter a positive number : Total bill = 32 JD\n"
+   },
+   "p2": {
+    "title": "فاتورة المياه: منزل ومزرعة",
+    "context": "اقرأ نوع الاشتراك D للمنزل أو F للمزرعة، ثم كمية لترات صحيحة. إن كانت سالبة اطبع Invalid litres ثم أعد القراءة بـ while. المنزل: حتى 10000 لتر بـ0.25 لكل لتر، وما فوقها 0.40. المزرعة: حتى 20000 بـ0.12، وما فوقها 0.20. اطبع Total = ثم الفاتورة.",
+    "inputs": [
+     "حرف D أو F.",
+     "لترات صحيحة."
+    ],
+    "outputs": [
+     "رسالة عند السالب ثم النتيجة."
+    ],
+    "constraints": [
+     "while للتحقق.",
+     "if متداخلة للشرائح.",
+     "شريحة الحد تساوي الأعلى."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "D\n-3\n12000",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    char kind; int litres;\n    cin >> kind >> litres;\n    while (litres < 0) {\n        cout << \"Invalid litres\" << endl;\n        cin >> litres;\n    }\n    double total = 0;\n    if (kind == 'D') {\n        if (litres <= 10000) total = litres * 0.25; else total = litres * 0.40;\n    } else if (kind == 'F') {\n        if (litres <= 20000) total = litres * 0.12; else total = litres * 0.20;\n    } else { cout << \"Invalid kind\" << endl; return 0; }\n    cout << \"Total = \" << total << endl;\n    return 0;\n}",
+    "hints": [
+     "افحص litres داخل while قبل أي حساب.",
+     "الحد 10000 يدخل الشريحة الأولى لأنه مذكور «حتى».",
+     "12000 منزل ← 12000 × 0.40."
+    ],
+    "stdout": "Invalid litres\nTotal = 4800\n"
+   },
+   "p3": {
+    "title": "مواقف السيارات",
+    "context": "اقرأ منطقة الوقوف A أو B، ثم ساعات صحيحة. إن كانت الساعات سالبة اطبع Wrong hours ثم أعد القراءة. المنطقة A: حتى 3 ساعات بـ2.5، وما فوقها 4.0. المنطقة B: حتى ساعتين بـ1.5، وما فوقها 2.75. اطبع Fee = ثم الأجرة.",
+    "inputs": [
+     "حرف A أو B.",
+     "ساعات صحيحة."
+    ],
+    "outputs": [
+     "رسالة عند السالب ثم Fee = القيمة."
+    ],
+    "constraints": [
+     "while للتحقق.",
+     "if متداخلة للشرائح."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "B\n-2\n4",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    char zone; int hours; cin >> zone >> hours;\n    while (hours < 0) { cout << \"Wrong hours\" << endl; cin >> hours; }\n    double fee = 0;\n    if (zone == 'A') { if (hours <= 3) fee = 2.5; else fee = 4.0; }\n    else if (zone == 'B') { if (hours <= 2) fee = 1.5; else fee = 2.75; }\n    else { cout << \"Invalid zone\" << endl; return 0; }\n    cout << \"Fee = \" << fee << endl;\n    return 0;\n}",
+    "stdout": "Wrong hours\nFee = 2.75\n"
+   }
+  },
+  {
+   "id": "calculator",
+   "num": "٠٥",
+   "title": "الآلة الحاسبة بـ do-while",
+   "lab": "لاب 5–6 — الحلقات",
+   "difficulty": "متوسط",
+   "summary": "قائمة آلة حاسبة: تحقق من العامل وre-ask عند القسمة على صفر، ثم تكرار بـ do-while.",
+   "p1": {
+    "title": "آلة حاسبة بأربع عمليات وتكرار",
+    "source": "Quiz 6 - Do while.txt — Calculator Quiz",
+    "original": "Calculator Quiz\n1. Ask the user to enter two numbers, A and B. Then ask the user to enter an operator (+, -, *, /).\n - If the user chooses '/', make sure that B is not equal to 0.\n - If the user enters an invalid operator, keep asking until they enter a correct one.\n2. Display the result in the following format: A operator B = result\n3. After showing the result, ask the user if they want to perform another calculation using 'Y'/'N' or 'y'/'n' using do while loop.\n - If the user enters any other character, keep asking them again until they enter a valid character.",
+    "inputs": [
+     "A ثم B عددان عشريان.",
+     "العامل + أو - أو * أو /.",
+     "اختيار التكرار Y/N أو y/n.",
+     "المثال: 12 4 * Y 9 0 / 5 N."
+    ],
+    "outputs": [
+     "عند عامل غير صالح أعد الطلب برسالة.",
+     "عند القسمة على صفر أعد قراءة B.",
+     "اطبع A عامل B = الناتج، ثم اسأل عن التكرار."
+    ],
+    "constraints": [
+     "استعمل do-while للتكرار.",
+     "تحقق من العامل بحلقة حتى يكون صحيحًا.",
+     "احم القسمة على صفر."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "12 4 *\nY\n9 0 /\n5\nN",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    double A, B; char op, again;\n    do {\n        cout << \"A B op: \"; cin >> A >> B >> op;\n        while (op != '+' && op != '-' && op != '*' && op != '/') {\n            cout << \"Invalid operator, try again: \"; cin >> op;\n        }\n        if (op == '/') {\n            while (B == 0) { cout << \"Cannot divide by zero, enter B again: \"; cin >> B; }\n        }\n        double r = 0;\n        switch (op) {\n            case '+': r = A + B; break;\n            case '-': r = A - B; break;\n            case '*': r = A * B; break;\n            case '/': r = A / B; break;\n        }\n        cout << A << ' ' << op << ' ' << B << \" = \" << r << endl;\n        cout << \"Do you want play again (y/n): \"; cin >> again;\n        while (again != 'Y' && again != 'y' && again != 'N' && again != 'n') {\n            cout << \"Invalid choice, try again: \"; cin >> again;\n        }\n    } while (again == 'Y' || again == 'y');\n    return 0;\n}",
+    "explain": [
+     "do-while ينفّذ الدورة مرة ثم يفحص شرط التكرار، فهو مناسب للقوائم التي يجب عرضها مرة على الأقل.",
+     "قبل الحساب نتحقق من العامل؛ لو كان '/' ثم B=0 نعيد قراءة B فقط حتى يصبح غير صفر.",
+     "switch ينفّذ العملية، والفاصلة المنقوطة بعد while (again...) ضرورية."
+    ],
+    "traps": [
+     "نسيان '*' في شرط صحة العامل (خطأ موجود في حل الملف).",
+     "القسمة على صفر رغم أن النص اشترط حمايتها.",
+     "نسيان الفاصلة المنقوطة بعد while الخاصة بالتكرار."
+    ],
+    "stdout": "A B op: 12 * 4 = 48\nDo you want play again (y/n): A B op: Cannot divide by zero, enter B again: 9 / 5 = 1.8\nDo you want play again (y/n): "
+   },
+   "p2": {
+    "title": "مدرب العمليات الثنائية",
+    "context": "اقرأ X ثم Y عددين عشريين، ثم حرف العملية: a للجمع، s للطرح، m للضرب، d للقسمة. أعد طلب الحرف حتى يكون صالحًا. إن كانت d وY=0 أعد قراءة Y حتى تصبح غير صفر. اطبع X حرفًا Y = الناتج، ثم اسأل «Continue? y/n» وتكرر بـ do-while عند y أو Y.",
+    "inputs": [
+     "عددان عشريان ثم حرف ثم y/n."
+    ],
+    "outputs": [
+     "رسائل إعادة الطلب ثم الناتج."
+    ],
+    "constraints": [
+     "do-while للتكرار.",
+     "تحقق من الحرف.",
+     "حماية القسمة على صفر."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "20 4 m\nY\n7 0 d\n2\nN",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    double X, Y; char op, again;\n    do {\n        cout << \"X Y op: \"; cin >> X >> Y >> op;\n        while (op != 'a' && op != 's' && op != 'm' && op != 'd') { cout << \"Invalid op: \"; cin >> op; }\n        if (op == 'd') { while (Y == 0) { cout << \"Zero divisor, Y again: \"; cin >> Y; } }\n        double r = 0;\n        if (op == 'a') r = X + Y;\n        else if (op == 's') r = X - Y;\n        else if (op == 'm') r = X * Y;\n        else r = X / Y;\n        cout << X << ' ' << op << ' ' << Y << \" = \" << r << endl;\n        cout << \"Continue? y/n: \"; cin >> again;\n        while (again != 'y' && again != 'Y' && again != 'n' && again != 'N') { cout << \"Invalid choice: \"; cin >> again; }\n    } while (again == 'y' || again == 'Y');\n    return 0;\n}",
+    "hints": [
+     "اجعل شروط while تغطي الحروف الأربعة كاملة.",
+     "عند d افحص Y ثم أعد قراءتها فقط.",
+     "استعمل do-while لأن السؤال يطلب التكرار."
+    ],
+    "stdout": "X Y op: 20 m 4 = 80\nContinue? y/n: X Y op: Zero divisor, Y again: 7 d 2 = 3.5\nContinue? y/n: "
+   },
+   "p3": {
+    "title": "حاسبة أجرة النقل",
+    "context": "اقرأ الوزن kg والمسافة km عددين عشريين، ثم نوع الشاحنة: l خفيفة أو h ثقيلة. أعد طلب النوع إن كان غير ذلك. احسب الأجرة = الوزن × المسافة × المعامل (0.5 للخفيفة و0.8 للثقيلة). اطبع Fare = القيمة. اسأل «Another? y/n» وتكرر عند y/Y فقط.",
+    "inputs": [
+     "وزن ومسافة ونوع وشاحنة ثم اختيار التكرار."
+    ],
+    "outputs": [
+     "Fare = النتيجة."
+    ],
+    "constraints": [
+     "do-while للتكرار.",
+     "تحقق من نوع الشاحنة.",
+     "معامل مختلف لكل نوع."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "10 20 h\nY\n5 8 l\nn",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    double kg, km; char kind, again;\n    do {\n        cin >> kg >> km >> kind;\n        while (kind != 'l' && kind != 'h') cin >> kind;\n        double factor = (kind == 'l') ? 0.5 : 0.8;\n        cout << \"Fare = \" << kg * km * factor << endl;\n        cout << \"Another? y/n: \"; cin >> again;\n        while (again != 'y' && again != 'Y' && again != 'n' && again != 'N') cin >> again;\n    } while (again == 'y' || again == 'Y');\n    return 0;\n}",
+    "stdout": "Fare = 160\nAnother? y/n: Fare = 20\nAnother? y/n: "
+   }
+  },
+  {
+   "id": "z-pattern",
+   "num": "٠٦",
+   "title": "رسم حرف Z بحلقات متداخلة",
+   "lab": "لاب 7 — الحلقات المتداخلة",
+   "difficulty": "متوسط",
+   "summary": "نموذج شبكة n×n: شرط الحدود العليا والسفلى والقطر الثاني لإخراج حرف Z.",
+   "p1": {
+    "title": "طباعة حرف Z",
+    "source": "10.pdf — Write a C++ program",
+    "original": "Write a C++ program that :\n 1. Defines a variable named rows.\n 2. Asks the user to enter the value of rows.\n 3. Uses nested loops to print the letter Z pattern based on the number of rows.",
+    "inputs": [
+     "rows عدد صحيح.",
+     "المثال: 5."
+    ],
+    "outputs": [
+     "rows سطرًا من النجوم والفراغات يشكّل Z."
+    ],
+    "constraints": [
+     "تعريف المتغير باسم rows.",
+     "حلقتا for متداخلتان."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int rows;\n    cout << \"Enter number of rows: \";\n    cin >> rows;\n    for (int i = 0; i < rows; i++) {\n        for (int j = 0; j < rows; j++) {\n            if (i == 0 || i == rows - 1 || j + i == rows - 1) cout << \"*\";\n            else cout << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+    "explain": [
+     "الحد العلوي i==0 والحد السفلي i==rows-1 يرسمان الخطين الأفقيين.",
+     "القطر المائل من أعلى اليمين إلى أسفل اليسار هو j+i==rows-1.",
+     "الحلقة الخارجية للصفوف والداخلية للأعمدة؛ نطبع نجمة أو فراغًا ثم ننتقل لسطر جديد بعد كل صف."
+    ],
+    "traps": [
+     "كتابة j==i فيرسم قطرًا من أعلى اليسار بدل اتجاه Z.",
+     "استعمال i<rows-1 فيسقط الحد السفلي.",
+     "طباعة '* ' فيزيد فراغ بعد كل نجمة."
+    ],
+    "stdout": "Enter number of rows: *****\n   * \n  *  \n *   \n*****\n"
+   },
+   "p2": {
+    "title": "رسم حرف N",
+    "context": "اقرأ الحجم n واطبع حرف N بحلقات متداخلة: نجمة في العمود الأول والأخير وفي الموضع j==i.",
+    "inputs": [
+     "حجم صحيح."
+    ],
+    "outputs": [
+     "n سطرًا من النجوم والفراغات."
+    ],
+    "constraints": [
+     "حلقتا for متداخلتان.",
+     "شروط || للعمودين والقطر."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cout << \"n: \"; cin >> n;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (j == 0 || j == n - 1 || j == i) cout << \"*\";\n            else cout << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+    "hints": [
+     "للحرف N عمودان رأسيان.",
+     "القطر فيه ينزل من أعلى اليسار إلى أسفل اليمين: j==i.",
+     "اجمع الشروط الثلاثة بـ ||."
+    ],
+    "stdout": "n: *   *\n**  *\n* * *\n*  **\n*   *\n"
+   },
+   "p3": {
+    "title": "رسم حرف T",
+    "context": "اقرأ الحجم n واطبع حرف T: الصف الأول كله نجوم، ثم نجمة واحدة في منتصف كل صف تالٍ. استعمل حلقتين متداخلتين.",
+    "inputs": [
+     "حجم صحيح."
+    ],
+    "outputs": [
+     "n سطرًا يشكّل T."
+    ],
+    "constraints": [
+     "حلقتان متداخلتان.",
+     "شرط الحد العلوي ومنتصف الأعمدة."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    for (int i = 0; i < n; i++) {\n        for (int j = 0; j < n; j++) {\n            if (i == 0 || j == n / 2) cout << \"*\";\n            else cout << \" \";\n        }\n        cout << endl;\n    }\n    return 0;\n}",
+    "stdout": "*****\n  *  \n  *  \n  *  \n  *  \n"
+   }
+  },
+  {
+   "id": "series-m",
+   "num": "٠٧",
+   "title": "متسلسلة المضروب واختيار رسمة",
+   "lab": "لاب 5–7 — الحلقات والرسم",
+   "difficulty": "صعب",
+   "summary": "حساب M = مجموع i!/(2i+3) بحلقتين ومتغير double، ثم if على قيمة M لاختيار شكل X أو مثلث الأعداد.",
+   "p1": {
+    "title": "متسلسلة i!/(2i+3) ثم نمط دايناميكي",
+    "source": "11.pdf — Write a C++ program",
+    "original": "Write a C++ program that :\n 1. Defines a variable named N.\n 2. Asks the user to enter the value of N.\n 3. Find the following M = f(x) = Σ from i=1 to N of i! / (2*i+3).\n Based on the value of M:\n - If M is greater than 10, print the letter X using a pattern of size N.\n - Otherwise, print a following pattern based on the size N:\n 1\n 22\n 333\n 4444",
+    "inputs": [
+     "N صحيح موجب.",
+     "المثال: 4."
+    ],
+    "outputs": [
+     "اطبع Value of M: ثم M.",
+     "إن كان M>10 اطبع X بنجوم؛ وإلا اطبع مثلث الأعداد."
+    ],
+    "constraints": [
+     "احسب i! و(2i+3) داخل الحلقة.",
+     "استعمل double للمتسلسلة والكسر.",
+     "استعمل if لاختيار أحد النمطين."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "4",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int N; double M = 0;\n    cout << \"Enter the value of N: \"; cin >> N;\n    for (int i = 1; i <= N; i++) {\n        int fact = 1;\n        for (int j = 1; j <= i; j++) fact *= j;\n        M += fact / (2.0 * i + 3.0);\n    }\n    cout << \"Value of M: \" << M << endl;\n    if (M > 10) {\n        for (int i = 1; i <= N; i++) {\n            for (int j = 1; j <= N; j++) {\n                if (j == i || j == N + 1 - i) cout << \"*\";\n                else cout << \" \";\n            }\n            cout << endl;\n        }\n    } else {\n        for (int i = 1; i <= N; i++) {\n            for (int j = 1; j <= N - i; j++) cout << \" \";\n            for (int j = 1; j <= i; j++) cout << i;\n            cout << endl;\n        }\n    }\n    return 0;\n}",
+    "explain": [
+     "في كل دورة نحسب i! بحلقة داخلية تبدأ من 1، ثم نضيف i!/(2i+3) إلى M. القسمة decimal لأن 3.0 تجعل المقام double.",
+     "N=4: الحدود 1/5 + 2/7 + 6/9 + 24/11 ≈ 3.3342 وهي أصغر من 10.",
+     "لذلك يسلك الفرع else: مثلث الأعداد بمحاذاة اليمين؛ لكل صف i فراغات N−i ثم الرقم i مكررًا i مرة."
+    ],
+    "traps": [
+     "قسمة int/int فتضيع الكسور (3/9 = 0).",
+     "إعادة تهيئة fact في كل دورة.",
+     "استعمال الشرط N>10 بدل M>10.",
+     "نسيان المسافات في مثلث الأعداد."
+    ],
+    "stdout": "Enter the value of N: Value of M: 3.3342\n   1\n  22\n 333\n4444\n"
+   },
+   "p2": {
+    "title": "متسلسلة المربعات ومربع مفرّغ",
+    "context": "اقرأ N. احسب S = مجموع i^2/(i+4) من i=1 إلى N. إن كانت S>20 اطبع مربعًا مفرّغًا من النجوم بضلع N، وإلا اطبع N سطرًا؛ الصف i فيه i نجمة متوزعة بمحاذاة اليسار. اطبع Value of S: ثم S أولًا.",
+    "inputs": [
+     "N صحيح."
+    ],
+    "outputs": [
+     "Value of S: ثم S، ثم الرسمة."
+    ],
+    "constraints": [
+     "double للمتسلسلة.",
+     "if على S لا على N.",
+     "حلقتان متداخلتان للرسم."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int N; double S = 0;\n    cin >> N;\n    for (int i = 1; i <= N; i++) S += (double)(i * i) / (i + 4.0);\n    cout << \"Value of S: \" << S << endl;\n    if (S > 20) {\n        for (int i = 0; i < N; i++) {\n            for (int j = 0; j < N; j++) {\n                if (i == 0 || i == N - 1 || j == 0 || j == N - 1) cout << \"*\";\n                else cout << \" \";\n            }\n            cout << endl;\n        }\n    } else {\n        for (int i = 1; i <= N; i++) {\n            for (int j = 1; j <= i; j++) cout << \"*\";\n            cout << endl;\n        }\n    }\n    return 0;\n}",
+    "hints": [
+     "S = 1/5 + 4/6 + 9/7 + 16/8 + 25/9.",
+     "هل S أكبر من 20؟",
+     "سلسلة نجوم يسارية بسيطة إن لم تتجاوز 20."
+    ],
+    "stdout": "Value of S: 6.93016\n*\n**\n***\n****\n*****\n"
+   },
+   "p3": {
+    "title": "متسلسلة العوامل ومثلث مقلوب",
+    "context": "اقرأ N. احسب M = مجموع (i! + 1)/(i + 2) من 1 إلى N. اطبع M أولًا. إن كانت M>15 اطبع مثلثًا مقلوبًا من النجوم يبدأ عرضه N وينقص واحدًا كل سطر، وإلا اطبع N سطرًا فيه نجمة واحدة في العمود الأول ثم i نجمة في الصف i.",
+    "inputs": [
+     "N صحيح."
+    ],
+    "outputs": [
+     "M ثم الرسمة."
+    ],
+    "constraints": [
+     "حلقة داخلية للمضروب.",
+     "double للقسمة.",
+     "if على M."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "3",
+    "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int N; double M = 0;\n    cin >> N;\n    for (int i = 1; i <= N; i++) {\n        int f = 1;\n        for (int j = 1; j <= i; j++) f *= j;\n        M += (f + 1.0) / (i + 2.0);\n    }\n    cout << \"M = \" << M << endl;\n    if (M > 15) {\n        for (int i = N; i >= 1; i--) {\n            for (int j = 1; j <= i; j++) cout << \"*\";\n            cout << endl;\n        }\n    } else {\n        for (int i = 1; i <= N; i++) {\n            for (int j = 1; j <= i; j++) cout << \"*\";\n            cout << endl;\n        }\n    }\n    return 0;\n}",
+    "stdout": "M = 2.81667\n*\n**\n***\n"
+   }
+  },
+  {
+   "id": "array1d-max",
+   "num": "٠٨",
+   "title": "أكبر عنصر في مصفوفة أحادية",
+   "lab": "لاب 10 — المصفوفات أحادية البعد",
+   "difficulty": "سهل–متوسط",
+   "summary": "دالة تستقبل مصفوفة int أحادية وترجع أكبر عنصر، ثم استخدامها من main.",
+   "p1": {
+    "title": "MaxElement لمصفوفة من خمسة أعداد",
+    "source": "امتحان 3.pdf — السؤال Q5",
+    "original": "Q5) Write a function Maxelement that receives 1D array [5 elements] Integers from main as a parameter, then return a max element in the 1d array. (5 Marks)",
+    "inputs": [
+     "مصفوفة int من خمسة عناصر من main.",
+     "المثال: 7 3 18 4 18."
+    ],
+    "outputs": [
+     "ترجع الدالة أكبر قيمة، وتطبع من main: Max = ثم القيمة."
+    ],
+    "constraints": [
+     "الدالة تستقبل المصفوفة وترجع int.",
+     "لا تستعمل دوال max جاهزة.",
+     "ابدأ بأول عنصر ومر من الثاني إلى الأخير."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "7 3 18 4 18",
+    "code": "#include <iostream>\nusing namespace std;\nint MaxElement(int A[], int Size) {\n    int mx = A[0];\n    for (int i = 1; i < Size; i++)\n        if (A[i] > mx) mx = A[i];\n    return mx;\n}\nint main() {\n    int A[5];\n    for (int i = 0; i < 5; i++) cin >> A[i];\n    cout << \"Max = \" << MaxElement(A, 5) << endl;\n    return 0;\n}",
+    "explain": [
+     "نبدأ من A[0] لا من صفر، حتى تصح القيم السالبة كلها.",
+     "نمر من i=1 إلى i<Size؛ أول عنصر فُحص أصلًا فلا نعيده.",
+     "إن وُجد أكبر نحدّث mx؛ وبعد الحلقة نرجع mx إلى main التي تطبعه."
+    ],
+    "traps": [
+     "تهيئة mx=0 فتخرج 0 لمصفوفة كلها سالبة.",
+     "المرور من i=0 بلا ضرر؛ لكن البدء من 1 صحيح.",
+     "كتابة cout داخل الدالة بدل return."
+    ],
+    "stdout": "Max = 18\n"
+   },
+   "p2": {
+    "title": "أقل درجة حرارة في مدينة",
+    "context": "اقرأ ست درجات حرارة int (قد تكون سالبة) في مصفوفة. اكتب دالة MinTemp تستقبل المصفوفة وعددها وترجع أصغر قيمة، واطبع من main: Lowest = ثم القيمة.",
+    "inputs": [
+     "ستة أعداد صحيحة: 4 -2 9 -7 0 3."
+    ],
+    "outputs": [
+     "سطر Lowest = ثم الأصغر."
+    ],
+    "constraints": [
+     "الدالة ترجع int.",
+     "ابدأ من العنصر الأول.",
+     "مر من الثاني حتى آخر عنصر."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "4 -2 9 -7 0 3",
+    "code": "#include <iostream>\nusing namespace std;\nint MinTemp(int T[], int n) {\n    int mn = T[0];\n    for (int i = 1; i < n; i++) if (T[i] < mn) mn = T[i];\n    return mn;\n}\nint main() {\n    int T[6];\n    for (int i = 0; i < 6; i++) cin >> T[i];\n    cout << \"Lowest = \" << MinTemp(T, 6) << endl;\n    return 0;\n}",
+    "hints": [
+     "هذه المرة نريد الأصغر فالشرط <",
+     "الأعداد السالبة صالحة؛ لا تبدأ من 0.",
+     "الحد الأدنى هنا -7."
+    ],
+    "stdout": "Lowest = -7\n"
+   },
+   "p3": {
+    "title": "أكبر عدد زوجي في قائمة",
+    "context": "اقرأ خمسة أعداد صحيحة في مصفوفة. اكتب دالة MaxEven تستقبل المصفوفة وترجع أكبر عدد زوجي، أو ترجع -1 إن لم يوجد أي زوجي. اطبع من main: Max even = ثم النتيجة.",
+    "inputs": [
+     "خمسة أعداد صحيحة: -8 5 0 7 12."
+    ],
+    "outputs": [
+     "Max even = 12."
+    ],
+    "constraints": [
+     "الدالة ترجع int.",
+     "افحص الزوجية بـ A[i] % 2 == 0.",
+     "الحالة الخاصة لا زوجي ترجع -1."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "-8 5 0 7 12",
+    "code": "#include <iostream>\nusing namespace std;\nint MaxEven(int A[], int n) {\n    int best = -1;\n    for (int i = 0; i < n; i++)\n        if (A[i] % 2 == 0 && (best == -1 || A[i] > best)) best = A[i];\n    return best;\n}\nint main() {\n    int A[5];\n    for (int i = 0; i < 5; i++) cin >> A[i];\n    cout << \"Max even = \" << MaxEven(A, 5) << endl;\n    return 0;\n}",
+    "stdout": "Max even = 12\n"
+   }
+  },
+  {
+   "id": "array2d-border",
+   "num": "٠٩",
+   "title": "حدود المصفوفة الثنائية",
+   "lab": "لاب 12 — المصفوفات ثنائية البعد",
+   "difficulty": "متوسط",
+   "summary": "دالة تستقبل int[5][5] وتطبع عناصر الإطار فقط بشروط الصف الأول والأخير والعمود الأول والأخير.",
+   "p1": {
+    "title": "DrawBorder لإطار مصفوفة 5×5",
+    "source": "امتحان 3.pdf — السؤال Q7",
+    "original": "Q7) Write a function DrawBorder that receives a 2D array [5,5] type integer from main as a parameter , then print the boundary elements for the 2D array: (6 Marks)",
+    "inputs": [
+     "مصفوفة int من 5 صفوف و5 أعمدة في main.",
+     "مثال ثابت: الصفوف 1 2 3 4 5 / 6 7 8 9 10 / 11 12 13 14 15 / 16 17 18 19 20 / 21 22 23 24 25."
+    ],
+    "outputs": [
+     "اطبع عناصر الحدود فقط: الصف الأول كاملًا، ثم العمودان الأول والأخير للصفوف 2–4، ثم الصف الأخير كاملًا.",
+     "كل عنصر يتبعه مسافة، ثم سطر جديد بعد كل صف."
+    ],
+    "constraints": [
+     "الدالة تستقبل المصفوفة ولا ترجع قيمة.",
+     "حلقتان متداخلتان للصفوف والأعمدة.",
+     "الشرط i==0 أو i==4 أو j==0 أو j==4."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nvoid DrawBorder(int A[5][5]) {\n    for (int i = 0; i < 5; i++) {\n        for (int j = 0; j < 5; j++) {\n            if (i == 0 || i == 4 || j == 0 || j == 4) cout << A[i][j] << \" \";\n            else cout << \"  \";\n        }\n        cout << endl;\n    }\n}\nint main() {\n    int A[5][5] = {\n        {1,2,3,4,5}, {6,7,8,9,10}, {11,12,13,14,15}, {16,17,18,19,20}, {21,22,23,24,25}\n    };\n    DrawBorder(A);\n    return 0;\n}",
+    "explain": [
+     "الإطار هو الخلية التي تحقق i==0 (الصف الأول) أو i==4 (الأخير) أو j==0 (العمود الأول) أو j==4 (الأخير).",
+     "حلقة i تمر على الصفوف وj على الأعمدة؛ نطبع الرقم ومسافة عند الحدود، ونطبع مسافتين للخلية الداخلية حتى تحفظ المحاذاة.",
+     "في الصف الأول والأخير تُطبع الأعمدة الخمسة كلها؛ في الصفوف الوسطى يُطبع العمودان 0 و4 فقط."
+    ],
+    "traps": [
+     "كتابة && بين شروط الحدود فلا تتحقق إلا في الزوايا.",
+     "بدء الأعمدة من 1 وإسقاط العمود الأول.",
+     "إرجاع قيمة من دالة void."
+    ],
+    "stdout": "1 2 3 4 5 \n6       10 \n11       15 \n16       20 \n21 22 23 24 25 \n"
+   },
+   "p2": {
+    "title": "مجموع محيط لوحة 4×4",
+    "context": "اقرأ مصفوفة int من 4×4. اكتب دالة BorderSum تستقبل المصفوفة وترجع مجموع عناصر الإطار فقط (الصف الأول والأخير والعمود الأول والأخير دون عدّ الزوايا مرتين). اطبع من main: Border sum = ثم الناتج.",
+    "inputs": [
+     "16 عددًا صحيحًا في أربعة صفوف."
+    ],
+    "outputs": [
+     "Border sum = ثم مجموعه."
+    ],
+    "constraints": [
+     "الدالة ترجع int.",
+     "اجمع عنصر الإطار مرة واحدة.",
+     "استعمل شرط i==0 || i==3 || j==0 || j==3."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16",
+    "code": "#include <iostream>\nusing namespace std;\nint BorderSum(int A[4][4]) {\n    int sum = 0;\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++)\n            if (i == 0 || i == 3 || j == 0 || j == 3) sum += A[i][j];\n    return sum;\n}\nint main() {\n    int A[4][4];\n    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) cin >> A[i][j];\n    cout << \"Border sum = \" << BorderSum(A) << endl;\n    return 0;\n}",
+    "hints": [
+     "اجمع أثناء المرور على كل الخلايا.",
+     "شرط الإطار يجمع الزوايا مرة واحدة لأنه فحص لكل خلية.",
+     "مجموع الإطار هنا 102."
+    ],
+    "stdout": "Border sum = 102\n"
+   },
+   "p3": {
+    "title": "فوق القطر الرئيسي",
+    "context": "اقرأ مصفوفة int من 4×4. اكتب دالة AboveCount تستقبل المصفوفة وترجع عدد العناصر الواقعة فوق القطر الرئيسي (أي j > i). اطبع من main: Above diagonal = ثم العدد.",
+    "inputs": [
+     "16 عددًا صحيحًا."
+    ],
+    "outputs": [
+     "Above diagonal = ثم العدد."
+    ],
+    "constraints": [
+     "الدالة ترجع int.",
+     "الشرط j > i فقط.",
+     "لا تحسب القطر نفسه."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "1 2 3 4\n5 6 7 8\n9 10 11 12\n13 14 15 16",
+    "code": "#include <iostream>\nusing namespace std;\nint AboveCount(int A[4][4]) {\n    int count = 0;\n    for (int i = 0; i < 4; i++)\n        for (int j = 0; j < 4; j++)\n            if (j > i) count++;\n    return count;\n}\nint main() {\n    int A[4][4];\n    for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) cin >> A[i][j];\n    cout << \"Above diagonal = \" << AboveCount(A) << endl;\n    return 0;\n}",
+    "stdout": "Above diagonal = 6\n"
+   }
+  },
+  {
+   "id": "solve-function",
+   "num": "١٠",
+   "title": "دالة تحسب قيمة وتطبعها",
+   "lab": "لاب 8 — الدوال، الجزء الأول",
+   "difficulty": "متوسط",
+   "summary": "دالة Solve تستقبل x صحيحًا وتطبع Y، مع حماية المجال x>0 ورسالة خطأ.",
+   "p1": {
+    "title": "Solve: جذر وقيمة مطلقة وقوة",
+    "source": "امتحان 3.pdf — السؤال Q6",
+    "original": "Q6) Write a function Solve that receives a x type Integer from main as a parameter , then find the value of Y and print it : (5 Marks)\nY = sqrt(x+1)/|3x| + x^5 , x > 0 ; otherwise print \"wrong input\"",
+    "inputs": [
+     "x عدد صحيح من main.",
+     "المثال: x = 2."
+    ],
+    "outputs": [
+     "إذا x>0 اطبع Y بالتنسيق الافتراضي لـ cout.",
+     "وإلا اطبع wrong input."
+    ],
+    "constraints": [
+     "الدالة تستقبل int ولا ترجع قيمة (تطبع).",
+     "استعمل sqrt وfabs وpow من cmath.",
+     "لا تقسم على صفر لأن x>0."
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\n#include <cmath>\nusing namespace std;\nvoid Solve(int x) {\n    if (x > 0) cout << sqrt(x + 1) / fabs(3.0 * x) + pow(x, 5) << endl;\n    else cout << \"wrong input\" << endl;\n}\nint main() {\n    int x = 2;\n    Solve(x);\n    return 0;\n}",
+    "explain": [
+     "البوابة أولًا: x>0 وإلا رسالة الخطأ؛ لا نحسب الجذر أو القسمة على صفر.",
+     "المقام |3x| عبر fabs، والبسط sqrt(x+1)، ثم نضيف x^5 من pow.",
+     "x=2: sqrt(3)=1.73205 نقسمه على 6 فيكون 0.288675 ثم نضيف 32 فيطبع 32.2887."
+    ],
+    "traps": [
+     "استعمال abs بدل fabs للعشري.",
+     "نسيان حالة x<=0.",
+     "استعمال pow للأس 5 على عدد صحيح في القسمة إن استُبدل التعبير."
+    ],
+    "stdout": "32.2887\n"
+   },
+   "p2": {
+    "title": "دالة نصف قطر دائرة",
+    "context": "اكتب دالة void Area(int r) تستقبل نصف قطر صحيحًا: إن كان r>0 اطبع Area = ثم المساحة 3.14159 × r × r؛ وإلا اطبع invalid radius. استدعها من main على r=5.",
+    "inputs": [
+     "r صحيح، المثال 5."
+    ],
+    "outputs": [
+     "Area = ثم المساحة أو invalid radius."
+    ],
+    "constraints": [
+     "الدالة void تطبع ولا ترجع.",
+     "لا تستعمل π إلا 3.14159.",
+     "احم r<=0."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nvoid Area(int r) {\n    if (r > 0) cout << \"Area = \" << 3.14159 * r * r << endl;\n    else cout << \"invalid radius\" << endl;\n}\nint main() { Area(5); return 0; }",
+    "hints": [
+     "أول سطر داخل الدالة فحص المجال.",
+     "المساحة ثابت 3.14159 × r × r.",
+     "r=5 ← 78.5397."
+    ],
+    "stdout": "Area = 78.5397\n"
+   },
+   "p3": {
+    "title": "دالة مكعب عدد",
+    "context": "اكتب دالة void Cube(int n) تستقبل n صحيحًا: إن كان n سالبًا اطبع negative input، وإلا اطبع Cube = ثم n×n×n. استدعها من main على n=4.",
+    "inputs": [
+     "n صحيح، المثال 4."
+    ],
+    "outputs": [
+     "Cube = 64."
+    ],
+    "constraints": [
+     "الدالة void.",
+     "حماية السالب.",
+     "احسب بالضرب لا pow."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nvoid Cube(int n) {\n    if (n < 0) cout << \"negative input\" << endl;\n    else cout << \"Cube = \" << n * n * n << endl;\n}\nint main() { Cube(4); return 0; }",
+    "stdout": "Cube = 64\n"
+   }
+  },
+  {
+   "id": "sum-primes",
+   "num": "١١",
+   "title": "دالة تجمع الأولية بين عددين",
+   "lab": "لاب 9 — الدوال، الجزء الثاني",
+   "difficulty": "صعب",
+   "summary": "دالة Sum تستدعي IsPrime لتجمع الأولية في [X,Y] وتطبعها ثم ترجع المجموع.",
+   "p1": {
+    "title": "Sum primes بين X وY",
+    "source": "امتحان 2.pdf — السؤال Q5",
+    "original": "Q5) Write a function Sum that receives a tow Integers from main as a parameter, then return a Sum of Prime Numbers between X and Y (6 Marks)",
+    "inputs": [
+     "عددان صحيحان X ثم Y من main، المثال 10 ثم 20."
+    ],
+    "outputs": [
+     "تطبع الدالة الأعداد الأولية في المجال مفصولة بمسافة ثم سطرًا جديدًا.",
+     "ترجع المجموع، وتطبع main: Sum = ثم القيمة."
+    ],
+    "constraints": [
+     "اكتب دالة مساعدة IsPrime ترجع bool.",
+     "الدالة Sum ترجع int.",
+     "العدد 1 ليس أوليًا؛ الشرط i < Number."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nbool IsPrime(int n) {\n    if (n < 2) return false;\n    for (int i = 2; i < n; i++) if (n % i == 0) return false;\n    return true;\n}\nint Sum(int X, int Y) {\n    int total = 0;\n    for (int i = X; i <= Y; i++)\n        if (IsPrime(i)) { cout << i << \" \"; total += i; }\n    cout << endl;\n    return total;\n}\nint main() {\n    cout << \"Sum = \" << Sum(10, 20) << endl;\n    return 0;\n}",
+    "explain": [
+     "IsPrime تقصي القسمة على أي عدد بين 2 وn−1؛ n<2 فورًا false.",
+     "Sum تمر من X إلى Y شاملة الطرفين وتجمع ما يوافق IsPrime فقط.",
+     "في 10..20 الأولية 11 و13 و17 و19 ومجموعها 60."
+    ],
+    "traps": [
+     "نسيان أن 1 ليس أوليًا فيخرج كأولي عندما X<=1.",
+     "إرجاع أول عدد أولي فقط بدل المجموع.",
+     "شرط i<=n في IsPrime فلا يهم؛ الأهم n<2."
+    ],
+    "stdout": "Sum = 11 13 17 19 \n60\n"
+   },
+   "p2": {
+    "title": "عدّ المضاعفات في مجال",
+    "context": "اكتب دالة CountMultiples(int A, int B, int K) ترجع عدد المضاعفات الصحيحة الموجبة للعدد K في [A,B]، ودالة مساعدة IsMultiple(int n,int k) ترجع bool. استدعها من main مع A=5 وB=22 وK=3 واطبع Count = ثم العدد.",
+    "inputs": [
+     "A=5، B=22، K=3 ثوابت في main."
+    ],
+    "outputs": [
+     "Count = 6."
+    ],
+    "constraints": [
+     "دالة مساعدة IsMultiple ترجع bool.",
+     "CountMultiples ترجع int.",
+     "المضاعف يشمل 21 وليس 3 لأن المجال يبدأ من 5."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nbool IsMultiple(int n, int k) { return k != 0 && n % k == 0; }\nint CountMultiples(int A, int B, int K) {\n    int c = 0;\n    for (int n = A; n <= B; n++) if (IsMultiple(n, K)) c++;\n    return c;\n}\nint main() { cout << \"Count = \" << CountMultiples(5, 22, 3) << endl; return 0; }",
+    "hints": [
+     "ابدأ من A إلى B شاملة.",
+     "العدد مضاعف لـK إذا كان باقي قسمته على K صفرًا.",
+     "المضاعفات في المجال: 6، 9، 12، 15، 18، 21."
+    ],
+    "stdout": "Count = 6\n"
+   },
+   "p3": {
+    "title": "مجموع مربعات كاملة",
+    "context": "اكتب دالة IsSquare(int n) ترجع bool، ودالة SquareSum(int A, int B) ترجع مجموع الأعداد التي هي مربعات كاملة في [A,B]. اطبع من main مع A=3 وB=30: Square sum = ثم المجموع (المربعات 4، 9، 16، 25).",
+    "inputs": [
+     "A=3، B=30."
+    ],
+    "outputs": [
+     "Square sum = 54."
+    ],
+    "constraints": [
+     "IsSquare ترجع bool.",
+     "SquareSum ترجع int.",
+     "افحص sqrt دون أخطاء تقريب: أعد j*j==n."
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\n#include <cmath>\nusing namespace std;\nbool IsSquare(int n) {\n    if (n < 0) return false;\n    int j = (int)sqrt((double)n);\n    return j * j == n;\n}\nint SquareSum(int A, int B) {\n    int total = 0;\n    for (int n = A; n <= B; n++) if (IsSquare(n)) total += n;\n    return total;\n}\nint main() { cout << \"Square sum = \" << SquareSum(3, 30) << endl; return 0; }",
+    "stdout": "Square sum = 54\n"
+   }
+  }
+ ],
+ "papers": [
+  [
+   "Quiz-Lab-W1.pdf",
+   "3 (تمرين Q1، Q2 + كتابة الاسم)",
+   "أنواع وجمع مختلط؛ معادلة بأولوية الأقواس",
+   "1–3",
+   "سهل"
+  ],
+  [
+   "Quiz 1.pdf",
+   "4 أفكار في سؤال واحد",
+   "تحقق من المدخل؛ تعبير كسري؛ switch على فردي/زوجي",
+   "3–4",
+   "متوسط"
+  ],
+  [
+   "Quiz 2.pdf",
+   "3 مهام",
+   "else-if بحدود صريحة؛ switch على char؛ حماية المجال",
+   "4",
+   "سهل–متوسط"
+  ],
+  [
+   "Quiz 3.pdf",
+   "سؤال واحد متعدد الشروط",
+   "if متداخلة لشرائح منزل/متجر؛ تصحيح قيمة سالبة",
+   "4",
+   "متوسط"
+  ],
+  [
+   "Quiz 4 -while.pdf",
+   "سؤال واحد",
+   "إعادة القراءة بـ while ورسالة تلميح؛ شرائح الأسعار",
+   "4–5",
+   "متوسط"
+  ],
+  [
+   "Quiz 5 -for loop.pdf",
+   "4 مهام",
+   "تحقق while؛ متسلسلة كسرية؛ switch على زوجية N",
+   "5",
+   "متوسط–صعب"
+  ],
+  [
+   "Quiz 6 - Do while.pdf",
+   "3 مهام",
+   "do-while؛ تحقق من العامل؛ قسمة آمنة؛ تكرار Y/N",
+   "5",
+   "متوسط"
+  ],
+  [
+   "Quiz-7.pdf",
+   "سؤال واحد",
+   "أكبر ثلاثة بـ if فقط مع && بلا else",
+   "4",
+   "سهل"
+  ],
+  [
+   "Quiz-8.pdf",
+   "سؤال واحد",
+   "دالة متعددة الحدود؛ فرع <=5 و(5,15) وغير ذلك",
+   "3–4",
+   "سهل"
+  ],
+  [
+   "10.pdf",
+   "سؤال واحد",
+   "حلقات متداخلة؛ نمط Z بشرط القطر الثاني",
+   "6–7",
+   "متوسط"
+  ],
+  [
+   "11.pdf",
+   "سؤال واحد",
+   "متسلسلة مضروب؛ شرط على M؛ اختيار X أو مثلث أعداد",
+   "5–7",
+   "صعب"
+  ],
+  [
+   "12.pdf",
+   "سؤال واحد بأربع حالات",
+   "R=0/1/2/5؛ عدّاد وmax/min مع مرسل -1؛ حلقات تنازلية",
+   "4–7",
+   "صعب"
+  ],
+  [
+   "أمتحان فاينل 1.pdf",
+   "9 بنود (Q1–Q9)",
+   "دوال؛ مصفوفة chars/int 8×8؛ عدّ مع استثناء صف وقطر؛ متسلسلة مربعة",
+   "8 + مصفوفات",
+   "صعب جدًا"
+  ],
+  [
+   "امتحان 2.pdf",
+   "7 أسئلة (Q1–Q7)",
+   "مصفوفة 8×8؛ تخزين عشوائي بلا قطر؛ switch؛ أولية؛ دالة مركبة",
+   "8 + مصفوفات",
+   "صعب جدًا"
+  ],
+  [
+   "امتحان 3.pdf",
+   "8 أسئلة (Q1–Q8)",
+   "مصفوفة 5×5؛ تحديث عمود؛ تحويل صفوف إلى 1D؛ حدود؛ دالة",
+   "8 + مصفوفات",
+   "صعب"
+  ],
+  [
+   "Testbank.pdf",
+   "19 صفحة صور بلا نص",
+   "أفكار متكررة (أكبر ثلاثة، متسلسلات، أنماط، دوال، مصفوفات)",
+   "1–8+",
+   "متغيّر"
+  ]
+ ]
+}

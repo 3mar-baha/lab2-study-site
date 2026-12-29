@@ -1,0 +1,111 @@
+namespace lab2search
+
+@derive(Copy, Eq, Show)
+pub enum Msg { Query }
+
+pub struct State { pub query: str }
+
+pub fn init_state(raw: str) -> State { State { query: raw.trim().clone() } }
+
+pub fn on(mut s: State, move msg: Msg, ev: web.Event, mut _cmds: web.Cmds<Msg>) -> bool {
+    match msg { .Query => s.query = ev.value.clone() }
+    true
+}
+
+pub fn draw(s: State, mut v: web.View<Msg>) {
+    v.div { v =>
+        v.class("finder")
+        v.label { v =>
+            v.attr("for", "idea-filter")
+            v.text("ابحث في الأفكار: بالعنوان أو اللاب أو كلمة من الشرح")
+        }
+        v.input { v =>
+            v.attr("id", "idea-filter")
+            v.type_attr("search")
+            v.class("finder-input")
+            v.placeholder("مثال: switch، do-while، مضروب…")
+            v.value_prop(s.query)
+            v.on_input(.Query)
+        }
+        v.p { v =>
+            v.class("finder-count")
+            v.text("يكتب هنا مباشرة؛ تُرشَّح القائمة أدناه دون إعادة تحميل.")
+        }
+        v.ul { v =>
+            v.class("finder-list")
+            find_one(mut v, s.query, "types-sum", "الأنواع والإدخال والجمع", "أنواع cin cout int float double جمع قراءة المدخلات الأساسيات")
+            find_one(mut v, s.query, "max3", "أكبر ثلاثة أعداد بـ if و&&", "if else شرط منطقي && مقارنة أكبر ثلاثة اختيار")
+            find_one(mut v, s.query, "grades", "سلسلة التقديرات وswitch", "else if switch تقدير علامة حرف رسالة تحقق المجال")
+            find_one(mut v, s.query, "billing-while", "فاتورة الكهرباء والتحقق بحلقة while", "while تحقق إدخال سالب شرائح أسعار متجر منزل اختيار متداخل")
+            find_one(mut v, s.query, "calculator", "الآلة الحاسبة بـ do-while", "do-while تكرار قائمة حاسبة قسمة صفر عامل تحقق")
+            find_one(mut v, s.query, "z-pattern", "رسم حرف Z بحلقات متداخلة", "nested for حلقتان متداخلتان نمط نجوم رسم قطر شبكة")
+            find_one(mut v, s.query, "series-m", "متسلسلة المضروب واختيار رسمة", "for مضروب factorial متسلسلة مجموع double شرط رسم مثلث أعداد")
+            find_one(mut v, s.query, "array1d-max", "أكبر عنصر في مصفوفة أحادية", "مصفوفة أحادية array 1D max min دالة return Lab10")
+            find_one(mut v, s.query, "array2d-border", "حدود المصفوفة الثنائية", "مصفوفة ثنائية 2D صف عمود إطار حدود قطر Lab12 array")
+            find_one(mut v, s.query, "solve-function", "دالة تحسب قيمة وتطبعها", "دالة Solve cmath sqrt fabs pow مجال void Lab8 function")
+            find_one(mut v, s.query, "sum-primes", "دالة تجمع الأولية بين عددين", "دالة Sum IsPrime أولي primes return int Lab9 function")
+        }
+    }
+}
+
+priv fn find_one(mut v: web.View<Msg>, q: str, id: str, title: str, keys: str) {
+    let query = q.trim()
+    if query.is_empty() || title.contains(query) || keys.contains(query) {
+        v.li { v =>
+            v.a("/ideas/${id}/") { v => v.text(title) }
+            v.small { v => v.text(keys) }
+        }
+    }
+}
+
+@export("bw_open")
+pub fn bw_open(init_bytes: [u8]) -> u64 {
+    let raw = std.text.from_utf8_lossy(init_bytes)
+    std.hot.box_new(web.IslandHost.new<State, Msg>(init_state(raw)))
+}
+
+@export("bw_close")
+pub fn bw_close(handle: u64) -> u32 {
+    if std.hot.try_box_drop<web.IslandHost<State, Msg>>(handle) { 1u32 } else { 0u32 }
+}
+
+@export("bw_mount")
+pub fn bw_mount(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.mount_with(init, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+priv fn init(mut _s: State, mut _cmds: web.Cmds<Msg>) {}
+
+@export("bw_resume")
+pub fn bw_resume(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.resume_with(init, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_event")
+pub fn bw_event(handle: u64, slot: u32, payload: [u8], mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let val = std.text.from_utf8_lossy(payload)
+    let n = h.dispatch(slot, val, on, draw, mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+@export("bw_flush")
+pub fn bw_flush(handle: u64, mut out: [u8]) -> u32 {
+    let .Some(h) = std.hot.try_box_take<web.IslandHost<State, Msg>>(handle) else { return 0u32 }
+    let n = h.flush(mut out)
+    let _ = std.hot.try_box_put<web.IslandHost<State, Msg>>(handle, move h)
+    n
+}
+
+
+
+
+
+

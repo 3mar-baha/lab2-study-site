@@ -1,0 +1,171 @@
+{
+  "compiled": 33,
+  "passed": 33,
+  "results": [
+    {
+      "id": "types-sum-p1",
+      "status": "PASS",
+      "stdout": "Enter int, float and double: Sum = 8.75\n"
+    },
+    {
+      "id": "types-sum-p2",
+      "status": "PASS",
+      "stdout": "bags kg price: Total = 15\n"
+    },
+    {
+      "id": "types-sum-p3",
+      "status": "PASS",
+      "stdout": "Pay = 50.25\n"
+    },
+    {
+      "id": "max3-p1",
+      "status": "PASS",
+      "stdout": "Enter value A: Enter value B: Enter value C: Max value is: 15\n"
+    },
+    {
+      "id": "max3-p2",
+      "status": "PASS",
+      "stdout": "Winning bid: 390\n"
+    },
+    {
+      "id": "max3-p3",
+      "status": "PASS",
+      "stdout": "Highest mark: 90\n"
+    },
+    {
+      "id": "grades-p1",
+      "status": "PASS",
+      "stdout": "Please enter Your Mark: B\nGood\n"
+    },
+    {
+      "id": "grades-p2",
+      "status": "PASS",
+      "stdout": "T\nTeen\n"
+    },
+    {
+      "id": "grades-p3",
+      "status": "PASS",
+      "stdout": "C\nFair\n"
+    },
+    {
+      "id": "billing-while-p1",
+      "status": "PASS",
+      "stdout": "Please enter Service type Home 'H' or Store 'S' : Please enter K wats : wrong value ... enter a positive number : Total bill = 32 JD\n"
+    },
+    {
+      "id": "billing-while-p2",
+      "status": "PASS",
+      "stdout": "Invalid litres\nTotal = 4800\n"
+    },
+    {
+      "id": "billing-while-p3",
+      "status": "PASS",
+      "stdout": "Wrong hours\nFee = 2.75\n"
+    },
+    {
+      "id": "calculator-p1",
+      "status": "PASS",
+      "stdout": "A B op: 12 * 4 = 48\nDo you want play again (y/n): A B op: Cannot divide by zero, enter B again: 9 / 5 = 1.8\nDo you want play again (y/n): "
+    },
+    {
+      "id": "calculator-p2",
+      "status": "PASS",
+      "stdout": "X Y op: 20 m 4 = 80\nContinue? y/n: X Y op: Zero divisor, Y again: 7 d 2 = 3.5\nContinue? y/n: "
+    },
+    {
+      "id": "calculator-p3",
+      "status": "PASS",
+      "stdout": "Fare = 160\nAnother? y/n: Fare = 20\nAnother? y/n: "
+    },
+    {
+      "id": "z-pattern-p1",
+      "status": "PASS",
+      "stdout": "Enter number of rows: *****\n   * \n  *  \n *   \n*****\n"
+    },
+    {
+      "id": "z-pattern-p2",
+      "status": "PASS",
+      "stdout": "n: *   *\n**  *\n* * *\n*  **\n*   *\n"
+    },
+    {
+      "id": "z-pattern-p3",
+      "status": "PASS",
+      "stdout": "*****\n  *  \n  *  \n  *  \n  *  \n"
+    },
+    {
+      "id": "series-m-p1",
+      "status": "PASS",
+      "stdout": "Enter the value of N: Value of M: 3.3342\n   1\n  22\n 333\n4444\n"
+    },
+    {
+      "id": "series-m-p2",
+      "status": "PASS",
+      "stdout": "Value of S: 6.93016\n*\n**\n***\n****\n*****\n"
+    },
+    {
+      "id": "series-m-p3",
+      "status": "PASS",
+      "stdout": "M = 2.81667\n*\n**\n***\n"
+    },
+    {
+      "id": "array1d-max-p1",
+      "status": "PASS",
+      "stdout": "Max = 18\n"
+    },
+    {
+      "id": "array1d-max-p2",
+      "status": "PASS",
+      "stdout": "Lowest = -7\n"
+    },
+    {
+      "id": "array1d-max-p3",
+      "status": "PASS",
+      "stdout": "Max even = 12\n"
+    },
+    {
+      "id": "array2d-border-p1",
+      "status": "PASS",
+      "stdout": "1 2 3 4 5 \n6       10 \n11       15 \n16       20 \n21 22 23 24 25 \n"
+    },
+    {
+      "id": "array2d-border-p2",
+      "status": "PASS",
+      "stdout": "Border sum = 102\n"
+    },
+    {
+      "id": "array2d-border-p3",
+      "status": "PASS",
+      "stdout": "Above diagonal = 6\n"
+    },
+    {
+      "id": "solve-function-p1",
+      "status": "PASS",
+      "stdout": "32.2887\n"
+    },
+    {
+      "id": "solve-function-p2",
+      "status": "PASS",
+      "stdout": "Area = 78.5397\n"
+    },
+    {
+      "id": "solve-function-p3",
+      "status": "PASS",
+      "stdout": "Cube = 64\n"
+    },
+    {
+      "id": "sum-primes-p1",
+      "status": "PASS",
+      "stdout": "Sum = 11 13 17 19 \n60\n"
+    },
+    {
+      "id": "sum-primes-p2",
+      "status": "PASS",
+      "stdout": "Count = 6\n"
+    },
+    {
+      "id": "sum-primes-p3",
+      "status": "PASS",
+      "stdout": "Square sum = 54\n"
+    }
+  ]
+}

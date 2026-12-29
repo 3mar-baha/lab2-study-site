@@ -1,0 +1,38 @@
+Workspace {
+    members: [
+        "pkg/web",
+        "pkg/web_build",
+        "examples/counter",
+        "examples/todo",
+        "examples/crud",
+        "examples/landing",
+        "examples/lab2-progress",
+        "examples/lab2-search",
+        "examples/lab2-timer",
+        "examples/lab2-site",
+        "examples/blood-lang/worker",
+        "examples/blood-lang/app",
+        "examples/blood-lang/seq",
+        "examples/blood-lang/anime_seq",
+        "examples/blood-lang/requiem",
+        "examples/blood-lang/site",
+    ]
+    default: [
+        "pkg/web",
+        "pkg/web_build",
+        "examples/counter",
+        "examples/todo",
+        "examples/crud",
+        "examples/landing",
+        "examples/lab2-progress",
+        "examples/lab2-search",
+        "examples/lab2-timer",
+        "examples/blood-lang/worker",
+        "examples/blood-lang/app",
+        "examples/blood-lang/seq",
+        "examples/blood-lang/anime_seq",
+        "examples/blood-lang/requiem",
+        "examples/blood-lang/site",
+    ]
+}
+

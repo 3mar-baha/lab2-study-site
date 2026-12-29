@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٠٣ — سلسلة التقديرات وswitch | مختبر حاسوب (٢)</title>
+<meta name="description" content="تصنيف علامة بسلاسل else if ثم ترجمة الحرف برسالة عبر switch مع حماية المدخل.">
+<link rel="stylesheet" href="/assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+<script>window.__bw_q=[];document.addEventListener('click',function(e){if(window.__bw_ready)return;var el=e.target&&e.target.closest&&e.target.closest('[data-bw-island]');if(el){if(e.target.closest('a[href]'))return;e.preventDefault();window.__bw_q.push([el,e.target])}},true)</script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="/">الفهرس وطريقة الدراسة</a><a class="nav-main" href="/inventory/">جرد أوراق السنوات</a><a class="nav-main" href="/final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="/ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="/ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea active" href="/ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="/ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="/ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="/ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="/ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="/ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="/ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="/ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="/ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٠٣ من ١١ · لاب 4 — الاختيار · متوسط</p><h1>سلسلة التقديرات وswitch</h1><p class="dek">تصنيف علامة بسلاسل else if ثم ترجمة الحرف برسالة عبر switch مع حماية المدخل.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div><div data-bw-island="progress-grades" data-bw-src="/assets/progress.c7ce08c941a2.wasm" data-bw-on="visible" data-bw-state="grades"><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="grades-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>علامة إلى تقدير ثم رسالة</h2><p class="source"><span>المصدر</span> Quiz 2.pdf — C++ Programming Assignment</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Tasks:
+1. Print your information.
+2. Ask for a mark: Let the user enter their mark. Print the grade (A, B, C, D, E, or F) based on that mark.
+3. Use a switch statement: Print a message according to the grade: A → Very Good, B → Good, C → Nice Try, D → Try Hard, E → Close to Fail, F → Fail.
+Notes: A more than 94; B more than 80; C more than 70; D more than 60; E more than 50; F less than 50. If user enter marks more than 100 or less than 0 make it 1.</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>اقرأ Mark صحيحًا.</li><li>المثال: 85.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>سطر الحرف ثم سطر الرسالة.</li><li>85 ← B ثم Good.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>استعمل سلسلة else if للتقدير.</li><li>استعمل switch على الحرف للرسالة.</li><li>إن كانت العلامة &lt;0 أو &gt;100 فاجعلها 1.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 85</span>
+<span class="term-out">Please enter Your Mark: B
+Good</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>الحماية أولًا: أي علامة خارج 0–100 تصبح 1 فتسقط في F.</li><li>سلسلة else if تكفي لأن كل فرع يقطع ما فوقه؛ 85 ليست &gt;94 لكنها &gt;80 فتصبح B.</li><li>ثم switch على الحرف يختار الرسالة؛ break يمنع السقوط إلى الحالة التالية.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود" data-bw-copy="#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int mark;
+    cout &lt;&lt; &quot;Please enter Your Mark: &quot;; cin &gt;&gt; mark;
+    if (mark &gt; 100 || mark &lt; 0) mark = 1;
+    char grade;
+    if (mark &gt; 94) { cout &lt;&lt; &quot;A&quot; &lt;&lt; endl; grade = &#39;A&#39;; }
+    else if (mark &gt; 80) { cout &lt;&lt; &quot;B&quot; &lt;&lt; endl; grade = &#39;B&#39;; }
+    else if (mark &gt; 70) { cout &lt;&lt; &quot;C&quot; &lt;&lt; endl; grade = &#39;C&#39;; }
+    else if (mark &gt; 60) { cout &lt;&lt; &quot;D&quot; &lt;&lt; endl; grade = &#39;D&#39;; }
+    else if (mark &gt; 50) { cout &lt;&lt; &quot;E&quot; &lt;&lt; endl; grade = &#39;E&#39;; }
+    else { cout &lt;&lt; &quot;F&quot; &lt;&lt; endl; grade = &#39;F&#39;; }
+    switch (grade) {
+        case &#39;A&#39;: cout &lt;&lt; &quot;Very Good&quot; &lt;&lt; endl; break;
+        case &#39;B&#39;: cout &lt;&lt; &quot;Good&quot; &lt;&lt; endl; break;
+        case &#39;C&#39;: cout &lt;&lt; &quot;Nice Try&quot; &lt;&lt; endl; break;
+        case &#39;D&#39;: cout &lt;&lt; &quot;Try Hard&quot; &lt;&lt; endl; break;
+        case &#39;E&#39;: cout &lt;&lt; &quot;Close to Fail&quot; &lt;&lt; endl; break;
+        case &#39;F&#39;: cout &lt;&lt; &quot;Fail&quot; &lt;&lt; endl; break;
+    }
+    return 0;
+}" data-bw-copied="تم النسخ ✓">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int mark;
+    cout &lt;&lt; &quot;Please enter Your Mark: &quot;; cin &gt;&gt; mark;
+    if (mark &gt; 100 || mark &lt; 0) mark = 1;
+    char grade;
+    if (mark &gt; 94) { cout &lt;&lt; &quot;A&quot; &lt;&lt; endl; grade = &#39;A&#39;; }
+    else if (mark &gt; 80) { cout &lt;&lt; &quot;B&quot; &lt;&lt; endl; grade = &#39;B&#39;; }
+    else if (mark &gt; 70) { cout &lt;&lt; &quot;C&quot; &lt;&lt; endl; grade = &#39;C&#39;; }
+    else if (mark &gt; 60) { cout &lt;&lt; &quot;D&quot; &lt;&lt; endl; grade = &#39;D&#39;; }
+    else if (mark &gt; 50) { cout &lt;&lt; &quot;E&quot; &lt;&lt; endl; grade = &#39;E&#39;; }
+    else { cout &lt;&lt; &quot;F&quot; &lt;&lt; endl; grade = &#39;F&#39;; }
+    switch (grade) {
+        case &#39;A&#39;: cout &lt;&lt; &quot;Very Good&quot; &lt;&lt; endl; break;
+        case &#39;B&#39;: cout &lt;&lt; &quot;Good&quot; &lt;&lt; endl; break;
+        case &#39;C&#39;: cout &lt;&lt; &quot;Nice Try&quot; &lt;&lt; endl; break;
+        case &#39;D&#39;: cout &lt;&lt; &quot;Try Hard&quot; &lt;&lt; endl; break;
+        case &#39;E&#39;: cout &lt;&lt; &quot;Close to Fail&quot; &lt;&lt; endl; break;
+        case &#39;F&#39;: cout &lt;&lt; &quot;Fail&quot; &lt;&lt; endl; break;
+    }
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>استعمال if منفصلة بلا else فيطبع أكثر من تقدير.</li><li>كتابة الرسائل بحروف صغيرة أو أخطاء إملائية كما في حل الملف (vary good).</li><li>نسيان break.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="grades-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>فئة العمر ورسالة</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اقرأ عمرًا صحيحًا 0–120؛ إن كان خارج المجال اجعله 1. صنّف: أقل من 13 ← C، أقل من 18 ← T، أقل من 30 ← Y، أقل من 60 ← A، وإلا S. اطبع الحرف ثم استعمل switch: C=Child, T=Teen, Y=Young, A=Adult, S=Senior.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>عمر صحيح.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>سطر الحرف ثم سطر الرسالة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>else if للفئة.</li><li>switch للرسالة.</li><li>الحماية: خارج 0–120 ← 1.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 16</span>
+<span class="term-out">T
+Teen</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>ابدأ بالحماية خارج المجال.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>كل فرع else if يقطع ما قبله فالحد الأعلى للحماية فقط.</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>16 أقل من 18 وليست أقل من 13.</p></details><label class="work-label" for="ans-grades-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-grades-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود" data-bw-copy="#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int age; cin &gt;&gt; age;
+    if (age &lt; 0 || age &gt; 120) age = 1;
+    char band;
+    if (age &lt; 13) { cout &lt;&lt; &quot;C&quot; &lt;&lt; endl; band = &#39;C&#39;; }
+    else if (age &lt; 18) { cout &lt;&lt; &quot;T&quot; &lt;&lt; endl; band = &#39;T&#39;; }
+    else if (age &lt; 30) { cout &lt;&lt; &quot;Y&quot; &lt;&lt; endl; band = &#39;Y&#39;; }
+    else if (age &lt; 60) { cout &lt;&lt; &quot;A&quot; &lt;&lt; endl; band = &#39;A&#39;; }
+    else { cout &lt;&lt; &quot;S&quot; &lt;&lt; endl; band = &#39;S&#39;; }
+    switch (band) {
+        case &#39;C&#39;: cout &lt;&lt; &quot;Child&quot; &lt;&lt; endl; break;
+        case &#39;T&#39;: cout &lt;&lt; &quot;Teen&quot; &lt;&lt; endl; break;
+        case &#39;Y&#39;: cout &lt;&lt; &quot;Young&quot; &lt;&lt; endl; break;
+        case &#39;A&#39;: cout &lt;&lt; &quot;Adult&quot; &lt;&lt; endl; break;
+        case &#39;S&#39;: cout &lt;&lt; &quot;Senior&quot; &lt;&lt; endl; break;
+    }
+    return 0;
+}" data-bw-copied="تم النسخ ✓">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int age; cin &gt;&gt; age;
+    if (age &lt; 0 || age &gt; 120) age = 1;
+    char band;
+    if (age &lt; 13) { cout &lt;&lt; &quot;C&quot; &lt;&lt; endl; band = &#39;C&#39;; }
+    else if (age &lt; 18) { cout &lt;&lt; &quot;T&quot; &lt;&lt; endl; band = &#39;T&#39;; }
+    else if (age &lt; 30) { cout &lt;&lt; &quot;Y&quot; &lt;&lt; endl; band = &#39;Y&#39;; }
+    else if (age &lt; 60) { cout &lt;&lt; &quot;A&quot; &lt;&lt; endl; band = &#39;A&#39;; }
+    else { cout &lt;&lt; &quot;S&quot; &lt;&lt; endl; band = &#39;S&#39;; }
+    switch (band) {
+        case &#39;C&#39;: cout &lt;&lt; &quot;Child&quot; &lt;&lt; endl; break;
+        case &#39;T&#39;: cout &lt;&lt; &quot;Teen&quot; &lt;&lt; endl; break;
+        case &#39;Y&#39;: cout &lt;&lt; &quot;Young&quot; &lt;&lt; endl; break;
+        case &#39;A&#39;: cout &lt;&lt; &quot;Adult&quot; &lt;&lt; endl; break;
+        case &#39;S&#39;: cout &lt;&lt; &quot;Senior&quot; &lt;&lt; endl; break;
+    }
+    return 0;
+}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="/ideas/max3/"><small>الفكرة السابقة</small><span>٠٢ — أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="to-index" href="/">الفهرس</a><a class="pn next" href="/ideas/billing-while/"><small>الفكرة التالية</small><span>٠٤ — فاتورة الكهرباء والتحقق بحلقة while</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="/inventory/">المنهجية والفجوات</a></footer>
+</div>
+<script type="module" src="/assets/blood-dom.4bd58b47543f.js"></script>
+</body>
+</html>

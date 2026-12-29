@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٠٤ — فاتورة الكهرباء والتحقق بحلقة while | مختبر حاسوب (٢)</title>
+<meta name="description" content="if متداخلة لشرائح الكهرباء مع إعادة قراءة المدخل السالب بحلقة while ورسالة تلميح.">
+<link rel="stylesheet" href="/assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+<script>window.__bw_q=[];document.addEventListener('click',function(e){if(window.__bw_ready)return;var el=e.target&&e.target.closest&&e.target.closest('[data-bw-island]');if(el){if(e.target.closest('a[href]'))return;e.preventDefault();window.__bw_q.push([el,e.target])}},true)</script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="/">الفهرس وطريقة الدراسة</a><a class="nav-main" href="/inventory/">جرد أوراق السنوات</a><a class="nav-main" href="/final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="/ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="/ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="/ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea active" href="/ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="/ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="/ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="/ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="/ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="/ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="/ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="/ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٠٤ من ١١ · لاب 4–5 · متوسط</p><h1>فاتورة الكهرباء والتحقق بحلقة while</h1><p class="dek">if متداخلة لشرائح الكهرباء مع إعادة قراءة المدخل السالب بحلقة while ورسالة تلميح.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div><div data-bw-island="progress-billing-while" data-bw-src="/assets/progress.c7ce08c941a2.wasm" data-bw-on="visible" data-bw-state="billing-while"><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="billing-while-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>فاتورة كهرباء المنزل والمتجر</h2><p class="source"><span>المصدر</span> Quiz 4 -while.pdf — Electricity Company Billing System</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Write a C++ program for an electricity company in Jordan to calculate the electricity bill based on the type of service and power consumption.
+Conditions:
+1. write your name and you ID using communt
+2. If the service is provided to a home: If the home consumes less than 100 kW, the price per kW is 0.05 JD. If the home consumes 100 kW or more, the price per kW is 0.10 JD.
+3. If the service is provided to a store: If the store consumes less than 150 kW, the price per kW is 0.09 JD. If the store consumes 150 kW or more, the price per kW is 0.16 JD.
+Your program should: Ask the user to enter the type of service (home ‘H’ or store ‘S’). Ask the user to enter the power consumption in kW. Calculate and display the total bill. if KW user inter it less than 0 use while loop and hint message to ask user enter value again</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>حرف الخدمة H أو S.</li><li>كمية صحيحة kW.</li><li>المثال: S ثم -5 ثم 200.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>إذا كانت الكمية سالبة اطبع رسالة إعادة الإدخال ثم أعد القراءة.</li><li>اطبع Total bill = ثم الفاتورة ثم JD.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>استعمل while لإعادة القراءة عند KW &lt; 0.</li><li>H: أقل من 100 بـ0.05 وإلا 0.10.</li><li>S: أقل من 150 بـ0.09 وإلا 0.16.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ S</span>
+<span class="term-in">❯ -5</span>
+<span class="term-in">❯ 200</span>
+<span class="term-out">Please enter Service type Home 'H' or Store 'S' : Please enter K wats : wrong value ... enter a positive number : Total bill = 32 JD</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>حلقة while تُفحص قبل الدخول: ما دام KW سالبًا ستطلب قيمة جديدة؛ لذلك لا يمكن أن تُحسب فاتورة سالبة.</li><li>بعد التحقق يأتي الاختيار المتداخل: نوع الخدمة أولًا ثم شريحة الكمية.</li><li>المثال: -5 تُرفض ثم 200 مقبولة. المتجر 200 ≥150 فالناتج 200 × 0.16 = 32 JD.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود" data-bw-copy="#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char ser; int kw;
+    cout &lt;&lt; &quot;Please enter Service type Home &#39;H&#39; or Store &#39;S&#39; : &quot;; cin &gt;&gt; ser;
+    cout &lt;&lt; &quot;Please enter K wats : &quot;; cin &gt;&gt; kw;
+    while (kw &lt; 0) {
+        cout &lt;&lt; &quot;wrong value ... enter a positive number : &quot;;
+        cin &gt;&gt; kw;
+    }
+    double bill = 0;
+    if (ser == &#39;H&#39;) {
+        if (kw &gt;= 100) bill = kw * 0.10; else bill = kw * 0.05;
+    } else if (ser == &#39;S&#39;) {
+        if (kw &gt;= 150) bill = kw * 0.16; else bill = kw * 0.09;
+    } else {
+        cout &lt;&lt; &quot;Invalid service&quot; &lt;&lt; endl;
+        return 0;
+    }
+    cout &lt;&lt; &quot;Total bill = &quot; &lt;&lt; bill &lt;&lt; &quot; JD&quot; &lt;&lt; endl;
+    return 0;
+}" data-bw-copied="تم النسخ ✓">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char ser; int kw;
+    cout &lt;&lt; &quot;Please enter Service type Home &#39;H&#39; or Store &#39;S&#39; : &quot;; cin &gt;&gt; ser;
+    cout &lt;&lt; &quot;Please enter K wats : &quot;; cin &gt;&gt; kw;
+    while (kw &lt; 0) {
+        cout &lt;&lt; &quot;wrong value ... enter a positive number : &quot;;
+        cin &gt;&gt; kw;
+    }
+    double bill = 0;
+    if (ser == &#39;H&#39;) {
+        if (kw &gt;= 100) bill = kw * 0.10; else bill = kw * 0.05;
+    } else if (ser == &#39;S&#39;) {
+        if (kw &gt;= 150) bill = kw * 0.16; else bill = kw * 0.09;
+    } else {
+        cout &lt;&lt; &quot;Invalid service&quot; &lt;&lt; endl;
+        return 0;
+    }
+    cout &lt;&lt; &quot;Total bill = &quot; &lt;&lt; bill &lt;&lt; &quot; JD&quot; &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>استعمال &gt; بدل &gt;= فتذهب حالة 100 و150 إلى الشريحة الأرخص.</li><li>نسيان تحديث KW داخل while.</li><li>احتساب الفاتورة قبل التحقق.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="billing-while-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>فاتورة المياه: منزل ومزرعة</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اقرأ نوع الاشتراك D للمنزل أو F للمزرعة، ثم كمية لترات صحيحة. إن كانت سالبة اطبع Invalid litres ثم أعد القراءة بـ while. المنزل: حتى 10000 لتر بـ0.25 لكل لتر، وما فوقها 0.40. المزرعة: حتى 20000 بـ0.12، وما فوقها 0.20. اطبع Total = ثم الفاتورة.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>حرف D أو F.</li><li>لترات صحيحة.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>رسالة عند السالب ثم النتيجة.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>while للتحقق.</li><li>if متداخلة للشرائح.</li><li>شريحة الحد تساوي الأعلى.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ D</span>
+<span class="term-in">❯ -3</span>
+<span class="term-in">❯ 12000</span>
+<span class="term-out">Invalid litres
+Total = 4800</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>افحص litres داخل while قبل أي حساب.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>الحد 10000 يدخل الشريحة الأولى لأنه مذكور «حتى».</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>12000 منزل ← 12000 × 0.40.</p></details><label class="work-label" for="ans-billing-while-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-billing-while-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود" data-bw-copy="#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char kind; int litres;
+    cin &gt;&gt; kind &gt;&gt; litres;
+    while (litres &lt; 0) {
+        cout &lt;&lt; &quot;Invalid litres&quot; &lt;&lt; endl;
+        cin &gt;&gt; litres;
+    }
+    double total = 0;
+    if (kind == &#39;D&#39;) {
+        if (litres &lt;= 10000) total = litres * 0.25; else total = litres * 0.40;
+    } else if (kind == &#39;F&#39;) {
+        if (litres &lt;= 20000) total = litres * 0.12; else total = litres * 0.20;
+    } else { cout &lt;&lt; &quot;Invalid kind&quot; &lt;&lt; endl; return 0; }
+    cout &lt;&lt; &quot;Total = &quot; &lt;&lt; total &lt;&lt; endl;
+    return 0;
+}" data-bw-copied="تم النسخ ✓">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char kind; int litres;
+    cin &gt;&gt; kind &gt;&gt; litres;
+    while (litres &lt; 0) {
+        cout &lt;&lt; &quot;Invalid litres&quot; &lt;&lt; endl;
+        cin &gt;&gt; litres;
+    }
+    double total = 0;
+    if (kind == &#39;D&#39;) {
+        if (litres &lt;= 10000) total = litres * 0.25; else total = litres * 0.40;
+    } else if (kind == &#39;F&#39;) {
+        if (litres &lt;= 20000) total = litres * 0.12; else total = litres * 0.20;
+    } else { cout &lt;&lt; &quot;Invalid kind&quot; &lt;&lt; endl; return 0; }
+    cout &lt;&lt; &quot;Total = &quot; &lt;&lt; total &lt;&lt; endl;
+    return 0;
+}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="/ideas/grades/"><small>الفكرة السابقة</small><span>٠٣ — سلسلة التقديرات وswitch</span></a><a class="to-index" href="/">الفهرس</a><a class="pn next" href="/ideas/calculator/"><small>الفكرة التالية</small><span>٠٥ — الآلة الحاسبة بـ do-while</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="/inventory/">المنهجية والفجوات</a></footer>
+</div>
+<script type="module" src="/assets/blood-dom.4bd58b47543f.js"></script>
+</body>
+</html>
