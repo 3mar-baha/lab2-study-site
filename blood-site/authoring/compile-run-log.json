@@ -1,6 +1,6 @@
 {
-  "compiled": 105,
-  "passed": 105,
+  "compiled": 108,
+  "passed": 108,
   "results": [
     {
       "id": "types-sum-p1",
@@ -526,6 +526,21 @@
       "id": "random-even-to-minus1-p3",
       "status": "PASS",
       "stdout": "1 2 3 4 \n0 6 7 8 \n9 0 11 12 \n13 14 0 16 \n"
+    },
+    {
+      "id": "vs2022-first-project-p1",
+      "status": "PASS",
+      "stdout": "Hello, World!\n"
+    },
+    {
+      "id": "vs2022-first-project-p2",
+      "status": "PASS",
+      "stdout": "Welcome to C++\nLab 1 ready\n"
+    },
+    {
+      "id": "vs2022-first-project-p3",
+      "status": "PASS",
+      "stdout": "C++ path\nCompile\nRun\n"
     }
   ]
 }
