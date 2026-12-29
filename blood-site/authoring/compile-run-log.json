@@ -1,6 +1,6 @@
 {
-  "compiled": 78,
-  "passed": 78,
+  "compiled": 87,
+  "passed": 87,
   "results": [
     {
       "id": "types-sum-p1",
@@ -391,6 +391,51 @@
       "id": "transpose-matrix-p3",
       "status": "PASS",
       "stdout": "1 4 7 \n4 10 16 \n9 18 27 \n"
+    },
+    {
+      "id": "count-primes-array-p1",
+      "status": "PASS",
+      "stdout": "Count = 4\n"
+    },
+    {
+      "id": "count-primes-array-p2",
+      "status": "PASS",
+      "stdout": "Count = 2\n"
+    },
+    {
+      "id": "count-primes-array-p3",
+      "status": "PASS",
+      "stdout": "Count = 4\n"
+    },
+    {
+      "id": "reverse-array-recursive-p1",
+      "status": "PASS",
+      "stdout": "50 40 30 20 10 \n"
+    },
+    {
+      "id": "reverse-array-recursive-p2",
+      "status": "PASS",
+      "stdout": "12 9 6 3 \n"
+    },
+    {
+      "id": "reverse-array-recursive-p3",
+      "status": "PASS",
+      "stdout": "50\n"
+    },
+    {
+      "id": "longest-sequence-p1",
+      "status": "PASS",
+      "stdout": "Longest = 4\n"
+    },
+    {
+      "id": "longest-sequence-p2",
+      "status": "PASS",
+      "stdout": "Longest = 4\n"
+    },
+    {
+      "id": "longest-sequence-p3",
+      "status": "PASS",
+      "stdout": "Longest = 4\n"
     }
   ]
 }

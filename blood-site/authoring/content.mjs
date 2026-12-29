@@ -1,3 +1,4 @@
+import { lab13gIdeas } from './content-lab13g.mjs';
 import { lab13fIdeas } from './content-lab13f.mjs';
 import { lab13eIdeas } from './content-lab13e.mjs';
 import { lab13dIdeas } from './content-lab13d.mjs';
@@ -558,7 +559,8 @@ export const papers = [
 
 import { arrayIdeas } from './content-arrays.mjs';
 import { functionIdeas } from './content-functions.mjs';
-export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas).concat(lab13cIdeas).concat(lab13dIdeas).concat(lab13eIdeas).concat(lab13fIdeas);
+export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas).concat(lab13cIdeas).concat(lab13dIdeas).concat(lab13eIdeas).concat(lab13fIdeas).concat(lab13gIdeas);
+
 
 
 
