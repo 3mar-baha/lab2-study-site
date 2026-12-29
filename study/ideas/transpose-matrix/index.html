@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٢٦ — ترانسبوز مصفوفة 4×4 | مختبر حاسوب (٢)</title>
+<meta name="description" content="دالة تملأ المصفوفة المنقولة T[i][j]=A[j][i] ثم تطبع main الأصلية والمنقولة.">
+<link rel="stylesheet" href="../../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../../app.css">
+<script defer src="../../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../../inventory/">جرد أوراق السنوات</a><a class="nav-main" href="../../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="../../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="../../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="../../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a><a class="nav-idea" href="../../ideas/div3-cube/"><span class="nav-num">١٢</span><span>القسمة على 3 ومكعب العدد</span></a><a class="nav-idea" href="../../ideas/twocheck-function/"><span class="nav-num">١٣</span><span>دالة تقرر بين الضرب والجمع</span></a><a class="nav-idea" href="../../ideas/secondary-diagonal/"><span class="nav-num">١٤</span><span>مجموع القطر الثانوي</span></a><a class="nav-idea" href="../../ideas/negatives-to-zero/"><span class="nav-num">١٥</span><span>استبدال القيم السالبة بالصفر</span></a><a class="nav-idea" href="../../ideas/calculate-value/"><span class="nav-num">١٦</span><span>دالة ترجع مربع الزوجي</span></a><a class="nav-idea" href="../../ideas/symmetric-matrix/"><span class="nav-num">١٧</span><span>هل المصفوفة متماثلة؟</span></a><a class="nav-idea" href="../../ideas/identity-matrix/"><span class="nav-num">١٨</span><span>هل المصفوفة واحدية؟</span></a><a class="nav-idea" href="../../ideas/upper-triangle/"><span class="nav-num">١٩</span><span>مجموع المثلث العلوي</span></a><a class="nav-idea" href="../../ideas/diagonal-difference/"><span class="nav-num">٢٠</span><span>الفرق المطلق بين القطرين</span></a><a class="nav-idea" href="../../ideas/modify-row/"><span class="nav-num">٢١</span><span>تعديل الصف الخامس بمؤشر العمود</span></a><a class="nav-idea" href="../../ideas/sum-odd-numbers/"><span class="nav-num">٢٢</span><span>جمع الفردي في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/max-in-row/"><span class="nav-num">٢٣</span><span>أكبر عنصر في صف محدد</span></a><a class="nav-idea" href="../../ideas/display-diagonals/"><span class="nav-num">٢٤</span><span>عرض قطري مصفوفة 7×7</span></a><a class="nav-idea" href="../../ideas/recursive-factorial/"><span class="nav-num">٢٥</span><span>المضروب العودي</span></a><a class="nav-idea active" href="../../ideas/transpose-matrix/"><span class="nav-num">٢٦</span><span>ترانسبوز مصفوفة 4×4</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٢٦ من ٢٦ · لاب 13 — التمارين الختامية · متوسط</p><h1>ترانسبوز مصفوفة 4×4</h1><p class="dek">دالة تملأ المصفوفة المنقولة T[i][j]=A[j][i] ثم تطبع main الأصلية والمنقولة.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="../../final/">٣ · الامتحان الشامل</a></div><div><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="transpose-matrix-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>TransposeMatrix لمصفوفة 4×4</h2><p class="source"><span>المصدر</span> Lab13-Final-Exercises.pdf — Question 22</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Question 22:
+Write a function named TransposeMatrix that takes a 4x4 matrix and returns its transpose (i.e., rows become columns and vice versa). Print both the original and transposed matrices.</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>مصفوفة 4×4 ثابتة قيمها 1 إلى 16 صفًا صفًا.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>اطبع الأصلية أولًا ثم المنقولة، كل صف في سطر.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>الدالة تستقبل الأصلية وتنتج المنقولة (في C++ نمرر مصفوفة ناتجة T).</li><li>T[i][j]=A[j][i].</li><li>لا تعدّل الأصلية.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in dim">— لا إدخال —</span>
+<span class="term-out">Original:
+1 2 3 4 
+5 6 7 8 
+9 10 11 12 
+13 14 15 16 
+Transpose:
+1 5 9 13 
+2 6 10 14 
+3 7 11 15 
+4 8 12 16 </span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>المنقولة تبدل موضع كل خلية: ما كان في الصف i والعمود j يصبح في الصف j والعمود i.</li><li>نستخدم مصفوفة T منفصلة حتى لا ندهس قيمًا نحتاجها لاحقًا.</li><li>الصف الأول من الأصلية 1 2 3 4 يصبح العمود الأول من المنقولة، وهكذا.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+void TransposeMatrix(int A[4][4], int T[4][4]) {
+    for (int i=0;i&lt;4;i++) for (int j=0;j&lt;4;j++) T[i][j]=A[j][i];
+}
+int main() {
+    int A[4][4], T[4][4];
+    for (int i=0;i&lt;4;i++) for (int j=0;j&lt;4;j++) A[i][j]=i*4+j+1;
+    TransposeMatrix(A, T);
+    cout &lt;&lt; &quot;Original:&quot; &lt;&lt; endl;
+    for (int i=0;i&lt;4;i++){for(int j=0;j&lt;4;j++)cout&lt;&lt;A[i][j]&lt;&lt;&quot; &quot;;cout&lt;&lt;endl;}
+    cout &lt;&lt; &quot;Transpose:&quot; &lt;&lt; endl;
+    for (int i=0;i&lt;4;i++){for(int j=0;j&lt;4;j++)cout&lt;&lt;T[i][j]&lt;&lt;&quot; &quot;;cout&lt;&lt;endl;}
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>الترانسبوز في نفس المصفوفة بتبديل A[i][j] مع A[j][i] لكل i,j فيتضاعف التبديل ويعود الأصل.</li><li>المرور على كل i,j ثم كتابة T[i][j]=A[j][i] صحيح.</li><li>نسيان طباعة الأصلية.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="transpose-matrix-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>ترانسبوز 3×3</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اكتب دالة تنقل مصفوفة 3×3 قيمها 1..9 واطبع المنقولة وحدها.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>1..9.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>1 4 7 / 2 5 8 / 3 6 9.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>T[i][j]=A[j][i]</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in dim">— لا إدخال —</span>
+<span class="term-out">1 4 7 
+2 5 8 
+3 6 9 </span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>الصف الأول من الأصلية 1 2 3 يصبح أول عمود.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>مر على i,j وانسخ A[j][i] إلى T[i][j].</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>لا تبدل داخل A نفسها.</p></details><label class="work-label" for="ans-transpose-matrix-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-transpose-matrix-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+using namespace std;
+void TransposeMatrix(int A[3][3], int T[3][3]) { for(int i=0;i&lt;3;i++)for(int j=0;j&lt;3;j++)T[i][j]=A[j][i]; }
+int main(){ int A[3][3],T[3][3]; for(int i=0;i&lt;3;i++)for(int j=0;j&lt;3;j++)A[i][j]=i*3+j+1; TransposeMatrix(A,T); for(int i=0;i&lt;3;i++){for(int j=0;j&lt;3;j++)cout&lt;&lt;T[i][j]&lt;&lt;&quot; &quot;;cout&lt;&lt;endl;} return 0; }</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/recursive-factorial/"><small>الفكرة السابقة</small><span>٢٥ — المضروب العودي</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../final/"><small>بعد إتمام الأفكار</small><span>الامتحان الشامل — النمط ٣</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>

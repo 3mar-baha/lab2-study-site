@@ -1,6 +1,6 @@
 {
-  "compiled": 69,
-  "passed": 69,
+  "compiled": 78,
+  "passed": 78,
   "results": [
     {
       "id": "types-sum-p1",
@@ -346,6 +346,51 @@
       "id": "max-in-row-p3",
       "status": "PASS",
       "stdout": "Max = 7\n"
+    },
+    {
+      "id": "display-diagonals-p1",
+      "status": "PASS",
+      "stdout": "1 7 9 13 17 19 25 31 33 37 41 43 49 \n"
+    },
+    {
+      "id": "display-diagonals-p2",
+      "status": "PASS",
+      "stdout": "1 7 13 19 25 \n"
+    },
+    {
+      "id": "display-diagonals-p3",
+      "status": "PASS",
+      "stdout": "5 9 13 17 21 \n"
+    },
+    {
+      "id": "recursive-factorial-p1",
+      "status": "PASS",
+      "stdout": "720\n"
+    },
+    {
+      "id": "recursive-factorial-p2",
+      "status": "PASS",
+      "stdout": "32\n"
+    },
+    {
+      "id": "recursive-factorial-p3",
+      "status": "PASS",
+      "stdout": "55\n"
+    },
+    {
+      "id": "transpose-matrix-p1",
+      "status": "PASS",
+      "stdout": "Original:\n1 2 3 4 \n5 6 7 8 \n9 10 11 12 \n13 14 15 16 \nTranspose:\n1 5 9 13 \n2 6 10 14 \n3 7 11 15 \n4 8 12 16 \n"
+    },
+    {
+      "id": "transpose-matrix-p2",
+      "status": "PASS",
+      "stdout": "1 4 7 \n2 5 8 \n3 6 9 \n"
+    },
+    {
+      "id": "transpose-matrix-p3",
+      "status": "PASS",
+      "stdout": "1 4 7 \n4 10 16 \n9 18 27 \n"
     }
   ]
 }
