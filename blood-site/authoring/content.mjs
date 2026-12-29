@@ -1,3 +1,4 @@
+import { lab13cIdeas } from './content-lab13c.mjs';
 import { lab13bIdeas } from './content-lab13b.mjs';
 import { lab13Ideas } from './content-lab13.mjs';
 // Authored source data for the seven-idea Blood trial. Every solution is compiled
@@ -554,7 +555,8 @@ export const papers = [
 
 import { arrayIdeas } from './content-arrays.mjs';
 import { functionIdeas } from './content-functions.mjs';
-export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas);
+export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas).concat(lab13cIdeas);
+
 
 
 

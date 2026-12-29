@@ -1,6 +1,6 @@
 {
-  "compiled": 45,
-  "passed": 45,
+  "compiled": 54,
+  "passed": 54,
   "results": [
     {
       "id": "types-sum-p1",
@@ -226,6 +226,51 @@
       "id": "negatives-to-zero-p3",
       "status": "PASS",
       "stdout": "1 2 0 4 \n5 0 7 8 \n0 10 11 0 \n13 14 0 16 \n"
+    },
+    {
+      "id": "calculate-value-p1",
+      "status": "PASS",
+      "stdout": "36\n"
+    },
+    {
+      "id": "calculate-value-p2",
+      "status": "PASS",
+      "stdout": "25\n"
+    },
+    {
+      "id": "calculate-value-p3",
+      "status": "PASS",
+      "stdout": "16\n"
+    },
+    {
+      "id": "symmetric-matrix-p1",
+      "status": "PASS",
+      "stdout": "Symmetric\n"
+    },
+    {
+      "id": "symmetric-matrix-p2",
+      "status": "PASS",
+      "stdout": "Symmetric\n"
+    },
+    {
+      "id": "symmetric-matrix-p3",
+      "status": "PASS",
+      "stdout": "Not Symmetric\n"
+    },
+    {
+      "id": "identity-matrix-p1",
+      "status": "PASS",
+      "stdout": "true\n"
+    },
+    {
+      "id": "identity-matrix-p2",
+      "status": "PASS",
+      "stdout": "true\n"
+    },
+    {
+      "id": "identity-matrix-p3",
+      "status": "PASS",
+      "stdout": "false\n"
     }
   ]
 }
