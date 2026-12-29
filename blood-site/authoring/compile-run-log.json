@@ -1,6 +1,6 @@
 {
-  "compiled": 138,
-  "passed": 138,
+  "compiled": 144,
+  "passed": 144,
   "results": [
     {
       "id": "types-sum-p1",
@@ -691,6 +691,36 @@
       "id": "final1-printc-p3",
       "status": "PASS",
       "stdout": "X\tY\tZ\t\nA\tB\tC\t\n"
+    },
+    {
+      "id": "final1-showcount-p1",
+      "status": "PASS",
+      "stdout": "A = 7\nX = 0\nB = 6\nZ = 6\n% = 10\n& = 10\n"
+    },
+    {
+      "id": "final1-showcount-p2",
+      "status": "PASS",
+      "stdout": "A = 8\nB = 6\n"
+    },
+    {
+      "id": "final1-showcount-p3",
+      "status": "PASS",
+      "stdout": "6\n"
+    },
+    {
+      "id": "final1-compute-p1",
+      "status": "PASS",
+      "stdout": "F = 16566\n"
+    },
+    {
+      "id": "final1-compute-p2",
+      "status": "PASS",
+      "stdout": "F = 22.8333\n"
+    },
+    {
+      "id": "final1-compute-p3",
+      "status": "PASS",
+      "stdout": "F = 16.5\n"
     }
   ]
 }
