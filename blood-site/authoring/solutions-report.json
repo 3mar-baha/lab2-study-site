@@ -1,6 +1,6 @@
 {
-  "compiled": 54,
-  "passed": 54,
+  "compiled": 60,
+  "passed": 60,
   "results": [
     {
       "id": "types-sum-p1",
@@ -271,6 +271,36 @@
       "id": "identity-matrix-p3",
       "status": "PASS",
       "stdout": "false\n"
+    },
+    {
+      "id": "upper-triangle-p1",
+      "status": "PASS",
+      "stdout": "36\n"
+    },
+    {
+      "id": "upper-triangle-p2",
+      "status": "PASS",
+      "stdout": "66\n"
+    },
+    {
+      "id": "upper-triangle-p3",
+      "status": "PASS",
+      "stdout": "70\n"
+    },
+    {
+      "id": "diagonal-difference-p1",
+      "status": "PASS",
+      "stdout": "4\n"
+    },
+    {
+      "id": "diagonal-difference-p2",
+      "status": "PASS",
+      "stdout": "2\n"
+    },
+    {
+      "id": "diagonal-difference-p3",
+      "status": "PASS",
+      "stdout": "7\n"
     }
   ]
 }
