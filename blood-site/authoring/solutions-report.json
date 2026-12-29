@@ -1,6 +1,6 @@
 {
-  "compiled": 132,
-  "passed": 132,
+  "compiled": 138,
+  "passed": 138,
   "results": [
     {
       "id": "types-sum-p1",
@@ -661,6 +661,36 @@
       "id": "final1-sum-even-positive-p3",
       "status": "PASS",
       "stdout": "Sum = -12\n"
+    },
+    {
+      "id": "final1-fillc-p1",
+      "status": "PASS",
+      "stdout": "A B B B B B B X \nC A & & & & X Y \nC % A & & X & Y \nC % % A X & & Y \nC % % X A & & Y \nC % X % % A & Y \nC X % % % % A Y \nX Z Z Z Z Z Z A \n"
+    },
+    {
+      "id": "final1-fillc-p2",
+      "status": "PASS",
+      "stdout": "# # # # # \n# . . . # \n# . . . # \n# . . . # \n# # # # # \n"
+    },
+    {
+      "id": "final1-fillc-p3",
+      "status": "PASS",
+      "stdout": "A B A B \nB A B A \nA B A B \nB A B A \n"
+    },
+    {
+      "id": "final1-printc-p1",
+      "status": "PASS",
+      "stdout": "A B C D E F G H \nI J K L M N O P \nQ R S T U V W X \nY Z A B C D E F \nG H I J K L M N \nO P Q R S T U V \nW X Y Z A B C D \nE F G H I J K L \n"
+    },
+    {
+      "id": "final1-printc-p2",
+      "status": "PASS",
+      "stdout": "A B C D \nE F G H \nI J K L \n"
+    },
+    {
+      "id": "final1-printc-p3",
+      "status": "PASS",
+      "stdout": "X\tY\tZ\t\nA\tB\tC\t\n"
     }
   ]
 }
