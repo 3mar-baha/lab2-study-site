@@ -1,3 +1,4 @@
+import { lab13Ideas } from './content-lab13.mjs';
 // Authored source data for the seven-idea Blood trial. Every solution is compiled
 // and executed by authoring/verify-solutions.mjs; consoles are the real stdout.
 const baseIdeas = [
@@ -552,6 +553,8 @@ export const papers = [
 
 import { arrayIdeas } from './content-arrays.mjs';
 import { functionIdeas } from './content-functions.mjs';
-export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas);
+export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas);
+
+
 
 

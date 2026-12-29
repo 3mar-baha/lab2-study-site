@@ -1,6 +1,6 @@
 {
-  "compiled": 33,
-  "passed": 33,
+  "compiled": 39,
+  "passed": 39,
   "results": [
     {
       "id": "types-sum-p1",
@@ -166,6 +166,36 @@
       "id": "sum-primes-p3",
       "status": "PASS",
       "stdout": "Square sum = 54\n"
+    },
+    {
+      "id": "div3-cube-p1",
+      "status": "PASS",
+      "stdout": "216\n"
+    },
+    {
+      "id": "div3-cube-p2",
+      "status": "PASS",
+      "stdout": "225\n"
+    },
+    {
+      "id": "div3-cube-p3",
+      "status": "PASS",
+      "stdout": "Not divisible by 4.\n"
+    },
+    {
+      "id": "twocheck-function-p1",
+      "status": "PASS",
+      "stdout": "Product = 28\nSum = 11\n"
+    },
+    {
+      "id": "twocheck-function-p2",
+      "status": "PASS",
+      "stdout": "Sum = 11\n"
+    },
+    {
+      "id": "twocheck-function-p3",
+      "status": "PASS",
+      "stdout": "29\n"
     }
   ]
 }
