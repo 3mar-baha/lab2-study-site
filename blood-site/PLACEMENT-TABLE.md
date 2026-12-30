@@ -61,8 +61,9 @@
 | ٥٥ | main امتحان 2: ست دوال وتسلسل الاستدعاءات (`exam2-main`) | امتحان 2.pdf — السؤال Q7 | امتحان 2 القديم — Q7 (تجميع) | تنفيذ main لامتحان 2 | main مصغّر: Print ثم Area | main: ثلاثة إحصاءات | صعب |
 | ٥٦ | Quiz-8: c=2a²+3b ثم فروع الطباعة (`quiz8-piecewise`) | Quiz-8.pdf — السؤال المطلوب | Quiz-8.pdf — العمليات والاختيار | c=2a²+3b وفروع c | Piecewise: 3x²+2y | Difference branches | سهل–متوسط |
 | ٥٧ | Testbank ص9: حزمة دوال لمصفوفة 25 عددًا و6 أحرف (`testbank-p9-toolkit`) | Testbank.pdf — صفحة 9 (نص مصوّر) | Testbank.pdf — ص9 (Lab10 مصفوفات أحادية + دوال) | حزمة Testbank ص9: ثماني دوال | Toolkit مصغّر: مصفوفة 8 أعداد | MinPositive مصغّر | صعب |
+| ٥٨ | Quiz 1: تحقق، معادلة كسرية مركّبة، ثم switch (`quiz1-compound-formula`) | Quiz 1.pdf — السؤال 1–4 | Quiz 1.pdf — العمليات والاختيار | المعادلة المركّبة وswitch على D | Formula: تحقق ثم كسران | switch على باقي القسمة | صعب |
 
-عدد الصفوف: 57.
+عدد الصفوف: 58.
 
 ## ما لم يوضع بعد
 

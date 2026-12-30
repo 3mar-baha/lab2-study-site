@@ -1,6 +1,6 @@
 {
-  "compiled": 171,
-  "passed": 171,
+  "compiled": 174,
+  "passed": 174,
   "results": [
     {
       "id": "types-sum-p1",
@@ -856,6 +856,21 @@
       "id": "testbank-p9-toolkit-p3",
       "status": "PASS",
       "stdout": "Min = 2\n"
+    },
+    {
+      "id": "quiz1-compound-formula-p1",
+      "status": "PASS",
+      "stdout": "Please enter A : Please enter B : C = 11.1111\nD: 7\nOdd 9.05556\n"
+    },
+    {
+      "id": "quiz1-compound-formula-p2",
+      "status": "PASS",
+      "stdout": "C = 0\n"
+    },
+    {
+      "id": "quiz1-compound-formula-p3",
+      "status": "PASS",
+      "stdout": "Remainder 1\n"
     }
   ]
 }
