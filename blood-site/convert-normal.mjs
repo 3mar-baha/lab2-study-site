@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, statSync, 
 import { join, relative, dirname } from 'node:path';
 import { isolateHtml, bidiStats } from './bidi-isolate.mjs';
 import { highlightCppHtml } from './highlight-cpp.mjs';
+import { normalizeDigitsHtml } from './normalize-digits.mjs';
 const SRC = 'D:/Downloads/lab2-blood-rebuild/refs/blood-web/target/lab2-dist';
 const OUT = 'D:/Downloads/lab2-study-site/lab2-study-site/normal-site';
 rmSync(OUT, { recursive: true, force: true });
@@ -42,12 +43,13 @@ for (const file of files) {
   // Blood CSS URL
   html = html.replace(/href="assets\/book\.[a-f0-9]+\.css"/g, `href="${prefix}assets/site.css"`);
   // Isolate inline English, code, numbers and formulas inside Arabic prose.
+  html = normalizeDigitsHtml(html);
   html = isolateHtml(html);
   const bs = bidiStats(html);
   totalIslands += bs.islands;
   totalAttr += bs.attributeIsolates;
   // add our script + style block before </head>
-  html = html.replace('</head>', `<link rel="stylesheet" href="${prefix}app.css">\n<script defer src="${prefix}app.js"></script>\n</head>`);
+  html = html.replace('</head>', `<link rel="stylesheet" href="${prefix}app.css">\n<link rel="stylesheet" href="${prefix}motion.css">\n<script defer src="${prefix}app.js"></script>\n</head>`);
   writeFileSync(target, html, 'utf8');
   console.log(rel, prefix || './');
 }
@@ -58,7 +60,7 @@ mkdirSync(join(OUT, 'assets'), { recursive: true });
 copyFileSync(join(SRC, 'assets', cssFiles[0]), join(OUT, 'assets', 'site.css'));
 copyFileSync(join(SRC, 'assets', cssFiles[0]), join(OUT, 'assets', cssFiles[0]));
 console.log('css', cssFiles[0], '-> assets/site.css');
-for (const f of ['app.js', 'app.css']) copyFileSync('D:/Downloads/lab2-study-site/lab2-study-site/blood-site/normal-assets/' + f, join(OUT, f));
-console.log('app.js and app.css copied');
+for (const f of ['app.js', 'app.css', 'motion.css']) copyFileSync('D:/Downloads/lab2-study-site/lab2-study-site/blood-site/normal-assets/' + f, join(OUT, f));
+console.log('app.js, app.css and motion.css copied');
 console.log(`bidi isolation: ${totalIslands} inline islands, ${totalAttr} attribute isolates across ${files.filter(f => f.endsWith('.html')).length} HTML files`);
 console.log(`C++ highlighting: ${totalCodeBlocks} code blocks, ${totalTokens} token spans`);

@@ -144,7 +144,8 @@
     var t = null;
     function save() {
       if (ta.value) store.set(key, ta.value); else store.set(key, '');
-      msg.textContent = 'حُفظت المسودة ' + new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+      var now = new Date();
+      msg.textContent = 'حُفظت المسودة ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
     }
     ta.addEventListener('input', function () { clearTimeout(t); t = setTimeout(save, 350); });
     ta.addEventListener('blur', function () { clearTimeout(t); save(); });

@@ -1,0 +1,169 @@
+/* motion.css — لمسات حركة خفيفة، تُحمَّل بعد app.css
+   Lightweight motion only: opacity and transform are animated, never layout. */
+
+/* 1 · timing tokens */
+:root {
+  --motion-ease: cubic-bezier(.2, .7, .2, 1);
+  --motion-fast: 140ms;   /* colours, borders */
+  --motion-lift: 180ms;   /* small transforms */
+}
+
+/* 2 · cross-document page transition (ignored where unsupported) */
+@view-transition { navigation: auto; }
+
+@keyframes motion-page-out {
+  to { opacity: 0; transform: translateY(-3px); }
+}
+@keyframes motion-page-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+::view-transition-group(root),
+::view-transition-image-pair(root) {
+  animation-duration: 180ms;
+}
+::view-transition-old(root) {
+  animation: motion-page-out 120ms ease-in both;
+}
+::view-transition-new(root) {
+  animation: motion-page-in 180ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* 3 · light entrance for the page header only (not the whole tall document) */
+@keyframes motion-content-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+.cover,
+.chapter-head {
+  animation: motion-content-in 200ms var(--motion-ease) backwards;
+}
+
+/* 4 · search panel: opacity + a 4px settle; [hidden] still wins */
+@keyframes motion-panel-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+.site-search-panel {
+  animation: motion-panel-in 160ms var(--motion-ease) backwards;
+}
+
+/* 5 · interactive controls: smooth colour/border changes, no shadows */
+.nav-main,
+.nav-idea,
+.pattern-card,
+.go,
+.pn,
+.to-index,
+.copybtn,
+.timer-btn,
+.submit-exam,
+.track-pill,
+.draft-clear {
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    transform var(--motion-lift) var(--motion-ease);
+}
+
+.search-results a {
+  transition:
+    background-color var(--motion-fast) ease,
+    color var(--motion-fast) ease;
+}
+
+/* the disclosure marker keeps its state without any layout work */
+details > summary::before {
+  transition: transform var(--motion-lift) var(--motion-ease);
+}
+
+/* Hover movement only where a real fine pointer exists (no sticky touch hover). */
+@media (hover: hover) and (pointer: fine) {
+  .nav-main:hover,
+  .nav-idea:hover { transform: translateX(-2px); }
+
+  .pattern-card:hover,
+  .pn:hover { transform: translateY(-2px); }
+
+  .to-index:hover,
+  .copybtn:hover,
+  .timer-btn:hover,
+  .track-pill:hover,
+  .draft-clear:hover,
+  .submit-exam:hover:not(:disabled) { transform: translateY(-1px); }
+}
+
+/* Small, immediate press feedback that also works on touch screens. */
+.copybtn:active,
+.timer-btn:active,
+.track-pill:active,
+.draft-clear:active {
+  transform: translateY(0) scale(.97);
+}
+.submit-exam:active:not(:disabled) {
+  transform: translateY(0) scale(.98);
+}
+.pn:active {
+  transform: translateY(0) scale(.985);
+}
+.nav-main:active,
+.nav-idea:active {
+  transform: translateX(-1px);
+}
+
+/* 6 · optional reveal: only small hint content, never large code blocks */
+@keyframes motion-fade-in {
+  from { opacity: 0; }
+}
+details.hint[open] > :not(summary) {
+  animation: motion-fade-in 140ms ease-out backwards;
+}
+
+/* 7 · printing should always show final, fully opaque content */
+@media print {
+  .cover,
+  .chapter-head,
+  .site-search-panel,
+  details.hint[open] > :not(summary) {
+    animation: none !important;
+  }
+}
+
+/* 8 · reduced motion: instant state changes, no smooth scroll, no transitions */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto !important; }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-image-pair(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  /* neutralise this file's transforms; the disclosure marker's state stays */
+  .cover,
+  .chapter-head,
+  .site-search-panel,
+  .nav-main,
+  .nav-idea,
+  .pattern-card,
+  .pn,
+  .to-index,
+  .copybtn,
+  .timer-btn,
+  .submit-exam,
+  .track-pill,
+  .draft-clear,
+  details.hint[open] > :not(summary) {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

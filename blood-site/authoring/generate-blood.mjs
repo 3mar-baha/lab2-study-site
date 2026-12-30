@@ -5,6 +5,11 @@ const WEB = join(ROOT, 'refs/blood-web');
 const SITE = join(WEB, 'examples/lab2-site');
 mkdirSync(SITE, { recursive: true });
 const { ideas, papers } = JSON.parse(readFileSync(join(ROOT, 'authoring/resolved.json'), 'utf8'));
+const displayTitles = JSON.parse(readFileSync(join(ROOT, 'authoring/content-titles.json'), 'utf8'));
+for (const idea of ideas) {
+  if (!displayTitles[idea.id]) throw new Error(`missing display title for ${idea.id}`);
+  idea.title = displayTitles[idea.id];
+}
 
 const h = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const bstr = (s) => JSON.stringify(String(s)).replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
@@ -349,7 +354,6 @@ if (!ws.includes('examples/lab2-site')) {
   ws = ws.replace('"examples/lab2-progress",', '"examples/lab2-progress",\n        "examples/lab2-site",');
   writeFileSync(join(WEB, 'workspace.blood'), ws, 'utf8');
 }
-
 
 
 

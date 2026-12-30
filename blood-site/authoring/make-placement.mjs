@@ -1,5 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 const { ideas } = JSON.parse(readFileSync('resolved.json','utf8'));
+const displayTitles = JSON.parse(readFileSync('content-titles.json','utf8'));
+for (const x of ideas) if (displayTitles[x.id]) x.title = displayTitles[x.id];
 let out = '# جدول الموضع سؤالًا بسؤال — 30 ديسمبر 2026\n\n';
 out += 'الدور: **نمط 1** = السؤال الأصلي الحرفي للدراسة؛ **نمط 2** = سؤال مؤلف مشابه غير محلول؛ **نمط 3** = نصيب الفكرة في الامتحان الشامل. اللاب = أعلى لاب يختبره السؤال وفق PLACEMENT-MAP.md، والمتطلبات السابقة مرتبطة داخل صفحة الفكرة.\n\n';
 out += '| # | الفكرة/المعرف | الملف والسؤال | اللاب/التصنيف | النمط 1 (أصلي) | النمط 2 (مؤلف) | النمط 3 | الصعوبة |\n|---|---|---|---|---|---|---|---|\n';
@@ -23,7 +25,6 @@ out += '| 19 | روابط QR فقط | — | لا سؤال |\n\n';
 out += '## ما لم يوضع بعد\n\n- لا يبقى سؤال من Testbank.pdf خارج الثلاثيات: الصفحات 4 و6–18 محوّلة ضمن عشر ثلاثيات، والصفحات 2 و3 و5 مغطاة بثلاثيات قائمة. تفاصيل إعادة بناء شكل ص4 وصيغة Solve في ص8 في TESTBANK-MAP.md.\n- فاينل 1 Q1 (إنشاء المشروع) مغطى مفهوميًا بـLab1 وليس له صف منفصل.\n';
 writeFileSync('D:/Downloads/lab2-study-site/lab2-study-site/PLACEMENT-TABLE.md', out, 'utf8');
 console.log('rows', ideas.length);
-
 
 
 

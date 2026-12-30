@@ -31,6 +31,7 @@ code[dir="ltr"],pre[dir="ltr"],span[dir="ltr"]{unicode-bidi:isolate}
 .search-results small{display:block;margin-top:2px;color:var(--muted);font-size:.7rem;line-height:1.5}
 .search-empty{margin:0;padding:11px 12px;color:var(--muted);font-size:.86rem}
 @media(max-width:700px){.masthead{flex-wrap:wrap}.site-search{order:3;flex:1 0 100%;max-width:none;margin:0}}
+@media(max-width:700px){.rail{padding:10px 8px;gap:2px}.nav-main{font-size:.7rem;padding:4px 6px}.nav-idea{font-size:.74rem;padding:4px 6px}}
 
 /* C++ syntax highlighting baked into all solution blocks at conversion time. */
 .codeblock pre.code .tok-pre{color:#f0a6a0}
