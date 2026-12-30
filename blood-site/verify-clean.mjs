@@ -1,0 +1,44 @@
+// Verifies the student-facing cleanup in the generated normal site.
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
+import { join, relative } from 'node:path';
+const ROOT = 'D:/Downloads/lab2-study-site/lab2-study-site/normal-site';
+function walk(d, out = []) { for (const n of readdirSync(d)) { const p = join(d, n); if (statSync(p).isDirectory()) walk(p, out); else if (p.endsWith('.html')) out.push(p); } return out; }
+const files = walk(ROOT);
+const problems = [];
+let pagesWithSearch = 0, catalogItems = 0, codeBlocks = 0, highlightedBlocks = 0, tokenSpans = 0, oldFooter = 0, inventoryLinks = 0, scopeText = 0, oldFinder = 0;
+const checks = [
+  ['no inventory page', !existsSync(join(ROOT, 'inventory'))],
+  ['72 HTML pages', files.length === 72],
+];
+if (!checks[0][1]) problems.push('inventory directory still exists');
+if (!checks[1][1]) problems.push(`expected 72 HTML pages, got ${files.length}`);
+for (const f of files) {
+  const rel = relative(ROOT, f).replace(/\\/g, '/');
+  const h = readFileSync(f, 'utf8');
+  if (h.includes('class="site-search"')) pagesWithSearch++;
+  const cat = h.match(/<ul class="search-catalog" hidden>([\s\S]*?)<\/ul>/);
+  if (cat) catalogItems += (cat[1].match(/<li>/g) || []).length;
+  if (!h.includes('class="site-search-panel" id="site-search-results" hidden')) problems.push(`${rel}: search results panel is not hidden by default`);
+  if (!h.includes('<ul class="search-results"></ul>')) problems.push(`${rel}: search results list is not empty by default`);
+  if (h.includes('أُعيد بناؤه بـ') || h.includes('المنهجية والفجوات')) { oldFooter++; problems.push(`${rel}: internal build/audit footer remains`); }
+  if (h.includes('href=') && /href="[^"]*inventory\/?"/.test(h)) { inventoryLinks++; problems.push(`${rel}: inventory link remains`); }
+  if (h.includes('ما في هذا الدفتر وما ليس فيه')) { scopeText++; problems.push(`${rel}: home scope section remains`); }
+  if (h.includes('class="finder"')) { oldFinder++; problems.push(`${rel}: old finder block remains`); }
+  const blocks = [...h.matchAll(/<pre class="code" dir="ltr"><code>([\s\S]*?)<\/code><\/pre>/g)];
+  codeBlocks += blocks.length;
+  for (const m of blocks) {
+    if (/<span class="tok-[a-z]+">/.test(m[1])) highlightedBlocks++; else problems.push(`${rel}: unhighlighted code block`);
+    tokenSpans += (m[1].match(/<span class="tok-[a-z]+">/g) || []).length;
+  }
+}
+if (pagesWithSearch !== files.length) problems.push(`search UI present on ${pagesWithSearch}/${files.length} pages`);
+if (catalogItems !== files.length * 70) problems.push(`catalog items ${catalogItems}, expected ${files.length * 70}`);
+if (codeBlocks !== 210) problems.push(`code blocks ${codeBlocks}, expected 210`);
+if (highlightedBlocks !== 210) problems.push(`highlighted blocks ${highlightedBlocks}/210`);
+if (oldFooter || inventoryLinks || scopeText || oldFinder) problems.push('internal/audit UI remnants found');
+const js = readFileSync(join(ROOT, 'app.js'), 'utf8');
+if (!js.includes('site-search-panel') || !js.includes('searchCatalog')) problems.push('app.js missing new global search');
+if (js.includes("var ok = raw === '' ||")) problems.push('app.js still shows all old finder results for empty query');
+const summary = { htmlFiles: files.length, pagesWithSearch, catalogItems, codeBlocks, highlightedBlocks, tokenSpans, oldFooter, inventoryLinks, scopeText, oldFinder, problems: problems.length };
+console.log(JSON.stringify(summary, null, 2));
+if (problems.length) { console.log(problems.slice(0, 12).join('\n')); process.exit(1); }

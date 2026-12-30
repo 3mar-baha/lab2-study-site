@@ -15,16 +15,20 @@ function md(s) {
 const idx = ideas.findIndex((x) => x.id === 'types-sum');
 const NAV = [
   ['/', 'الفهرس وطريقة الدراسة'],
-  ['/inventory/', 'جرد أوراق السنوات'],
   ['/final/', 'الامتحان الشامل — النمط ٣'],
 ];
+const SEARCH_CATALOG = ideas.map((it) => {
+  const hay = [it.title, it.lab, it.difficulty, it.summary, it.p1.source, it.p1.title, it.p2.title, it.p3.title].join(' ');
+  return `<li><a href="/ideas/${it.id}/" data-search="${h(hay)}"><span class="search-title">${h(it.title)}</span><small>${h(it.lab)}</small></a></li>`;
+}).join('');
+const SEARCH_UI = `<div class="site-search" role="search"><input class="site-search-input" id="site-search-input" type="search" placeholder="ابحث عن فكرة أو لاب أو مفهوم…" aria-label="ابحث في الأفكار" autocomplete="off" aria-controls="site-search-results" aria-expanded="false"><div class="site-search-panel" id="site-search-results" hidden><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-empty" hidden>لا توجد نتائج مطابقة.</p></div><ul class="search-catalog" hidden>${SEARCH_CATALOG}</ul></div>`;
 
 function shell(active, inner, isHome = false) {
   const nav = ideas.map((it, i) => `<a class="nav-idea${active === 'idea:' + it.id ? ' active' : ''}" href="/ideas/${it.id}/"><span class="nav-num">${it.num}</span><span>${h(it.title)}</span></a>`).join('');
   const top = NAV.map(([u, t]) => `<a class="nav-main${active === 'page:' + u ? ' active' : ''}" href="${u}">${h(t)}</a>`).join('');
   return `<div class="book" dir="rtl" lang="ar">
 <a class="skip" href="#content">تخطَّ إلى المحتوى</a>
-<header class="masthead"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<header class="masthead"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a>${SEARCH_UI}<span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
 <div class="layout">
 <nav class="rail" aria-label="فهرس الدفتر">
   <p class="rail-head">أوراق الدفتر</p>
@@ -35,7 +39,7 @@ function shell(active, inner, isHome = false) {
 </nav>
 <main id="content" class="content">${inner}</main>
 </div>
-<footer class="foot"><span>أُعيد بناؤه بـ Blood وأداة blood-web ثم حُوّل إلى موقع ثابت.</span><a href="/inventory/">المنهجية والفجوات</a></footer>
+<footer class="foot"><span>مختبر حاسوب (٢) · مادة الجامعة · نسخة ٢٠٢٦/٢٠٢٧</span></footer>
 </div>`;
 }
 
@@ -56,17 +60,17 @@ function emitQuestion(idea, key, q, opts = {}) {
   const P = opts.pattern;
   R(`<article class="question pattern-${P}" id="${idea.id}-${key}">`);
   R(`<header class="q-head"><div class="pattern-mark"><span class="pnum">${P === 1 ? '١' : P === 2 ? '٢' : '٣'}</span><span class="plabel">${P === 1 ? 'النمط الأول · دراسة' : P === 2 ? 'النمط الثاني · حلّ مشابه' : 'النمط الثالث · إتقان'}</span></div><h2>${h(q.title)}</h2>${q.source ? `<p class="source"><span>المصدر</span> ${h(q.source)}</p>` : ''}</header>`);
-  if (P === 1) R(`<div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">${h(q.original)}</pre></div>`);
-  else R(`<div class="brief"><span class="otag">${P === 2 ? 'سؤال مشابه من تأليفنا — غير محلول' : 'سؤال الامتحان الشامل'}</span><p>${md(q.context)}</p></div>`);
+  if (P === 1) R(`<div class="original"><span class="otag">نص السؤال الأصلي</span><pre dir="ltr">${h(q.original)}</pre></div>`);
+  else R(`<div class="brief"><span class="otag">${P === 2 ? 'تدريب مشابه — غير محلول' : 'سؤال الامتحان الشامل'}</span><p>${md(q.context)}</p></div>`);
   R(req(q));
-  R(`<div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>${P === 1 || P === 2 ? 'النتيجة الحقيقية للبرنامج النموذجي' : 'مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل'}</small></div>`);
+  R(`<div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>${P === 1 || P === 2 ? 'مخرجات البرنامج' : 'مخرجات النموذج المرجعي — لا تنظر إليها قبل الحل'}</small></div>`);
   R(consoleBox(q));
   R(`</div>`);
   if (P === 1) {
     R(`<section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol>${q.explain.map((x) => `<li>${md(x)}</li>`).join('')}</ol></section>`);
     R(`<details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary></details>`);
     lines.pop(); // placeholder; we need open tag without closing
-    R(`<details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary>`);
+    R(`<details class="solution" open><summary>الحل النموذجي</summary>`);
     lines.push(`    code_block(mut v, ${bstr(q.code)})`);
     R(`</details>`);
     R(`<section class="traps"><h3>فخاخ خصم العلامات</h3><ul>${q.traps.map((x) => `<li>${md(x)}</li>`).join('')}</ul></section>`);
@@ -164,12 +168,12 @@ const homeInner = `
 <section class="cover">
   <p class="kicker">Computer Lab (2) · مادة الجامعة · نسخة ٢٠٢٦/٢٠٢٧</p>
   <h1><span>مختبر</span> <span>حاسوب</span> <em>(٢)</em></h1>
-  <p class="cover-lede">دفتر دراسة عربي مبني على <b>ملفات اللاب الرسمية</b> و<b>ستة عشر ملف أسئلة سنوات</b>. لكل فكرة ثلاث طبقات: ادرس الأصل، حلّ مشابهًا بنفسك، ثم واجه الامتحان الشامل بعد أن تُتمّ كل الأفكار.</p>
+  <p class="cover-lede">دفتر دراسة عربي لمختبر حاسوب (٢) بلغة ++C. لكل فكرة ثلاث طبقات: ادرس الفكرة، حلّ تدريبًا مشابهًا بنفسك، ثم واجه الامتحان الشامل بعد أن تُتمّ كل الأفكار.</p>
   <div class="cover-meta"><span>الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span><span>الوقت والمكان غير معلنين</span><span>اللغة: ++C</span></div>
 </section>
 <section class="three">
-  <article class="pattern-card"><span class="big-num">١</span><h2>ادرس النمط</h2><p>سؤال سنوات أصلي بنصه ومصدره، متطلبات صريحة، شاشة تشغيل حقيقية، شرح خطوة بخطوة، حل نموذجي مشروح، وفخاخ العلامات. لا تحلّه؛ ادرسه.</p><span class="status">في صفحة كل فكرة</span></article>
-  <article class="pattern-card"><span class="big-num">٢</span><h2>حلّ المشابه</h2><p>سؤال جديد من تأليفنا: نفس المهارة والصعوبة، سياق وقيم مختلفان. متطلبات وشاشة مثال، ثلاث تلميحات متدرجة إن تعثرت، ومساحة لكتابة برنامجك. الحل مغلق حتى تحاول.</p><span class="status">في صفحة كل فكرة</span></article>
+  <article class="pattern-card"><span class="big-num">١</span><h2>ادرس النمط</h2><p>سؤال من أوراق السنوات السابقة بشرح خطوة بخطوة، وحل نموذجي مشروح، وفخاخ شائعة. لا تحلّه؛ ادرسه.</p><span class="status">في صفحة كل فكرة</span></article>
+  <article class="pattern-card"><span class="big-num">٢</span><h2>حلّ المشابه</h2><p>تدريب جديد بنفس المهارة والصعوبة، بسياق وقيم مختلفة. متطلبات وشاشة مثال، وثلاثة تلميحات متدرجة إن تعثرت، ومساحة لكتابة برنامجك. الحل مغلق حتى تحاول.</p><span class="status">في صفحة كل فكرة</span></article>
   <article class="pattern-card"><span class="big-num">٣</span><h2>اجتز الشامل</h2><p>بعد إتمام الأفكار كلها: سبعون سؤالًا مخلوطًا بلا تلميحات في نموذج امتحان واحد. الحلول مخفية داخل كل سؤال إلى أن تسلّم أو تختار الإفصاح بعد المحاولة الكاملة.</p><a class="go" href="/final/">إلى الامتحان الشامل</a></article>
 </section>
 <section class="plan">
@@ -179,25 +183,10 @@ const homeInner = `
     <thead><tr><th>#</th><th>الفكرة</th><th>الموضع من اللاب</th><th>الصعوبة</th><th>النمط ١</th><th>النمط ٢</th></tr></thead><tbody>
 ${ideas.map((it) => `<tr><td class="num">${it.num}</td><td><a href="/ideas/${it.id}/"><b>${h(it.title)}</b></a><small>${md(it.summary)}</small></td><td>${h(it.lab)}</td><td><span class="level">${h(it.difficulty)}</span></td><td><a href="/ideas/${it.id}/#${it.id}-p1">ادرس الأصل</a></td><td><a href="/ideas/${it.id}/#${it.id}-p2">حلّ المشابه</a></td></tr>`).join('\n')}
   </tbody></table></div>
-</section>
-<section class="scope">
-  <h2>ما في هذا الدفتر وما ليس فيه</h2>
-  <div class="two-col">
-    <div><h3>مغطّى بثلاثية كاملة</h3><p>سبعون فكرة من واحد وعشرين مصدرًا: ${ideas.map((x) => h(x.title)).join('، ')}. لكل فكرة سؤال أصلي مشروح، ومشابه غير محلول، ونصيب في الامتحان الشامل؛ ٢١٠ برنامج ++C جُمعت وشُغّلت فعليًا.</p></div>
-    <div><h3>فجوات معلنة</h3><p>اكتملت الأوراق المطلوبة في اللابات الرسمية 1–13 والامتحانات القديمة الثلاثة والاختبارات القصيرة و12.pdf و<code>Testbank.pdf</code>. ص4 أُعيد بناء شكلها من الصورة الأساسية، وص11 نُسخ نصها وشكلها من الورقة، وص8 استُرجعت صيغتها من صورة ضبابية ووُثّق رمز الأس المُعاد بناؤه. لا يبقى موضع غير محوّل؛ Q1 في فاينل 1 إنشاء مشروع ومغطى بثلاثية Lab1. التفاصيل في <a href="/inventory/">صفحة الجرد</a> و<code>TESTBANK-MAP.md</code>.</p></div>
-  </div>
 </section>`;
-const homeLines = [`    raw(mut v, ${bstr(shellTop('page:/').top + homeInner + shellTop('page:/').bottom)})`];
-const homeParts = homeInner.split('<section class="plan">');
-const homeA = homeParts[0];
-const homeB = '<section class="plan">' + homeParts[1];
-pageFns.push(`priv fn page_home(css_url: str, search_src: str) -> web.Document {
+pageFns.push(`priv fn page_home(css_url: str) -> web.Document {
     let v = web.View.new<web.NoMsg>()
-    raw(mut v, ${bstr(shellTop('page:/').top + homeA)})
-    raw(mut v, "<section class='finder-section'><h2>ابحث عن الفكرة قبل أن تبدأ</h2><p class='section-note'>اكتب كلمة: اسم لاب، أو مفهوم مثل switch أو do-while أو مضروب. النتائج روابط مباشرة إلى صفحة الفكرة.</p>")
-    v.island_of<web.NoMsg, lab2search.State, lab2search.Msg>(web.IslandSpec { name: "search", src: search_src.clone(), trigger: .Visible }, lab2search.init_state, lab2search.draw)
-    raw(mut v, "</section>")
-    raw(mut v, ${bstr(homeB + shellTop('page:/').bottom)})
+    raw(mut v, ${bstr(shell('page:/', homeInner))})
     let h = web.Head.new("مختبر حاسوب (٢) — دفتر الأنماط الثلاثة")
     h.description = "دفتر دراسة مختبر حاسوب (٢): ثلاثة أنماط لكل فكرة"
     h.stylesheet(css_url)
@@ -319,11 +308,9 @@ priv fn run_build() -> bool needs { std.sys.Fs, std.sys.Stdio, std.sys.Env } fai
     site.runtime_file = "js/blood-dom.min.js"
     let css_url = site.add_asset("book.css", "examples/lab2-site/book.css")?
     let progress_src = site.add_asset("progress.wasm", "target/progress.wasm")?
-    let search_src = site.add_asset("search.wasm", "target/search.wasm")?
     let timer_src = site.add_asset("timer.wasm", "target/timer.wasm")?
-    site.add_page("/", page_home(css_url, search_src))
+    site.add_page("/", page_home(css_url))
 ${ideas.map((x) => `    site.add_page("/ideas/${x.id}/", page_${x.id.replace(/-/g, '_')}(css_url, progress_src))`).join('\n')}
-    site.add_page("/inventory/", page_inventory(css_url))
     site.add_page("/final/", page_final(css_url, timer_src))
     let rep = site.build()?
     std.sys.Stdio.write_out(rep.format_table())?
@@ -348,7 +335,6 @@ writeFileSync(join(SITE, 'package.blood'), `Package {
         Dep { name: "web", caps: [] }
         Dep { name: "web_build", caps: [.Fs, .Stdio] }
         Dep { name: "lab2progress", caps: [] }
-        Dep { name: "lab2search", caps: [] }
         Dep { name: "lab2timer", caps: [] }
     ]
     caps: [.Fs, .Stdio, .Env]
@@ -363,13 +349,6 @@ if (!ws.includes('examples/lab2-site')) {
   ws = ws.replace('"examples/lab2-progress",', '"examples/lab2-progress",\n        "examples/lab2-site",');
   writeFileSync(join(WEB, 'workspace.blood'), ws, 'utf8');
 }
-
-
-
-
-
-
-
 
 
 

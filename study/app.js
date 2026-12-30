@@ -32,24 +32,65 @@
     paint();
   });
 
-  /* ---------- search / filter ---------- */
-  var finder = $('.finder');
-  if (finder) {
-    var input = $('.finder-input', finder);
-    var items = $$('.finder-list li', finder);
-    var count = $('.finder-count', finder);
-    function filter() {
-      var raw = (input.value || '').trim().toLowerCase();
-      var shown = 0;
-      items.forEach(function (li) {
-        var hay = li.textContent.toLowerCase();
-        var ok = raw === '' || hay.indexOf(raw) !== -1;
-        li.style.display = ok ? '' : 'none'; if (ok) shown++;
-      });
-      if (count) count.textContent = raw === '' ? 'كل الأفكار (' + items.length + '). اكتب كلمة لتصفية القائمة.' : shown + ' نتيجة لـ «' + input.value.trim() + '». القائمة تُرشَّح دون إعادة تحميل.';
+  /* ---------- global top search ---------- */
+  var siteSearch = $('.site-search');
+  if (siteSearch) {
+    var searchInput = $('.site-search-input', siteSearch);
+    var searchPanel = $('.site-search-panel', siteSearch);
+    var searchList = $('.search-results', siteSearch);
+    var searchStatus = $('.search-status', siteSearch);
+    var searchEmpty = $('.search-empty', siteSearch);
+    function normSearch(s) {
+      return (s || '').toString().toLowerCase()
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+        .replace(/[أإآٱ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه');
     }
-    input.addEventListener('input', filter);
-    filter();
+    var searchCatalog = $$('.search-catalog li', siteSearch).map(function (li) {
+      var a = $('a', li);
+      return { node: a, hay: normSearch(a ? a.getAttribute('data-search') : li.textContent) };
+    });
+    function hideSearch() {
+      searchPanel.hidden = true;
+      searchInput.setAttribute('aria-expanded', 'false');
+    }
+    function runSearch() {
+      var q = normSearch(searchInput.value.trim());
+      searchList.textContent = '';
+      if (!q) {
+        searchStatus.textContent = '';
+        searchEmpty.hidden = true;
+        hideSearch();
+        return;
+      }
+      var frag = document.createDocumentFragment();
+      var shown = 0;
+      searchCatalog.forEach(function (item) {
+        if (item.node && item.hay.indexOf(q) !== -1) { frag.appendChild(item.node.cloneNode(true)); shown++; }
+      });
+      if (shown) {
+        searchList.appendChild(frag);
+        searchStatus.textContent = 'عدد النتائج: ' + shown;
+        searchEmpty.hidden = true;
+      } else {
+        searchStatus.textContent = '';
+        searchEmpty.hidden = false;
+      }
+      searchPanel.hidden = false;
+      searchInput.setAttribute('aria-expanded', 'true');
+    }
+    searchInput.addEventListener('input', runSearch);
+    searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) runSearch(); });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { searchInput.value = ''; runSearch(); searchInput.blur(); }
+      else if (e.key === 'Enter') {
+        var first = $('.search-results a', siteSearch);
+        if (first) { e.preventDefault(); first.click(); }
+      }
+    });
+    document.addEventListener('click', function (e) { if (!siteSearch.contains(e.target)) hideSearch(); });
+    hideSearch();
   }
 
   /* ---------- timer ---------- */

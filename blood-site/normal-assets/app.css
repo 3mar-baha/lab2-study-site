@@ -14,3 +14,30 @@
 bdi.ltr-run{unicode-bidi:isolate;direction:ltr}
 bdi.ltr-short{white-space:nowrap}
 code[dir="ltr"],pre[dir="ltr"],span[dir="ltr"]{unicode-bidi:isolate}
+
+/* Global top search. Results stay empty and hidden until the user types. */
+[hidden]{display:none!important}
+.site-search{position:relative;flex:1 1 300px;max-width:520px;min-width:0;margin:0 6px;font-family:var(--sans)}
+.site-search-input{width:100%;box-sizing:border-box;font:inherit;font-size:.9rem;padding:8px 12px;border:1px solid var(--ink);border-radius:2px;background:#fffaf0;color:var(--ink)}
+.site-search-input:focus{outline:2px solid var(--green);outline-offset:1px}
+.site-search-panel{position:absolute;z-index:80;top:calc(100% + 6px);right:0;left:0;max-height:min(65vh,430px);overflow-y:auto;background:var(--card);border:2px solid var(--ink)}
+.search-status{margin:0;padding:7px 12px;background:var(--paper2);border-bottom:1px solid var(--rule);color:var(--muted);font-size:.72rem}
+.search-results{list-style:none;margin:0;padding:0}
+.search-results li{border-bottom:1px dashed var(--rule2)}
+.search-results li:last-child{border-bottom:0}
+.search-results a{display:block;padding:9px 12px;border:0;color:var(--ink)}
+.search-results a:hover,.search-results a:focus{background:var(--paper2);color:var(--ox-dark)}
+.search-title{display:block;font-size:.92rem;font-weight:700}
+.search-results small{display:block;margin-top:2px;color:var(--muted);font-size:.7rem;line-height:1.5}
+.search-empty{margin:0;padding:11px 12px;color:var(--muted);font-size:.86rem}
+@media(max-width:700px){.masthead{flex-wrap:wrap}.site-search{order:3;flex:1 0 100%;max-width:none;margin:0}}
+
+/* C++ syntax highlighting baked into all solution blocks at conversion time. */
+.codeblock pre.code .tok-pre{color:#f0a6a0}
+.codeblock pre.code .tok-com{color:#9d988d;font-style:italic}
+.codeblock pre.code .tok-str{color:#a7d69b}
+.codeblock pre.code .tok-num{color:#ffd479}
+.codeblock pre.code .tok-kw{color:#f3b56b}
+.codeblock pre.code .tok-type{color:#8ec7ff}
+.codeblock pre.code .tok-fn{color:#c9b8ff}
+.codeblock pre.code .tok-io{color:#f5b7c8}
