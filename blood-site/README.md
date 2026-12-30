@@ -4,9 +4,11 @@
 
 - اقرأ `REPORT.md` أولًا: البنية، الإصدارات، ما أُنجز، والتحقق الحيّ.
 - **المحتوى:** 70 ثلاثية و210 برامج ++C، ترجمتها وتشغيلها 210/210. بياناتها في `authoring/content*.mjs` وسجل التشغيل في `authoring/compile-run-log.json`.
-- **التحويل:** `convert-normal.mjs` يأخذ مخرجات Blood الثابتة، يحذف سكربتات التشغيل، ويعيد كتابة الروابط كمسارات نسبية، ثم يطبّق `bidi-isolate.mjs` لعزل الإنجليزية والأكواد والأرقام داخل النثر العربي، ويطبّق `highlight-cpp.mjs` لتلوين كتل C++ نحويًا، ويضيف `normal-assets/app.js` و`app.css`.
+- **العناوين والأرقام:** `authoring/content-titles.json` يضم العناوين العربية المختصرة للأفكار السبعين، و`normalize-digits.mjs` يحوّل كل الأرقام الظاهرة إلى الأرقام الإنجليزية (0–9) مع بقاء النص عربيًا.
+- **التحويل:** `convert-normal.mjs` يأخذ مخرجات Blood الثابتة، يحذف سكربتات التشغيل، ويعيد كتابة الروابط كمسارات نسبية، ثم يطبّق `normalize-digits.mjs`، ويعزل الإنجليزية والأكواد والأرقام داخل النثر العربي بـ`bidi-isolate.mjs`، ويلوّن كتل C++ نحويًا بـ`highlight-cpp.mjs`، ويضيف `normal-assets/app.js` و`app.css` و`motion.css`.
 - **الواجهة التعليمية:** لا تُنشر صفحة `inventory` ولا تظهر أقسام الجرد و«ما في هذا الدفتر وما ليس فيه» ونصوص البناء. البحث في ترويسة كل الصفحات، ونتائجه مخفية حتى يكتب المستخدم استعلامًا.
-- **التحقق:** `node verify-clean.mjs` يفحص خلو الموقع من بقايا الجرد ووجود البحث والتلوين، و`node verify-bidi.mjs` يعطي `unisolated=0`، و`node --test highlight-cpp.test.mjs` يفحص 210 كتل. و`authoring/verify-solutions.mjs` يعيد الترجمة والتشغيل لكل البرامج.
+- **الحركة:** `normal-assets/motion.css` انتقالات خفيفة تعتمد على opacity/transform فقط، انتقال صفحات عبر View Transitions حيث تدعمها المتصفحات، واحترام كامل لـ`prefers-reduced-motion`، بلا مكتبات خارجية.
+- **التحقق:** `node verify-clean.mjs` يفحص خلو الموقع من بقايا الجرد ووجود البحث والتلوين والحركة والأرقام الإنجليزية، و`node verify-bidi.mjs` يعطي `unisolated=0`، و`node --test highlight-cpp.test.mjs normalize-digits.test.mjs` يفحص 210 كتل والأرقام. و`authoring/verify-solutions.mjs` يعيد الترجمة والتشغيل لكل البرامج.
 - **الملفات:** `authoring/` للمصادر وسجل التشغيل، `normal-assets/` لكود الموقع العادي، و`../screenshots/` للقطات النهائية.
 - **الإيقاف:** `shutdown-when-complete.ps1` لم يُشغَّل ولن يُشغَّل؛ الجهاز يبقى يعمل حسب طلب المستخدم.
 
