@@ -35,7 +35,7 @@ function shell(active, inner, isHome = false) {
 </nav>
 <main id="content" class="content">${inner}</main>
 </div>
-<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="/inventory/">المنهجية والفجوات</a></footer>
+<footer class="foot"><span>أُعيد بناؤه بـ Blood وأداة blood-web ثم حُوّل إلى موقع ثابت.</span><a href="/inventory/">المنهجية والفجوات</a></footer>
 </div>`;
 }
 
@@ -95,7 +95,7 @@ function footerNav(i) {
 }
 
 function ideaPage(idea, i) {
-  const head = `<div class="chapter-head"><p class="kicker">الفكرة ${idea.num} من ١١ · ${h(idea.lab)} · ${h(idea.difficulty)}</p><h1>${h(idea.title)}</h1><p class="dek">${md(idea.summary)}</p></div>
+  const head = `<div class="chapter-head"><p class="kicker">الفكرة ${idea.num} من ٦٧ · ${h(idea.lab)} · ${h(idea.difficulty)}</p><h1>${h(idea.title)}</h1><p class="dek">${md(idea.summary)}</p></div>
 <div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div>`;
   const island = `    v.island_of<web.NoMsg, lab2progress.State, lab2progress.Msg>(web.IslandSpec { name: "progress-${idea.id}", src: progress_src.clone(), trigger: .Visible, state: "${idea.id}" }, lab2progress.init_state, lab2progress.draw)`;
   const p1 = emitQuestion(idea, 'p1', idea.p1, { pattern: 1 });
@@ -142,7 +142,7 @@ for (let i = 0; i < ideas.length; i++) {
   const { top, bottom } = shellTop('idea:' + idea.id);
   const R = (html) => `    raw(mut v, ${bstr(html)})`;
   const lines = [R(top)];
-  lines.push(R(`<div class="chapter-head"><p class="kicker">الفكرة ${idea.num} من ١١ · ${h(idea.lab)} · ${h(idea.difficulty)}</p><h1>${h(idea.title)}</h1><p class="dek">${md(idea.summary)}</p></div>`));
+  lines.push(R(`<div class="chapter-head"><p class="kicker">الفكرة ${idea.num} من ٦٧ · ${h(idea.lab)} · ${h(idea.difficulty)}</p><h1>${h(idea.title)}</h1><p class="dek">${md(idea.summary)}</p></div>`));
   lines.push(R(`<div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div>`));
   lines.push(`    v.island_of<web.NoMsg, lab2progress.State, lab2progress.Msg>(web.IslandSpec { name: "progress-${idea.id}", src: progress_src.clone(), trigger: .Visible, state: "${idea.id}" }, lab2progress.init_state, lab2progress.draw)`);
   lines.push(emitQuestion(idea, 'p1', idea.p1, { pattern: 1 }));
@@ -170,11 +170,11 @@ const homeInner = `
 <section class="three">
   <article class="pattern-card"><span class="big-num">١</span><h2>ادرس النمط</h2><p>سؤال سنوات أصلي بنصه ومصدره، متطلبات صريحة، شاشة تشغيل حقيقية، شرح خطوة بخطوة، حل نموذجي مشروح، وفخاخ العلامات. لا تحلّه؛ ادرسه.</p><span class="status">في صفحة كل فكرة</span></article>
   <article class="pattern-card"><span class="big-num">٢</span><h2>حلّ المشابه</h2><p>سؤال جديد من تأليفنا: نفس المهارة والصعوبة، سياق وقيم مختلفان. متطلبات وشاشة مثال، ثلاث تلميحات متدرجة إن تعثرت، ومساحة لكتابة برنامجك. الحل مغلق حتى تحاول.</p><span class="status">في صفحة كل فكرة</span></article>
-  <article class="pattern-card"><span class="big-num">٣</span><h2>اجتز الشامل</h2><p>بعد إتمام الأفكار كلها: أحد عشر سؤالًا مخلوطًا بلا تلميحات في نموذج امتحان واحد. الحلول مخفية داخل كل سؤال إلى أن تسلّم أو تختار الإفصاح بعد المحاولة الكاملة.</p><a class="go" href="/final/">إلى الامتحان الشامل</a></article>
+  <article class="pattern-card"><span class="big-num">٣</span><h2>اجتز الشامل</h2><p>بعد إتمام الأفكار كلها: سبعة وستون سؤالًا مخلوطًا بلا تلميحات في نموذج امتحان واحد. الحلول مخفية داخل كل سؤال إلى أن تسلّم أو تختار الإفصاح بعد المحاولة الكاملة.</p><a class="go" href="/final/">إلى الامتحان الشامل</a></article>
 </section>
 <section class="plan">
-  <h2>خطة الأفكار الإحدى عشرة</h2>
-  <p class="section-note">الترتيب مقصود: من قراءة الأنواع إلى بناء الرسمة والمتسلسلة. لكل فكرة صفحة واحدة تضم النمطين ١ و٢ بترتيب ثابت، ثم الامتحان الشامل يجمع نظائرها الإحدى عشرة.</p>
+  <h2>خطة الأفكار السبع والستين</h2>
+  <p class="section-note">الترتيب مقصود: من قراءة الأنواع إلى بناء الرسمة والمتسلسلة. لكل فكرة صفحة واحدة تضم النمطين ١ و٢ بترتيب ثابت، ثم الامتحان الشامل يجمع نظائرها السبعة والستين.</p>
   <div class="tbl"><table>
     <thead><tr><th>#</th><th>الفكرة</th><th>الموضع من اللاب</th><th>الصعوبة</th><th>النمط ١</th><th>النمط ٢</th></tr></thead><tbody>
 ${ideas.map((it) => `<tr><td class="num">${it.num}</td><td><a href="/ideas/${it.id}/"><b>${h(it.title)}</b></a><small>${md(it.summary)}</small></td><td>${h(it.lab)}</td><td><span class="level">${h(it.difficulty)}</span></td><td><a href="/ideas/${it.id}/#${it.id}-p1">ادرس الأصل</a></td><td><a href="/ideas/${it.id}/#${it.id}-p2">حلّ المشابه</a></td></tr>`).join('\n')}
@@ -183,8 +183,8 @@ ${ideas.map((it) => `<tr><td class="num">${it.num}</td><td><a href="/ideas/${it.
 <section class="scope">
   <h2>ما في هذا الدفتر وما ليس فيه</h2>
   <div class="two-col">
-    <div><h3>مغطّى بثلاثية كاملة</h3><p>إحدى عشرة فكرة من تسعة ملفات: ${ideas.map((x) => h(x.title)).join('، ')}. لكل فكرة سؤال أصلي مشروح، ومشابه غير محلول، ونصيب في الامتحان الشامل؛ ٣٣ برنامج ++C جُمع وشُغّل فعليًا.</p></div>
-    <div><h3>فجوات معلنة</h3><p>المصفوفات <b>مادة رسمية</b>: Lab10 للمصفوفات أحادية البعد وLab12 لثنائية البعد (PDF داخله Lab11)، لكنها لم تُحوَّل إلى ثلاثيات بعد. كذلك Lab8 وLab9 (الدوال) وLab1 وLab13. <code>Testbank.pdf</code> صور بلا نص. التفاصيل والخريطة في <a href="/inventory/">صفحة الجرد</a>.</p></div>
+    <div><h3>مغطّى بثلاثية كاملة</h3><p>سبع وستون فكرة من واحد وعشرين مصدرًا: ${ideas.map((x) => h(x.title)).join('، ')}. لكل فكرة سؤال أصلي مشروح، ومشابه غير محلول، ونصيب في الامتحان الشامل؛ ٢٠١ برنامج ++C جُمعت وشُغّلت فعليًا.</p></div>
+    <div><h3>فجوات معلنة</h3><p>اكتملت الأوراق المطلوبة في اللابات الرسمية 1–13 والامتحانات القديمة الثلاثة وQuiz 1 و3 و5 وQuiz-8 و12.pdf. بقي من <code>Testbank.pdf</code> ثلاثة مواضع لم تُحوَّل كاملة: ص4 (شكل غير مقروء)، وص8 (صورة ضبابية)، وص11 (رسم وصياغة ملتبسان). التفاصيل والخريطة في <a href="/inventory/">صفحة الجرد</a>.</p></div>
   </div>
 </section>`;
 const homeLines = [`    raw(mut v, ${bstr(shellTop('page:/').top + homeInner + shellTop('page:/').bottom)})`];
@@ -208,7 +208,7 @@ pageFns.push(`priv fn page_home(css_url: str, search_src: str) -> web.Document {
 
 // Inventory page
 const invRows = papers.map((p) => `<tr><td><code dir="ltr">${h(p[0])}</code></td><td>${h(p[1])}</td><td>${h(p[2])}</td><td>${h(p[3])}</td><td>${h(p[4])}</td></tr>`).join('\n');
-const invInner = `<div class="chapter-head"><p class="kicker">الجرد والتدقيق · ١٦ ملفًا</p><h1>ما في أوراق السنوات فعلًا</h1><p class="dek">قرأت النصوص المستخرجة لكل الملفات المتاحة وقارنتها بملف <code dir="ltr">analysis.md</code> وبالحلول المرفقة. الجدول يصنّف كل ملف حسب عدد أسئلته وأفكاره ولابه وصعوبته؛ ثم يذكر ما حُوّل إلى ثلاثية وما بقي خارجها ولماذا.</p></div>
+const invInner = `<div class="chapter-head"><p class="kicker">الجرد والتدقيق · ١٦ ملفًا</p><h1>ما في أوراق السنوات فعلًا</h1><p class="dek">قرأت النصوص المستخرجة لكل الملفات المتاحة، وفحصت صور <code dir="ltr">Testbank.pdf</code> بصريًا بعد رندستها، وقارنتها بملف <code dir="ltr">analysis.md</code> وبالحلول المرفقة. الجدول يصنّف كل ملف حسب عدد أسئلته وأفكاره ولابه وصعوبته؛ ثم يذكر ما حُوّل إلى ثلاثية وما بقي خارجها ولماذا.</p></div>
 <section class="scope"><h2>سجل الملفات الستة عشر</h2><div class="tbl"><table><thead><tr><th>الملف</th><th>الأسئلة</th><th>الأفكار</th><th>اللاب</th><th>الصعوبة</th></tr></thead><tbody>${invRows}</tbody></table></div></section>
 <section class="finding"><h2>ما صحّحته في التحليل والحلول المرفقة</h2><ul>
 <li><b>Quiz 4 وQuiz 3:</b> نص السؤال يقول «100 kW or more» و«150 or more» بينما استعمل الحل المرفق <code dir="ltr">&gt;</code> فقط؛ الحلول هنا تستعمل <code dir="ltr">&gt;=</code> كما يقتضي النص.</li>
@@ -217,31 +217,29 @@ const invInner = `<div class="chapter-head"><p class="kicker">الجرد وال�
 <li><b>Quiz-7:</b> الحل المرفق بشروط <code dir="ltr">&gt;=</code> يطبع القيمة الأكبر مرتين عند التساوي. اعتمدنا شرط تفريق عند التساوي مع بقاء <code dir="ltr">if</code> و<code dir="ltr">&amp;&amp;</code> فقط وبلا <code dir="ltr">else</code>.</li>
 <li><b>10.pdf:</b> الحل المرفق يطبع مسافة قبل كل نجمة وينتج فراغات زائدة بعد الأسطر. اعتمدنا نجمة متلاصقة ورسمًا أنظف يحقق الشكل المطلوب.</li>
 <li><b>امتحان 3:</b> الحل يضمّن تحديث العمود الثالث بـ<code dir="ltr">pow(Arr[i][2], i)</code> بينما النص يطلب «multiply each value in the third row by its corresponding row number». لم ندرّس الحل المرفق كأنه صحيح.</li>
-<li><b>Testbank.pdf:</b> لا نص مستخرج (١٩ بايت)؛ صفحاته صور. اعتمدت <code dir="ltr">analysis.md</code> في وصف أنماطه فقط ولم أدّع قراءة آليًا.</li>
+<li><b>Testbank.pdf:</b> لا نص مستخرج (١٩ بايت)؛ صفحاته صور. رُندرت الصفحات وقُرئت بصريًا، وحُوّلت الصفحات 6 و7 و9 و10 و12–14 و15–18 إلى سبع ثلاثيات، ورُبطت الصفحات 2 و3 و5 بثلاثيات قائمة بالفكرة. بقيت الصفحات 4 و8 و11 غير محوّلة كاملة لعدم وضوح الشكل أو الصورة أو الصياغة.</li>
 </ul></section>
-<section class="scope"><h2>ما حُوّل إلى ثلاثية كاملة (١١ فكرة · ٣٣ برنامجًا)</h2><p>الأنواع والجمع من Quiz-Lab-W1، أكبر ثلاثة من Quiz-7، التقديرات وswitch من Quiz 2، فاتورة الكهرباء مع while من Quiz 4، الآلة الحاسبة من Quiz 6، حرف Z من 10.pdf، متسلسلة المضروب واختيار الرسمة من 11.pdf، أكبر عنصر في مصفوفة أحادية من امتحان 3 Q5، وحدود المصفوفة الثنائية من امتحان 3 Q7. كل برنامج جُمّع بـ <code dir="ltr">g++ -std=c++17</code> وشُغّل بالمدخل المكتوب، والشاشة المعروضة هي مخرجاته الحرفية.</p></section>
+<section class="scope"><h2>ما حُوّل إلى ثلاثية كاملة (٦٧ فكرة · ٢٠١ برنامجًا)</h2><p>جُمعت الأفكار من اللابات الرسمية 1–13 ومن ملفات الاختبارات القصيرة والامتحانات القديمة و<code dir="ltr">12.pdf</code> و<code dir="ltr">Testbank.pdf</code>: لكل فكرة سؤال أصلي منقول، ومشابه مؤلف، ونصيب في الامتحان الشامل. كل برنامج جُمّع بـ <code dir="ltr">g++ -std=c++17</code> وشُغّل بالمدخل المكتوب، والشاشة المعروضة هي مخرجاته الحرفية، والنتيجة ٢٠١/٢٠١.</p></section>
 <section class="scope"><h2>خريطة اللابات الرسمية 1–13 (تصحيح جولة 29 ديسمبر)</h2>
 <p class="section-note">فحص Moodle الحيّ في 2026-12-29 يثبت أن المقرر يشمل Lab1 إلى Lab13، وأن <b>المصفوفات مادة رسمية</b>: Lab10 للمصفوفات أحادية البعد وLab12 لثنائية البعد (ملفها الداخلي Lab11 ولا يوجد قسم Lab11 على Moodle). لا strings ولا pointers. اللابات الثلاثة عشر متوفرة كملفات PDF في حزمة v2. الجدول يبيّن موضع التغطية الحالي بصدق:</p>
-<div class="tbl"><table><thead><tr><th>اللاب</th><th>الموضوع الرسمي</th><th>الملف</th><th>حالته في هذا النموذج</th></tr></thead><tbody><tr><td><b>Lab1</b></td><td>Create Visual Studio 2022 project</td><td><code dir="ltr">ملف رسمي متوفر</code></td><td>لم تُحوّل خطوات المشروع إلى ثلاثية بعد</td></tr>
-<tr><td><b>Lab2</b></td><td>Introduction (variables/types/IO)</td><td><code dir="ltr">Lab2-introduction.pdf</code></td><td>فكرة types-sum فقط؛ بقية التفاصيل لم تُحوّل</td></tr>
-<tr><td><b>Lab3</b></td><td>Operators</td><td><code dir="ltr">Lab3-Operators.pdf</code></td><td>لا ثلاثية مخصصة بعد؛ تدخل ضمن تعبيرات الفاتورة والتقديرات</td></tr>
-<tr><td><b>Lab4</b></td><td>Selection (if/switch)</td><td><code dir="ltr">Lab4-Selection.pdf</code></td><td>أفكار max3، grades، billing-while (جزء if)</td></tr>
-<tr><td><b>Lab5</b></td><td>Loops (while/do-while)</td><td><code dir="ltr">Lab5-Loops.pdf</code></td><td>billing-while (while)، calculator (do-while)</td></tr>
-<tr><td><b>Lab6</b></td><td>Loops (for) — نسخة ثانية</td><td><code dir="ltr">Lab6-Loops.pdf</code></td><td>لا ثلاثية مخصصة بعد؛ for يظهر في series-m</td></tr>
-<tr><td><b>Lab7</b></td><td>Nested loops</td><td><code dir="ltr">Lab7-Nested-loops.pdf (يوافق Lab C++6)</code></td><td>z-pattern، وشق الرسم في series-m</td></tr>
-<tr><td><b>Lab8</b></td><td>Functions part 1</td><td><code dir="ltr">Lab8-Functions.pdf</code></td><td>لم تُحوّل بعد</td></tr>
-<tr><td><b>Lab9</b></td><td>Functions part 2</td><td><code dir="ltr">Lab9-Function-Part2.pdf</code></td><td>لم تُحوّل بعد</td></tr>
-<tr><td><b>Lab10</b></td><td>1D arrays</td><td><code dir="ltr">Lab10-1D-Arrays.pdf</code></td><td>لم تُحوّل بعد — مطلوب إكمالها</td></tr>
-<tr><td><b>Lab12</b></td><td>2D arrays (PDF internal Lab11)</td><td><code dir="ltr">Lab12-2D-Arrays.pdf</code></td><td>لم تُحوّل بعد — مطلوب إكمالها</td></tr>
-<tr><td><b>Lab13</b></td><td>Final exercises</td><td><code dir="ltr">Lab13-Final-Exercises.pdf</code></td><td>لم تُحوّل بعد</td></tr></tbody></table></div>
-<p><b>إذن ما لم يُحوّل بعد — بالاسم والسبب:</b></p><ul>
-<li><code dir="ltr">Quiz 1.pdf</code>، <code dir="ltr">Quiz 3.pdf</code>، <code dir="ltr">Quiz 5 -for loop.pdf</code>، <code dir="ltr">Quiz-8.pdf</code>، <code dir="ltr">12.pdf</code>: نصوصها مقروءة ومصنفة في الجدول، لكن ثلاثياتها الكاملة لم تُكتب في هذه الدفعة (حدود وقت الدفعة، لا لأنها خارج المنهج).</li>
-<li><code dir="ltr">أمتحان فاينل 1.pdf</code>، <code dir="ltr">امتحان 2.pdf</code>، <code dir="ltr">امتحان 3.pdf</code>: تعتمد <b>المصفوفات 1D و2D</b> (Lab10 وLab12) و<b>الدوال</b> (Lab8–9)، وهي كلها مادة رسمية. لم تُحوّل بعد إلى ثلاثيات: هذه أكبر فجوة في هذه الدفعة. لا يجوز وصف المصفوفات بأنها خارج المقرر.</li>
-<li><code dir="ltr">Lab1</code> إنشاء المشروع، <code dir="ltr">Lab8–9</code> الدوال، <code dir="ltr">Lab10</code> المصفوفات أحادية البعد، <code dir="ltr">Lab12</code> ثنائية البعد، <code dir="ltr">Lab13</code> التمارين الختامية: الملفات الرسمية متوفرة، والثلاثيات لم تُكتب بعد.</li>
-<li><code dir="ltr">Testbank.pdf</code>: صور غير مقروءة آليًا؛ أنماطه في الدوال والمصفوفات (ص8، ص9، ص10، ص11–18) مصنفة في خريطة الموضع ولا تُبنى منها أسئلة أصلية بلا نص موثّق.</li>
+<div class="tbl"><table><thead><tr><th>اللاب</th><th>الموضوع الرسمي</th><th>الملف</th><th>حالته في هذا النموذج</th></tr></thead><tbody><tr><td><b>Lab1</b></td><td>Create Visual Studio 2022 project</td><td><code dir="ltr">ملف رسمي متوفر</code></td><td>مغطى بثلاثية <code>vs2022-first-project</code></td></tr>
+<tr><td><b>Lab2</b></td><td>Introduction (variables/types/IO)</td><td><code dir="ltr">Lab2-introduction.pdf</code></td><td>مغطى بثلاثيات الأنواع والإدخال والعمليات</td></tr>
+<tr><td><b>Lab3</b></td><td>Operators</td><td><code dir="ltr">Lab3-Operators.pdf</code></td><td>مغطى بثلاثيات التعبيرات والعمليات الحسابية</td></tr>
+<tr><td><b>Lab4</b></td><td>Selection (if/switch)</td><td><code dir="ltr">Lab4-Selection.pdf</code></td><td>مغطى بثلاثيات <code>max3</code> و<code>grades</code> و<code>billing-while</code> وغيرها</td></tr>
+<tr><td><b>Lab5</b></td><td>Loops (while/do-while)</td><td><code dir="ltr">Lab5-Loops.pdf</code></td><td>مغطى بثلاثيات <code>billing-while</code> و<code>calculator</code> و<code>quiz5-series-switch</code></td></tr>
+<tr><td><b>Lab6</b></td><td>Loops (for) — نسخة ثانية</td><td><code dir="ltr">Lab6-Loops.pdf</code></td><td>مغطى بثلاثيات <code>series-m</code> و<code>quiz5-series-switch</code> وحلقات الرسم</td></tr>
+<tr><td><b>Lab7</b></td><td>Nested loops</td><td><code dir="ltr">Lab7-Nested-loops.pdf (يوافق Lab C++6)</code></td><td>مغطى بثلاثيات <code>z-pattern</code> و<code>series-m</code> وأنماط Star/ساعة رملية</td></tr>
+<tr><td><b>Lab8</b></td><td>Functions part 1</td><td><code dir="ltr">Lab8-Functions.pdf</code></td><td>مغطى بثلاثيات الدوال و<code>testbank-p15-functions</code></td></tr>
+<tr><td><b>Lab9</b></td><td>Functions part 2</td><td><code dir="ltr">Lab9-Function-Part2.pdf</code></td><td>مغطى بثلاثيات الدوال والمتسلسلات و<code>testbank-p12-final</code></td></tr>
+<tr><td><b>Lab10</b></td><td>1D arrays</td><td><code dir="ltr">Lab10-1D-Arrays.pdf</code></td><td>مغطى بثلاثيات المصفوفات الأحادية و<code>testbank-p9-toolkit</code></td></tr>
+<tr><td><b>Lab12</b></td><td>2D arrays (PDF internal Lab11)</td><td><code dir="ltr">Lab12-2D-Arrays.pdf</code></td><td>مغطى بثلاثيات المصفوفات الثنائية و<code>testbank-p10-diagonals</code> و<code>testbank-p12-final</code> و<code>testbank-p14-final</code></td></tr>
+<tr><td><b>Lab13</b></td><td>Final exercises</td><td><code dir="ltr">Lab13-Final-Exercises.pdf</code></td><td>مغطى بكل تمارين Lab13 (الوحدات a–i)</td></tr></tbody></table></div>
+<p><b>ما بقي خارج التغطية الكاملة — بالاسم والسبب:</b></p><ul>
+<li><code dir="ltr">Testbank.pdf</code>: الصفحات 4 و8 و11 لم تُحوَّل كبرنامج كامل؛ الشكل في ص4 غير واضح تحت العلامة المائية، وصورة العرض في ص8 ضبابية، وفروع ص11 متعددة مع رسم صغير وصياغة ملتبسة. الصفحات 2 و3 و5 مغطاة فكريًا بثلاثيات قائمة، والصفحات 6 و7 و9 و10 و12–14 و15–18 محوّلة بسبع ثلاثيات.</li>
+<li><code dir="ltr">أمتحان فاينل 1.pdf</code> السؤال Q1 (إنشاء المشروع) مغطى مفهوميًا بثلاثية <code>vs2022-first-project</code> من Lab1 وليس له صف منفصل في الجدول.</li>
 <li><b>الاستبعاد الوحيد للمحتوى:</b> <code dir="ltr">Lab4_copy.pdf</code> مادة OOP وليست من هذا اللاب.</li>
 </ul></section>
-<section class="scope"><h2>طراز البناء والتحقق</h2><section class="scope"><h2>طراز البناء والتحقق</h2><dl class="facts"><dt>المحرك</dt><dd>Blood 0.0.23 (Windows x86_64) + blood-web عند الالتزام 47918a7.</dd><dt>الإطار على القرص</dt><dd>HTML ثابت لكل صفحة عبر <code dir="ltr">web_build.Site</code>؛ أزرار النسخ عبر Tier1 من blood-web؛ جزيرة التقدم WASM مبنية بـ Blood.</dd><dt>التحقق</dt><dd>٢١ برنامج ++C تُجمّع وتُشغّل آليًا؛ ومقارنة المخرجات الناتجة بالشاشات المعروضة. التفاصيل في تقرير التدقيق.</dd></dl></section>`;
+<section class="scope"><h2>طراز البناء والتحقق</h2><dl class="facts"><dt>المحرك</dt><dd>Blood 0.0.25 (Windows x86_64) + blood-web عند الالتزام 47918a7، ثم تحويل إلى HTML/CSS/JS ثابت.</dd><dt>الإطار على القرص</dt><dd>HTML ثابت لكل صفحة عبر <code dir="ltr">web_build.Site</code>؛ أزرار النسخ عبر Tier1 من blood-web؛ جزيرة البحث WASM مبنية بـ Blood، والموقع العادي في <code dir="ltr">study/</code>.</dd><dt>التحقق</dt><dd>٢٠١ برنامج ++C تُجمّع وتُشغّل آليًا بـ g++ 15.2، ومقارنة المخرجات الناتجة بالشاشات المعروضة. التفاصيل في تقرير التدقيق.</dd></dl></section>`;
 pageFns.push(`priv fn page_inventory(css_url: str) -> web.Document {
     let v = web.View.new<web.NoMsg>()
     raw(mut v, ${bstr(shellTop('page:/inventory/').top + invInner + shellTop('page:/inventory/').bottom)})
@@ -259,15 +257,15 @@ let examLines = [];
   const { top, bottom } = shellTop('page:/final/');
   const R = (html) => `    raw(mut v, ${bstr(html)})`;
   examLines.push(R(top));
-  examLines.push(R(`<div class="chapter-head exam-head"><p class="kicker">النمط الثالث · الإتقان الكلي</p><h1>الامتحان الشامل</h1><p class="dek">أحد عشر سؤالًا مخلوطًا، سؤال لكل فكرة. لا تفتح هذا الامتحان قبل إتمام النمطين ١ و٢ في الأفكار السبع. اكتب الحلول كلها أولًا ثم قارن؛ يمكنك فتح كل حل على حدة بعد المحاولة الكاملة.</p><div class="exam-rule"><span>الزمن المقترح: ٩٠ دقيقة</span><span>بلا تلميحات</span><span>الحلول مغلقة</span></div></div>`));
+  examLines.push(R(`<div class="chapter-head exam-head"><p class="kicker">النمط الثالث · الإتقان الكلي</p><h1>الامتحان الشامل</h1><p class="dek">سبعة وستون سؤالًا مخلوطًا، سؤال لكل فكرة. لا تفتح هذا الامتحان قبل إتمام النمطين ١ و٢ في الأفكار السبع والستين. اكتب الحلول كلها أولًا ثم قارن؛ يمكنك فتح كل حل على حدة بعد المحاولة الكاملة.</p><div class="exam-rule"><span>الزمن المقترح: ٩٠ دقيقة</span><span>بلا تلميحات</span><span>الحلول مغلقة</span></div></div>`));
   examLines.push('    v.island_of<web.NoMsg, lab2timer.State, lab2timer.Msg>(web.IslandSpec { name: "timer", src: timer_src.clone(), trigger: .Load }, lab2timer.init_state, lab2timer.draw)')
   for (const idea of ideas) {
     examLines.push(emitQuestion(idea, 'p3', idea.p3, { pattern: 3 }));
   }
-  examLines.push(R(`<div class="hand-in"><h2>بعد الكتابة</h2><p>راجع كل إجابة على حدة، ثم افتح حلولها وقارن. لا تُغلق هذه الصفحة قبل أن تكتب محاولة لكل سؤال.</p><div class="exam-end">نهاية الامتحان الشامل — ١١ سؤالًا</div></div>`));
+  examLines.push(R(`<div class="hand-in"><h2>بعد الكتابة</h2><p>راجع كل إجابة على حدة، ثم افتح حلولها وقارن. لا تُغلق هذه الصفحة قبل أن تكتب محاولة لكل سؤال.</p><div class="exam-end">نهاية الامتحان الشامل — ٦٧ سؤالًا</div></div>`));
   examLines.push(R(bottom));
   examLines.push(`    let h = web.Head.new("الامتحان الشامل — النمط الثالث | مختبر حاسوب (٢)")
-    h.description = "امتحان شامل مختلط من أحد عشر سؤالًا بعد إتمام الأفكار"
+    h.description = "امتحان شامل مختلط من سبعة وستين سؤالًا بعد إتمام الأفكار"
     h.stylesheet(css_url)
     let d = web.Document.from_view(move h, v)
     d.lang = "ar"
@@ -365,6 +363,33 @@ if (!ws.includes('examples/lab2-site')) {
   ws = ws.replace('"examples/lab2-progress",', '"examples/lab2-progress",\n        "examples/lab2-site",');
   writeFileSync(join(WEB, 'workspace.blood'), ws, 'utf8');
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
