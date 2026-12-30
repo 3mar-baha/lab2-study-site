@@ -1,6 +1,6 @@
 {
-  "compiled": 186,
-  "passed": 186,
+  "compiled": 189,
+  "passed": 189,
   "results": [
     {
       "id": "types-sum-p1",
@@ -931,6 +931,21 @@
       "id": "testbank-p15-functions-p3",
       "status": "PASS",
       "stdout": "Product = 18\nMultiples of 3: 3 6 9\nMax = 9\nAvg odd = 6\n"
+    },
+    {
+      "id": "testbank-p10-diagonals-p1",
+      "status": "PASS",
+      "stdout": "51\t27\t44\t50\t99\t\n74\t58\t28\t62\t84\t\n45\t75\t71\t97\t71\t\n51\t35\t72\t67\t46\t\n91\t34\t42\t73\t32\t\nY: 51 99 58 62 71 35 67 91 32 \nAverage of even elements = 52.1667\nCount below main diagonal = 10\n"
+    },
+    {
+      "id": "testbank-p10-diagonals-p2",
+      "status": "PASS",
+      "stdout": "19\t27\t25\t2\t\n12\t28\t3\t14\t\n8\t19\t10\t4\t\n14\t23\t9\t30\t\nZ: 27 25 2 3 14 4 \nAverage of odd elements = 17.8571\nCount below main diagonal = 6\n"
+    },
+    {
+      "id": "testbank-p10-diagonals-p3",
+      "status": "PASS",
+      "stdout": "1\t2\t3\t4\t5\t\n6\t7\t8\t9\t10\t\n11\t12\t13\t14\t15\t\n16\t17\t18\t19\t20\t\n21\t22\t23\t24\t25\t\nY: 1 5 7 9 13 17 19 21 25 \nAverage of multiples of 3 = 13.5\nCount above secondary diagonal = 10\n"
     }
   ]
 }

@@ -5332,6 +5332,101 @@
     "code": "#include <iostream>\nusing namespace std;\nvoid read2(float &a,float &b){cin>>a>>b;}\nfloat Product(float a,float b){return a*b;}\nvoid PrintMult3(float a,float b){cout<<\"Multiples of 3:\";for(float i=a;i<=b;i++)if((int)i%3==0)cout<<\" \"<<i;cout<<endl;}\nfloat MaxNum(float a,float b){return a>b?a:b;}\nfloat AvgOdd(float a,float b){float s=0,c=0;for(float i=a;i<=b;i++)if((int)i%2!=0){s+=i;c++;}return c==0?0:s/c;}\nint main(){float x,z;read2(x,z);int a=1;while(a!=-1){cin>>a;switch(a){case 1:cout<<\"Product = \"<<Product(x,z)<<endl;break;case 2:PrintMult3(x,z);break;case 3:cout<<\"Max = \"<<MaxNum(x,z)<<endl;break;case 4:cout<<\"Avg odd = \"<<AvgOdd(x,z)<<endl;break;}}return 0;}",
     "stdout": "Product = 18\nMultiples of 3: 3 6 9\nMax = 9\nAvg odd = 6\n"
    }
+  },
+  {
+   "id": "testbank-p10-diagonals",
+   "num": "٦٣",
+   "title": "Testbank ص10: أقطار 5×5 في Y[9] بست دوال",
+   "lab": "Testbank.pdf — ص10 (Lab12 مصفوفات ثنائية + دوال)",
+   "difficulty": "صعب",
+   "summary": "تعبئة X[5][5] عشوائيًا 10..99، طباعتها جدوليًا، جمع القطرين في Y[9] بالترتيب الصفي مع حساب المركز مرة واحدة، ثم متوسط الزوجي وعدّ ما تحت القطر الرئيسي.",
+   "p1": {
+    "title": "أقطار X في Y ومتوسط الزوجي وعدّ ما تحت القطر",
+    "source": "Testbank.pdf — صفحة 10 (صورة عرض مصوّرة)",
+    "original": "Write a C program as follows:\n• Define 2d integer array X of 5 rows and 5 columns.\n• Define 1d array Y of 9 integer elements.\n• Write fillArrayX function that receives array X from main and fill array with random numbers between 10 and 99.\n• Write the fillArrayY function that receives array X and Y from main and store the elements in main diagonal and secondary diagonal in array X to array Y and print array Y.\n• Write printArrayX function that receives array X from main and print Array X in tabular form.\n• Write averArrayX function that receives array X from main and return the average of even elements.\n• Write counta function that receives array X from main and return the count of elements that lies below main diagonal.",
+    "inputs": [
+     "لا إدخال؛ X عشوائية 10..99 ببذرة srand(1) لتكرار الناتج."
+    ],
+    "outputs": [
+     "يُطبع Y[9] بترتيب الصفوف ثم متوسط الزوجي ثم عدد العناصر تحت القطر (10)."
+    ],
+    "constraints": [
+     "X[5][5] وY[9] في main.",
+     "العنصر ينتمي إذا i==j أو i+j==4؛ لا تخزّن (2,2) مرتين.",
+     "الترتيب الصفي يحفظ القيم تسعة في Y.",
+     "averArrayX ترجع double لمتوسط الزوجي.",
+     "counta تعدّ i>j."
+    ],
+    "libs": [
+     "<iostream>",
+     "<cstdlib>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\n#include <cstdlib>\nusing namespace std;\nvoid fillArrayX(int X[5][5]) {\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++)\n            X[i][j] = rand() % 90 + 10;\n}\nvoid printArrayX(int X[5][5]) {\n    for (int i = 0; i < 5; i++) {\n        for (int j = 0; j < 5; j++)\n            cout << X[i][j] << \"\t\";\n        cout << endl;\n    }\n}\nvoid fillArrayY(int X[5][5], int Y[9]) {\n    int k = 0;\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++)\n            if (i == j || i + j == 4)\n                Y[k++] = X[i][j];\n    cout << \"Y: \";\n    for (int i = 0; i < 9; i++)\n        cout << Y[i] << \" \";\n    cout << endl;\n}\ndouble averArrayX(int X[5][5]) {\n    double sum = 0; int count = 0;\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++)\n            if (X[i][j] % 2 == 0) { sum += X[i][j]; count++; }\n    return count == 0 ? 0 : sum / count;\n}\nint counta(int X[5][5]) {\n    int count = 0;\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++)\n            if (i > j) count++;\n    return count;\n}\nint main() {\n    srand(1);\n    int X[5][5], Y[9];\n    fillArrayX(X);\n    printArrayX(X);\n    fillArrayY(X, Y);\n    cout << \"Average of even elements = \" << averArrayX(X) << endl;\n    cout << \"Count below main diagonal = \" << counta(X) << endl;\n    return 0;\n}",
+    "explain": [
+     "شروط القطرين i==j و i+j==4 تتقاطع في المركز (2,2) مرة واحدة، فمجموع الخلايا 5+5−1=9 وهو حجم Y.",
+     "المرور بترتيب الصفوف يعطي: (0,0) و(0,4) و(1,1) و(1,3) و(2,2) و(3,1) و(3,3) و(4,0) و(4,4).",
+     "متوسط الزوجي يجمع قيم X الفردية ثم يقسم على عددها.",
+     "تحت القطر الرئيسي i>j: 4+3+2+1 = 10 خلايا."
+    ],
+    "traps": [
+     "تخزين المركز مرتين فيصبح 10 قيم وتتجاوز Y حجمها.",
+     "نسيان k++ بعد الإسناد فتتكرر نفس الخانة.",
+     "قسمة صحيحة sum/count إن كان sum int؛ استعمل double.",
+     "عدّ i>=j فيدخل القطر ضمن «تحت القطر»."
+    ],
+    "stdout": "51\t27\t44\t50\t99\t\n74\t58\t28\t62\t84\t\n45\t75\t71\t97\t71\t\n51\t35\t72\t67\t46\t\n91\t34\t42\t73\t32\t\nY: 51 99 58 62 71 35 67 91 32 \nAverage of even elements = 52.1667\nCount below main diagonal = 10\n"
+   },
+   "p2": {
+    "title": "فوق القطر في Z[6]: مصفوفة 4×4",
+    "context": "عرّف X[4][4] وZ[6]. املأ X بأعداد عشوائية 1..30 (srand(3)) واطبعها جدوليًا. خزّن في Z العناصر الواقعة فوق القطر الرئيسي بترتيب الصفوف واطبعها (6 قيم). اكتب دالة تُرجع متوسط العناصر الفردية في X ودالة تعدّ العناصر تحت القطر الرئيسي. اطبع النتيجتين من main.",
+    "inputs": [
+     "لا إدخال؛ srand(3) واملأ 1..30."
+    ],
+    "outputs": [
+     "تُطبع X ثم Z[6] ثم متوسط الفردي وعدّ ما تحت القطر (6)."
+    ],
+    "constraints": [
+     "j>i للعناصر فوق القطر",
+     "Z من 6 عناصر",
+     "متوسط الفردي double",
+     "عدّ i>j"
+    ],
+    "libs": [
+     "<iostream>",
+     "<cstdlib>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\n#include <cstdlib>\nusing namespace std;\nvoid fillX(int X[4][4]){for(int i=0;i<4;i++)for(int j=0;j<4;j++)X[i][j]=rand()%30+1;}\nvoid printX(int X[4][4]){for(int i=0;i<4;i++){for(int j=0;j<4;j++)cout<<X[i][j]<<\"\\t\";cout<<endl;}}\nvoid fillZ(int X[4][4],int Z[6]){int k=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(j>i)Z[k++]=X[i][j];cout<<\"Z: \";for(int i=0;i<6;i++)cout<<Z[i]<<\" \";cout<<endl;}\ndouble averOdd(int X[4][4]){double s=0;int c=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(X[i][j]%2!=0){s+=X[i][j];c++;}return c==0?0:s/c;}\nint counta(int X[4][4]){int c=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(i>j)c++;return c;}\nint main(){srand(3);int X[4][4],Z[6];fillX(X);printX(X);fillZ(X,Z);cout<<\"Average of odd elements = \"<<averOdd(X)<<endl;cout<<\"Count below main diagonal = \"<<counta(X)<<endl;return 0;}",
+    "hints": [
+     "j>i تعني الصف 0: الأعمدة 1 و2 و3، ثم الصف 1: 2 و3، ثم الصف 2: 3.",
+     "استعمل k يبدأ من 0 عند التخزين في Z.",
+     "عدد الخلايا تحت القطر في 4×4 هو 3+2+1=6."
+    ],
+    "stdout": "19\t27\t25\t2\t\n12\t28\t3\t14\t\n8\t19\t10\t4\t\n14\t23\t9\t30\t\nZ: 27 25 2 3 14 4 \nAverage of odd elements = 17.8571\nCount below main diagonal = 6\n"
+   },
+   "p3": {
+    "title": "X حتمية 1..25: أقطار ومتوسط مضاعفات 3",
+    "context": "عرّف X[5][5] بقيمة X[i][j]=i*5+j+1 وY[9]. املأ Y بعناصر القطرين بالترتيب الصفي (المركز مرة واحدة). اطبع X جدوليًا وY. اكتب دالة تُرجع متوسط العناصر التي تقبل القسمة على 3، وأخرى تعدّ العناصر الواقعة فوق القطر الثانوي (i+j<4). اطبع النتيجتين من main.",
+    "inputs": [
+     "لا إدخال؛ X قيمها 1..25."
+    ],
+    "outputs": [
+     "Y: 1 5 7 9 13 17 19 21 25، ثم متوسط مضاعفات 3 = 13.5 وعدد ما فوق القطر الثانوي = 10."
+    ],
+    "constraints": [
+     "X[i][j]=i*5+j+1",
+     "القطران i==j وi+j==4",
+     "المتوسط double",
+     "فوق الثانوي i+j<4"
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "",
+    "code": "#include <iostream>\nusing namespace std;\nvoid fillX(int X[5][5]){for(int i=0;i<5;i++)for(int j=0;j<5;j++)X[i][j]=i*5+j+1;}\nvoid printX(int X[5][5]){for(int i=0;i<5;i++){for(int j=0;j<5;j++)cout<<X[i][j]<<\"\\t\";cout<<endl;}}\nvoid fillY(int X[5][5],int Y[9]){int k=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(i==j||i+j==4)Y[k++]=X[i][j];cout<<\"Y: \";for(int i=0;i<9;i++)cout<<Y[i]<<\" \";cout<<endl;}\ndouble averDiv3(int X[5][5]){double s=0;int c=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(X[i][j]%3==0){s+=X[i][j];c++;}return c==0?0:s/c;}\nint aboveSecond(int X[5][5]){int c=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(i+j<4)c++;return c;}\nint main(){int X[5][5],Y[9];fillX(X);printX(X);fillY(X,Y);cout<<\"Average of multiples of 3 = \"<<averDiv3(X)<<endl;cout<<\"Count above secondary diagonal = \"<<aboveSecond(X)<<endl;return 0;}",
+    "stdout": "1\t2\t3\t4\t5\t\n6\t7\t8\t9\t10\t\n11\t12\t13\t14\t15\t\n16\t17\t18\t19\t20\t\n21\t22\t23\t24\t25\t\nY: 1 5 7 9 13 17 19 21 25 \nAverage of multiples of 3 = 13.5\nCount above secondary diagonal = 10\n"
+   }
   }
  ],
  "papers": [
