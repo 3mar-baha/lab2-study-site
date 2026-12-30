@@ -62,8 +62,9 @@
 | ٥٦ | Quiz-8: c=2a²+3b ثم فروع الطباعة (`quiz8-piecewise`) | Quiz-8.pdf — السؤال المطلوب | Quiz-8.pdf — العمليات والاختيار | c=2a²+3b وفروع c | Piecewise: 3x²+2y | Difference branches | سهل–متوسط |
 | ٥٧ | Testbank ص9: حزمة دوال لمصفوفة 25 عددًا و6 أحرف (`testbank-p9-toolkit`) | Testbank.pdf — صفحة 9 (نص مصوّر) | Testbank.pdf — ص9 (Lab10 مصفوفات أحادية + دوال) | حزمة Testbank ص9: ثماني دوال | Toolkit مصغّر: مصفوفة 8 أعداد | MinPositive مصغّر | صعب |
 | ٥٨ | Quiz 1: تحقق، معادلة كسرية مركّبة، ثم switch (`quiz1-compound-formula`) | Quiz 1.pdf — السؤال 1–4 | Quiz 1.pdf — العمليات والاختيار | المعادلة المركّبة وswitch على D | Formula: تحقق ثم كسران | switch على باقي القسمة | صعب |
+| ٥٩ | Quiz 3: فاتورة الكهرباء بشرائح المنزل والمتجر (`quiz3-electricity-bill`) | Quiz 3.pdf — Electricity Company Billing System | Quiz 3.pdf — الاختيار المتداخل | فاتورة كهرباء الأردن: منزل أو متجر | شحن الهاتف: عادي أم سريع | تصنيف الوزن: خفيف أم ثقيل | متوسط |
 
-عدد الصفوف: 58.
+عدد الصفوف: 59.
 
 ## ما لم يوضع بعد
 

@@ -1,6 +1,6 @@
 {
-  "compiled": 174,
-  "passed": 174,
+  "compiled": 177,
+  "passed": 177,
   "results": [
     {
       "id": "types-sum-p1",
@@ -871,6 +871,21 @@
       "id": "quiz1-compound-formula-p3",
       "status": "PASS",
       "stdout": "Remainder 1\n"
+    },
+    {
+      "id": "quiz3-electricity-bill-p1",
+      "status": "PASS",
+      "stdout": "Total bill = 12 JD\n"
+    },
+    {
+      "id": "quiz3-electricity-bill-p2",
+      "status": "PASS",
+      "stdout": "Cost = 2.3\n"
+    },
+    {
+      "id": "quiz3-electricity-bill-p3",
+      "status": "PASS",
+      "stdout": "Fee = 16\n"
     }
   ]
 }
