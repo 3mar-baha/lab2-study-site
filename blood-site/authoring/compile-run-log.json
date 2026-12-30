@@ -1,6 +1,6 @@
 {
-  "compiled": 168,
-  "passed": 168,
+  "compiled": 171,
+  "passed": 171,
   "results": [
     {
       "id": "types-sum-p1",
@@ -841,6 +841,21 @@
       "id": "quiz8-piecewise-p3",
       "status": "PASS",
       "stdout": "33\n"
+    },
+    {
+      "id": "testbank-p9-toolkit-p1",
+      "status": "PASS",
+      "stdout": "A:\n36 0 5 26 39 \n11 -2 28 29 30 \n39 39 20 43 11 \n27 32 3 28 25 \n1 13 21 -5 32 \nB reverse:\nA C A B Z A \nB after:\nZ Z B Z C Z \nA modified:\n36 0 6 26 40 \n12 -2 28 30 30 \n40 40 20 44 12 \n28 32 4 28 26 \n2 14 22 -5 32 \nmin positive = 2\navg negative = -3.5\n"
+    },
+    {
+      "id": "testbank-p9-toolkit-p2",
+      "status": "PASS",
+      "stdout": "Count = 4\n"
+    },
+    {
+      "id": "testbank-p9-toolkit-p3",
+      "status": "PASS",
+      "stdout": "Min = 2\n"
     }
   ]
 }
