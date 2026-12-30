@@ -70,8 +70,9 @@
 | ٦٤ | Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum (`testbank-p6-midterm`) | Testbank.pdf — صفحة 6 (صورة ورقة امتحان) | Testbank.pdf — ص6 (منتصف الفصل، قرارات وحلقات) | MIDEXAM: أربع حالات لـr | MIDEXAM variant: count/min/sum ومثلث نجوم | MIDEXAM variant: parity وsum حتى −1 | صعب |
 | ٦٥ | Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية (`testbank-p7-mid`) | Testbank.pdf — صفحة 7 (صورة ورقة امتحان) | Testbank.pdf — ص7 (منتصف الفصل: قرارات، تكرار، أنماط) | MIDEXAM ص7: f(x) ثم المتسلسلة ثم أصغر سالب ثم الساعة الرملية | Practice A: قطع ومتسلسلة فردية وساعة 6×6 | Practice B: قطع ومضاعفات 4 وساعة 8×8 | صعب |
 | ٦٦ | Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5 (`testbank-p12-final`) | Testbank.pdf — صفحتا 12 و13 (صور ورقة الامتحان) | Testbank.pdf — ص12–13 (نهائي 2022/2023، Lab12 وLab9) | Final Form 1: سبع فقرات كاملة مع main | Final practice A: 4×4 وأربع خصائص | Final practice B: 5×5 حتمية 1..25 | صعب جدًا |
+| ٦٧ | Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها (`testbank-p14-final`) | Testbank.pdf — صفحة 14 (صورة ورقة الامتحان مع Sample Output) | Testbank.pdf — ص14 (نهائي 2022/2023 نموذج 2) | Final Form 2: Input/Show/Sum/Printsign/Product/Printcount/main | Final practice A: حدود 4×4 وY[6] | Final practice B: حدود 5×5 وY[10] | صعب جدًا |
 
-عدد الصفوف: 66.
+عدد الصفوف: 67.
 
 ## Testbank.pdf بالفكرة
 
@@ -84,9 +85,10 @@
 | 7 | MIDEXAM: قطع، متسلسلة، أصغر سالب، ساعة رملية | `testbank-p7-mid` | محوّل بثلاثية كاملة |
 | 9 | حزمة دوال لمصفوفة 25 int و6 char | `testbank-p9-toolkit` | محوّل بثلاثية كاملة |
 | 12–13 | نهائي 5×5: Fill وProduct وعدّ الأقطار وTotal وCountelements | `testbank-p12-final` | محوّل بثلاثية كاملة |
+| 14 | نهائي Form 2: double 6×6، حدود، كسور، إشارات، Product، عدّ | `testbank-p14-final` | محوّل بثلاثية كاملة |
 | 10 | 5×5 وأقطار في Y[9] ومتوسط الزوجي وعدّ تحت القطر | `testbank-p10-diagonals` | محوّل بثلاثية كاملة |
 | 15–18 | خمس دوال float وقائمة while/switch | `testbank-p15-functions` | محوّل بثلاثية كاملة |
-| 4، 8، 11، 14 | برامج متعددة أو نصوص صغيرة غير مقروءة | ثلاثيات جزئية | غير محوّل كبرنامج كامل؛ التفاصيل في TESTBANK-MAP.md |
+| 4، 8، 11 | برامج متعددة أو نصوص صغيرة غير مقروءة | ثلاثيات جزئية | غير محوّل كبرنامج كامل؛ التفاصيل في TESTBANK-MAP.md |
 | 19 | روابط QR فقط | — | لا سؤال |
 
 ## ما لم يوضع بعد

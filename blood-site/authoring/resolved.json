@@ -5630,7 +5630,7 @@
      "N=5 للمتسلسلة. البقية مولّدة بـsrand(1) لتكرار العرض."
     ],
     "outputs": [
-     "جدول A ثم Product ثم عدّادات B معكوسة ثم Total=28981 ثم تحت القطر سطرين وEven/Odd. القيم الفعلية في مواضع الخروج أدناه."
+     "جدول A: الصف الأول 1 -2 -2 -2 7؛ Product = -34839؛ B معكوسة: 1 2 1 0 0 2 0 1 1 1؛ Total(5) = 28981؛ تحت القطر: «-1 -1 0 -1 4» ثم «7 8 2 14 62»؛ Even=6 وOdd=4."
     ],
     "constraints": [
      "الأقطار i==j أو i+j==4؛ المركز يُحسب مرة واحدة في B.",
@@ -5674,7 +5674,7 @@
      "N=4؛ والتعبئة بـsrand(2)."
     ],
     "outputs": [
-     "جدول A ثم Product ثم B معكوسًا ثم Total ثم تحت القطر وEven/Odd."
+     "Product = 1225؛ B معكوسة: 0 1 0 1 2 1 0 0 1 2؛ Total(4) = 982؛ تحت القطر: «1 1 4» ثم «0 4 7»؛ Even=3 وOdd=3."
     ],
     "constraints": [
      "قطرا 4×4 بلا تكرار فهارس",
@@ -5706,7 +5706,7 @@
      "N=3؛ A حتمية 1..25."
     ],
     "outputs": [
-     "جدول 1..25، ثم B معكوسًا، ثم Total، ثم 10 قيم فوق القطر الثانوي (i+j<4) مقسّمة 4+4+2 مع Even/Odd."
+     "B[25..0] معكوسة تبدأ 1 0 0 0 1 …؛ Total(3) = 408؛ فوق القطر الثانوي: «1 2 3 4» ثم «6 7 8 11» ثم «12 16»؛ Even=6 وOdd=4."
     ],
     "constraints": [
      "B[26] للقيم 0..25",
@@ -5723,6 +5723,118 @@
     "stdin": "3",
     "code": "#include <iostream>\n#include <cmath>\n#include <iomanip>\nusing namespace std;\nvoid fillA(int A[5][5]){for(int i=0;i<5;i++)for(int j=0;j<5;j++)A[i][j]=i*5+j+1;}\nvoid printA(int A[5][5]){for(int i=0;i<5;i++){for(int j=0;j<5;j++)cout<<setw(4)<<A[i][j];cout<<endl;}}\nvoid printDigits(int A[5][5],int B[26]){for(int k=0;k<26;k++)B[k]=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++){int onDiag=(i==j)||(i+j==4);B[onDiag?A[i][j]:0]+=onDiag;}for(int k=25;k>=0;k--)cout<<B[k]<<\" \";cout<<endl;}\nint total(int N){double s=0;for(int x=1;x<=N;x++)s+=sqrt(x+6.0)/(x+1)+pow(x+3.0,3);return (int)s;}\nvoid countAboveSecondary(int A[5][5]){int even=0,odd=0,k=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(i+j<4){int v=A[i][j];cout<<v<<\" \";k++;if(k%4==0)cout<<endl;switch(v%2){case 0:even++;break;default:odd++;break;}}if(k%4!=0)cout<<endl;cout<<\"Even=\"<<even<<endl<<\"Odd=\"<<odd<<endl;}\nint main(){int A[5][5];fillA(A);printA(A);int B[26];printDigits(A,B);int N;cin>>N;cout<<\"Total=\"<<total(N)<<endl;countAboveSecondary(A);return 0;}",
     "stdout": "   1   2   3   4   5\n   6   7   8   9  10\n  11  12  13  14  15\n  16  17  18  19  20\n  21  22  23  24  25\n1 0 0 0 1 0 1 0 1 0 0 0 1 0 0 0 1 0 1 0 1 0 0 0 1 0 \nTotal=408\n1 2 3 4 \n6 7 8 11 \n12 16 \nEven=6\nOdd=4\n"
+   }
+  },
+  {
+   "id": "testbank-p14-final",
+   "num": "٦٧",
+   "title": "Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها",
+   "lab": "Testbank.pdf — ص14 (نهائي 2022/2023 نموذج 2)",
+   "difficulty": "صعب جدًا",
+   "summary": "تعبئة حدود 6×6 من −3.5 بخطوة 0.5 بالمرور الصفي، وداخلها sqrt(i+j)/(i·j)+(i+j)²، ثم طباعة، مجموع غير الصحيحة، إشارات فوق القطر في Y[15]، حاصل ضرب N عشوائي فردي، وعدّ P/N/Z بـswitch.",
+   "p1": {
+    "title": "Final Form 2: Input/Show/Sum/Printsign/Product/Printcount/main",
+    "source": "Testbank.pdf — صفحة 14 (صورة ورقة الامتحان مع Sample Output)",
+    "original": "Create project (CFinalExam).\nQ1) Write a function Input that receives a 2D array [6 rows, 6 columns] of doubles from main and fills it: 1. The boundaries of the array start with -3.5 and increment by 0.5 for every element. 2. The rest: Array[i][j] = sqrt(i+j)/(i*j) + (i+j)^2. (Hint: use math function library.)\nQ2) Show receives a 2D array [6][6] of doubles and prints it in tabular form.\nQ3) Sum receives a 2D array [6][6] of doubles and returns the sum of elements with a fractional part not equal to zero.\nQ4) Printsign receives a 2D array [6][6] of doubles and a 1D array [15] of characters; checks elements above the main diagonal and stores P if positive, N if negative, Z if zero, then prints the 1D array every five elements in a line.\nQ5) Product receives an integer N, generates N random numbers between -39 and -9, returns the product of odd generated numbers.\nQ6) Printcount receives a 1D array [15] of characters and prints the count of P's, N's and Z's using switch statement.\nQ7) main: print university ID and name; declare 6×6 array X of doubles; call Input(X); Show(X); Sum(X); declare Y[15] characters; Printsign(X,Y); define N and read it; call Product(N); Printcount(Y).",
+    "inputs": [
+     "N=5 لحاصل الضرب العشوائي؛ srand(1) لتكرار الناتج."
+    ],
+    "outputs": [
+     "X بالصفوف الستة المطابقة لنموذج الامتحان؛ sum=458.345؛ Y: خمسة N ثم P P P Z P ثم خمسة P؛ مع srand(1) يظهر Product ثابت؛ P=9 N=5 Z=1."
+    ],
+    "constraints": [
+     "الحدود i==0||i==5||j==0||j==5 وتُملأ بترتيب الصفوف.",
+     "v يبدأ −3.5 ويزيد 0.5 لكل خلية حدودية فقط.",
+     "الداخل i,j من 1 إلى 4 فقط فلا قسمة على صفر.",
+     "Sum تجمع ما ليس له جزء صحيح (A != (int)A).",
+     "فوق القطر j>i وعدده 15؛ خمسة أحرف في السطر.",
+     "Product من −39 إلى −9: rand()%31−39.",
+     "Printcount بـswitch على الحرف."
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<cstdlib>",
+     "<iomanip>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\n#include <cmath>\n#include <cstdlib>\n#include <iomanip>\nusing namespace std;\nvoid Input(double A[6][6]) {\n    double v = -3.5;\n    for (int i = 0; i < 6; i++)\n        for (int j = 0; j < 6; j++) {\n            if (i == 0 || i == 5 || j == 0 || j == 5) {\n                A[i][j] = v;\n                v += 0.5;\n            } else {\n                A[i][j] = sqrt(i + j) / (i * j) + (i + j) * (i + j);\n            }\n        }\n}\nvoid Show(double A[6][6]) {\n    for (int i = 0; i < 6; i++) {\n        for (int j = 0; j < 6; j++)\n            cout << setw(10) << A[i][j];\n        cout << endl;\n    }\n}\ndouble Sum(double A[6][6]) {\n    double s = 0;\n    for (int i = 0; i < 6; i++)\n        for (int j = 0; j < 6; j++)\n            if (A[i][j] != (int)A[i][j])\n                s += A[i][j];\n    return s;\n}\nvoid Printsign(double A[6][6], char Y[15]) {\n    int k = 0;\n    for (int i = 0; i < 6; i++)\n        for (int j = 0; j < 6; j++)\n            if (j > i) {\n                if (A[i][j] > 0) Y[k++] = 'P';\n                else if (A[i][j] < 0) Y[k++] = 'N';\n                else Y[k++] = 'Z';\n            }\n    for (int i = 0; i < 15; i++) {\n        cout << Y[i] << \" \";\n        if ((i + 1) % 5 == 0) cout << endl;\n    }\n}\nlong long Product(int N) {\n    long long p = 1;\n    for (int i = 0; i < N; i++) {\n        int v = rand() % 31 - 39;\n        if (v % 2 != 0) p *= v;\n    }\n    return p;\n}\nvoid Printcount(char Y[15]) {\n    int p = 0, n = 0, z = 0;\n    for (int i = 0; i < 15; i++) {\n        switch (Y[i]) {\n        case 'P': p++; break;\n        case 'N': n++; break;\n        case 'Z': z++; break;\n        }\n    }\n    cout << \"P=\" << p << endl;\n    cout << \"N=\" << n << endl;\n    cout << \"Z=\" << z << endl;\n}\nint main() {\n    // 2200901000 Name\n    srand(1);\n    double X[6][6];\n    Input(X);\n    Show(X);\n    cout << \"sum=\" << Sum(X) << endl;\n    char Y[15];\n    Printsign(X, Y);\n    int N;\n    cout << \"Enter n as integer: \";\n    cin >> N;\n    cout << \"Product=\" << Product(N) << endl;\n    Printcount(Y);\n    return 0;\n}",
+    "explain": [
+     "Input تفحص الحدود أثناء المرور الصفي: الصف الأول ست قيم −3.5..−1، ثم في الصف الثاني الحدّان −0.5 و0، وهكذا حتى 6 في الزاوية.",
+     "لأن v لا يزيد إلا على الخلايا الحدودية فالترتيب يطابق نموذج الامتحان.",
+     "Show تستعمل setw(10) دون fixed فتُطبع القيم الافتراضية (5.41421، 9.86603، 16.6667...).",
+     "Sum تقارن القيمة بجزئها الصحيح: كل ما يخالف ذلك (مثل −3.5 و5.41421) يُجمع، فالناتج 458.345.",
+     "فوق القطر 15 خلية: صف 0 خمس قيم سالبة N، ثم الصف 1 القيم 9.86603 و16.6667 و25.559 و0 (P P P Z)، ثم خمس قيم موجبة P.",
+     "Product يكافأ الفردي فقط؛ السالب الفردي v%2 يساوي −1 وهو !=0 فيُضرب.",
+     "Printcount يجمع عدّادات P وN وZ بـswitch من Y."
+    ],
+    "traps": [
+     "زيادة v لكل خلية داخلية فيختل ترتيب الحدود.",
+     "بدء v من 0 أو سالب آخر، أو كتابة v+=0.5 خارج if.",
+     "قسمة sqrt(i+j)/(i*j) لقيم حافة فيها i أو j صفر ولو كانت الحدود لا تمر بالصيغة.",
+     "احتساب العناصر الصحيحة في Sum مثل −3 و0 و1 و4.",
+     "أخذ العناصر تحت القطر بدل فوقه، أو قسمة الطباعة إلى سطر واحد.",
+     "عبور N سالب إلى %2 ينتج −1؛ الشرط v%2!=0 صحيح لذلك.",
+     "في Product منتج فارغ يجب أن يبدأ من 1 لا 0."
+    ],
+    "stdout": "      -3.5        -3      -2.5        -2      -1.5        -1\n      -0.5   5.41421   9.86603   16.6667    25.559         0\n       0.5   9.86603      16.5   25.3727   36.3062         1\n       1.5   16.6667   25.3727   36.2722   49.2205         2\n       2.5    25.559   36.3062   49.2205   64.1768         3\n       3.5         4       4.5         5       5.5         6\nsum=458.345\nN N N N N \nP P P Z P \nP P P P P \nEnter n as integer: Product=185861\nP=9\nN=5\nZ=1\n"
+   },
+   "p2": {
+    "title": "Final practice A: حدود 4×4 وY[6]",
+    "context": "اكتب برنامجًا كاملًا: املأ A[4][4] مزدوجة؛ حدودها بالمرور الصفي تبدأ −2.0 بخطوة 0.5، وداخلها sqrt(i+j)/(i*j)+(i+j). اطبعها جدوليًا. اجمع العناصر التي ليس لها جزء صحيح. املأ Y[6] من العناصر فوق القطر: P للموجب وN للسالب وZ للصفر، واطبع ثلاثة أحرف في كل سطر. عرّف ProductK(N) يعيد حاصل ضرب N عددًا عشوائيًا فرديًا بين −19 و−5 (srand(4))، ثم اقرأ N=4 واطبع Product وعدّ P/N/Z بـswitch.",
+    "inputs": [
+     "N=4؛ srand(4)."
+    ],
+    "outputs": [
+     "جدول 4×4، مجموع الكسور، ستة أحرف، ثم Product وP/N/Z."
+    ],
+    "constraints": [
+     "حدود 4×4 تُملأ بالمرور الصفي",
+     "الداخل i,j من 1 إلى 2",
+     "فوق القطر j>i",
+     "3 أحرف في السطر",
+     "Product بين −19 و−5"
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<cstdlib>",
+     "<iomanip>"
+    ],
+    "stdin": "4",
+    "code": "#include <iostream>\n#include <cmath>\n#include <cstdlib>\n#include <iomanip>\nusing namespace std;\nvoid Input(double A[4][4]){double v=-2.0;for(int i=0;i<4;i++)for(int j=0;j<4;j++){if(i==0||i==3||j==0||j==3){A[i][j]=v;v+=0.5;}else A[i][j]=sqrt(i+j)/(i*j)+(i+j);}}\nvoid Show(double A[4][4]){for(int i=0;i<4;i++){for(int j=0;j<4;j++)cout<<setw(10)<<A[i][j];cout<<endl;}}\ndouble Sum(double A[4][4]){double s=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(A[i][j]!=(int)A[i][j])s+=A[i][j];return s;}\nvoid Printsign(double A[4][4],char Y[6]){int k=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(j>i){Y[k++]=A[i][j]>0?'P':(A[i][j]<0?'N':'Z');}for(int i=0;i<6;i++){cout<<Y[i]<<\" \";if((i+1)%3==0)cout<<endl;}}\nlong long ProductK(int N){long long p=1;for(int i=0;i<N;i++){int v=rand()%15-19;if(v%2!=0)p*=v;}return p;}\nvoid Printcount(char Y[6]){int p=0,n=0,z=0;for(int i=0;i<6;i++){switch(Y[i]){case 'P':p++;break;case 'N':n++;break;case 'Z':z++;break;}}cout<<\"P=\"<<p<<endl<<\"N=\"<<n<<endl<<\"Z=\"<<z<<endl;}\nint main(){srand(4);double A[4][4];Input(A);Show(A);cout<<\"sum=\"<<Sum(A)<<endl;char Y[6];Printsign(A,Y);int N;cin>>N;cout<<\"Product=\"<<ProductK(N)<<endl;Printcount(Y);return 0;}",
+    "hints": [
+     "حدود 4×4: الصف الأول أربع قيم −2..−0.5 ثم الحدّان الجانبيان للصفين 1 و2 ثم الصف الأخير.",
+     "فوق القطر 6 خلايا في 4×4: (0,1..3) و(1,2..3) و(2,3).",
+     "ProductK: rand()%15 يعطي 0..14 ثم اطرح 19."
+    ],
+    "stdout": "        -2      -1.5        -1      -0.5\n         0   3.41421   3.86603       0.5\n         1   3.86603       4.5       1.5\n         2       2.5         3       3.5\nsum=21.6463\nN N N \nP P P \nProduct=-13\nP=3\nN=3\nZ=0\n"
+   },
+   "p3": {
+    "title": "Final practice B: حدود 5×5 وY[10]",
+    "context": "املأ A[5][5] مزدوجة؛ حدودها تبدأ −1.5 بخطوة 0.5 بالمرور الصفي، وداخلها sqrt(i+j+1)/(i+j)+(i+j)^2. اطبعها جدوليًا واجمع غير الصحيحة. املأ Y[10] بإشارات العناصر فوق القطر (P/N/Z) واطبع خمسة أحرف في السطر. عرّف ProductM(N) لحاصل ضرب فردي N عددًا عشوائيًا بين −29 و−7 (srand(7))؛ اقرأ N=5 ثم اطبع Product وعدّ P/N/Z بـswitch.",
+    "inputs": [
+     "N=5؛ srand(7)."
+    ],
+    "outputs": [
+     "جدول 5×5، مجموع الكسور، عشرة أحرف في سطرين، ثم Product وP/N/Z."
+    ],
+    "constraints": [
+     "حدود 5×5 بالمرور الصفي",
+     "الداخل i,j من 1 إلى 3",
+     "فوق القطر j>i عشرة عناصر",
+     "5 أحرف في السطر",
+     "Product بين −29 و−7"
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<cstdlib>",
+     "<iomanip>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\n#include <cmath>\n#include <cstdlib>\n#include <iomanip>\nusing namespace std;\nvoid Input(double A[5][5]){double v=-1.5;for(int i=0;i<5;i++)for(int j=0;j<5;j++){if(i==0||i==4||j==0||j==4){A[i][j]=v;v+=0.5;}else A[i][j]=sqrt(i+j+1)/(i+j)+(i+j)*(i+j);}}\nvoid Show(double A[5][5]){for(int i=0;i<5;i++){for(int j=0;j<5;j++)cout<<setw(10)<<A[i][j];cout<<endl;}}\ndouble Sum(double A[5][5]){double s=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(A[i][j]!=(int)A[i][j])s+=A[i][j];return s;}\nvoid Printsign(double A[5][5],char Y[10]){int k=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(j>i){Y[k++]=A[i][j]>0?'P':(A[i][j]<0?'N':'Z');}for(int i=0;i<10;i++){cout<<Y[i]<<\" \";if((i+1)%5==0)cout<<endl;}}\nlong long ProductM(int N){long long p=1;for(int i=0;i<N;i++){int v=rand()%23-29;if(v%2!=0)p*=v;}return p;}\nint main(){srand(7);double A[5][5];Input(A);Show(A);cout<<\"sum=\"<<Sum(A)<<endl;char Y[10];Printsign(A,Y);int N;cin>>N;cout<<\"Product=\"<<ProductM(N)<<endl;int p=0,n=0,z=0;for(int i=0;i<10;i++){switch(Y[i]){case 'P':p++;break;case 'N':n++;break;case 'Z':z++;break;}}cout<<\"P=\"<<p<<endl<<\"N=\"<<n<<endl<<\"Z=\"<<z<<endl;return 0;}",
+    "stdout": "      -1.5        -1      -0.5         0       0.5\n         1   4.86603   9.66667    16.559       1.5\n         2   9.66667    16.559   25.4899       2.5\n         3    16.559   25.4899    36.441       3.5\n         4       4.5         5       5.5         6\nsum=177.297\nN N Z P P \nP P P P P \nProduct=459\nP=7\nN=2\nZ=1\n"
    }
   }
  ],

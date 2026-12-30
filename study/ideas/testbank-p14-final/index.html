@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٦٧ — Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها | مختبر حاسوب (٢)</title>
+<meta name="description" content="تعبئة حدود 6×6 من −3.5 بخطوة 0.5 بالمرور الصفي، وداخلها sqrt(i+j)/(i·j)+(i+j)²، ثم طباعة، مجموع غير الصحيحة، إشارات فوق القطر في Y[15]، حاصل ضرب N عشوائي فردي، وعدّ P/N/Z بـswitch.">
+<link rel="stylesheet" href="../../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../../app.css">
+<script defer src="../../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../../inventory/">جرد أوراق السنوات</a><a class="nav-main" href="../../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="../../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="../../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="../../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a><a class="nav-idea" href="../../ideas/div3-cube/"><span class="nav-num">١٢</span><span>القسمة على 3 ومكعب العدد</span></a><a class="nav-idea" href="../../ideas/twocheck-function/"><span class="nav-num">١٣</span><span>دالة تقرر بين الضرب والجمع</span></a><a class="nav-idea" href="../../ideas/secondary-diagonal/"><span class="nav-num">١٤</span><span>مجموع القطر الثانوي</span></a><a class="nav-idea" href="../../ideas/negatives-to-zero/"><span class="nav-num">١٥</span><span>استبدال القيم السالبة بالصفر</span></a><a class="nav-idea" href="../../ideas/calculate-value/"><span class="nav-num">١٦</span><span>دالة ترجع مربع الزوجي</span></a><a class="nav-idea" href="../../ideas/symmetric-matrix/"><span class="nav-num">١٧</span><span>هل المصفوفة متماثلة؟</span></a><a class="nav-idea" href="../../ideas/identity-matrix/"><span class="nav-num">١٨</span><span>هل المصفوفة واحدية؟</span></a><a class="nav-idea" href="../../ideas/upper-triangle/"><span class="nav-num">١٩</span><span>مجموع المثلث العلوي</span></a><a class="nav-idea" href="../../ideas/diagonal-difference/"><span class="nav-num">٢٠</span><span>الفرق المطلق بين القطرين</span></a><a class="nav-idea" href="../../ideas/modify-row/"><span class="nav-num">٢١</span><span>تعديل الصف الخامس بمؤشر العمود</span></a><a class="nav-idea" href="../../ideas/sum-odd-numbers/"><span class="nav-num">٢٢</span><span>جمع الفردي في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/max-in-row/"><span class="nav-num">٢٣</span><span>أكبر عنصر في صف محدد</span></a><a class="nav-idea" href="../../ideas/display-diagonals/"><span class="nav-num">٢٤</span><span>عرض قطري مصفوفة 7×7</span></a><a class="nav-idea" href="../../ideas/recursive-factorial/"><span class="nav-num">٢٥</span><span>المضروب العودي</span></a><a class="nav-idea" href="../../ideas/transpose-matrix/"><span class="nav-num">٢٦</span><span>ترانسبوز مصفوفة 4×4</span></a><a class="nav-idea" href="../../ideas/count-primes-array/"><span class="nav-num">٢٧</span><span>عدّ الأولية داخل مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/reverse-array-recursive/"><span class="nav-num">٢٨</span><span>عكس مصفوفة أحادية عوديًا</span></a><a class="nav-idea" href="../../ideas/longest-sequence/"><span class="nav-num">٢٩</span><span>طول أطول تسلسل متساوٍ متتالٍ</span></a><a class="nav-idea" href="../../ideas/random-diagonal/"><span class="nav-num">٣٠</span><span>قطر رئيسي بقيم عشوائية والباقي −1</span></a><a class="nav-idea" href="../../ideas/recursive-sum/"><span class="nav-num">٣١</span><span>مجموع أول N عدد عوديًا</span></a><a class="nav-idea" href="../../ideas/recursive-max-array/"><span class="nav-num">٣٢</span><span>أكبر عنصر في مصفوفة عوديًا</span></a><a class="nav-idea" href="../../ideas/column-average/"><span class="nav-num">٣٣</span><span>متوسط العمود الثالث في 4×4</span></a><a class="nav-idea" href="../../ideas/fill-upper-triangle/"><span class="nav-num">٣٤</span><span>تعبئة المثلث العلوي عشوائيًا</span></a><a class="nav-idea" href="../../ideas/random-even-to-minus1/"><span class="nav-num">٣٥</span><span>استبدال الزوجي بـ−1 في مصفوفة عشوائية</span></a><a class="nav-idea" href="../../ideas/vs2022-first-project/"><span class="nav-num">٣٦</span><span>إنشاء مشروع Visual Studio 2022 وتشغيل أول برنامج</span></a><a class="nav-idea" href="../../ideas/exam3-fillmatrix/"><span class="nav-num">٣٧</span><span>FillMatrix: مثلث سفلي عشوائي والباقي 7</span></a><a class="nav-idea" href="../../ideas/exam3-rowsums/"><span class="nav-num">٣٨</span><span>SUMR: مجموع كل صف إلى مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/exam3-print-matrix/"><span class="nav-num">٣٩</span><span>Print: طباعة مصفوفة 5×5 جدوليًا</span></a><a class="nav-idea" href="../../ideas/exam3-update/"><span class="nav-num">٤٠</span><span>Update: ضرب الصف الثالث بمؤشر صفه</span></a><a class="nav-idea" href="../../ideas/exam3-main/"><span class="nav-num">٤١</span><span>main امتحان 3: تنسيق سبع دوال</span></a><a class="nav-idea" href="../../ideas/final1-filli/"><span class="nav-num">٤٢</span><span>Filli: تعبئة 8×8 عشوائيًا بين −100 و100</span></a><a class="nav-idea" href="../../ideas/final1-printi/"><span class="nav-num">٤٣</span><span>Printi: طباعة 8×8 بعدد الصفوف والأعمدة</span></a><a class="nav-idea" href="../../ideas/final1-sum-even-positive/"><span class="nav-num">٤٤</span><span>SumEvenPositive: مجموع الموجب الزوجي في 8×8</span></a><a class="nav-idea" href="../../ideas/final1-fillc/"><span class="nav-num">٤٥</span><span>Fillc: قالب حروف 8×8</span></a><a class="nav-idea" href="../../ideas/final1-printc/"><span class="nav-num">٤٦</span><span>Printc: طباعة مصفوفة char جدوليًا</span></a><a class="nav-idea" href="../../ideas/final1-showcount/"><span class="nav-num">٤٧</span><span>ShowCount: عدّ الحروف مع استثناءات</span></a><a class="nav-idea" href="../../ideas/final1-compute/"><span class="nav-num">٤٨</span><span>Compute: صيغة الجذر والقوى والمضروب</span></a><a class="nav-idea" href="../../ideas/final1-main/"><span class="nav-num">٤٩</span><span>main فاينل 1: تنسيق مصفوفتي الحروف والأعداد</span></a><a class="nav-idea" href="../../ideas/exam2-fill/"><span class="nav-num">٥٠</span><span>Fill: قالب 8×8 بحرف Z والإطار</span></a><a class="nav-idea" href="../../ideas/exam2-showcount/"><span class="nav-num">٥١</span><span>ShowCount: عدّ الحروف بـswitch</span></a><a class="nav-idea" href="../../ideas/exam2-store/"><span class="nav-num">٥٢</span><span>Store: سحب عشوائي خارج القطر وطباعة معكوسة</span></a><a class="nav-idea" href="../../ideas/exam2-print/"><span class="nav-num">٥٣</span><span>Print: طباعة مصفوفة الحروف 8×8</span></a><a class="nav-idea" href="../../ideas/exam2-compute/"><span class="nav-num">٥٤</span><span>Compute: قوى وجذور بدالة واحدة</span></a><a class="nav-idea" href="../../ideas/exam2-main/"><span class="nav-num">٥٥</span><span>main امتحان 2: ست دوال وتسلسل الاستدعاءات</span></a><a class="nav-idea" href="../../ideas/quiz8-piecewise/"><span class="nav-num">٥٦</span><span>Quiz-8: c=2a²+3b ثم فروع الطباعة</span></a><a class="nav-idea" href="../../ideas/testbank-p9-toolkit/"><span class="nav-num">٥٧</span><span>Testbank ص9: حزمة دوال لمصفوفة 25 عددًا و6 أحرف</span></a><a class="nav-idea" href="../../ideas/quiz1-compound-formula/"><span class="nav-num">٥٨</span><span>Quiz 1: تحقق، معادلة كسرية مركّبة، ثم switch</span></a><a class="nav-idea" href="../../ideas/quiz3-electricity-bill/"><span class="nav-num">٥٩</span><span>Quiz 3: فاتورة الكهرباء بشرائح المنزل والمتجر</span></a><a class="nav-idea" href="../../ideas/quiz5-series-switch/"><span class="nav-num">٦٠</span><span>Quiz 5: مجموع كسري بتحقق موجب ثم switch</span></a><a class="nav-idea" href="../../ideas/paper12-menu-r/"><span class="nav-num">٦١</span><span>12.pdf: قائمة R وتعديل N والإحصاء والنمط التنازلي</span></a><a class="nav-idea" href="../../ideas/testbank-p15-functions/"><span class="nav-num">٦٢</span><span>Testbank ص15–18: خمس دوال وقائمة switch</span></a><a class="nav-idea" href="../../ideas/testbank-p10-diagonals/"><span class="nav-num">٦٣</span><span>Testbank ص10: أقطار 5×5 في Y[9] بست دوال</span></a><a class="nav-idea" href="../../ideas/testbank-p6-midterm/"><span class="nav-num">٦٤</span><span>Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum</span></a><a class="nav-idea" href="../../ideas/testbank-p7-mid/"><span class="nav-num">٦٥</span><span>Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية</span></a><a class="nav-idea" href="../../ideas/testbank-p12-final/"><span class="nav-num">٦٦</span><span>Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5</span></a><a class="nav-idea active" href="../../ideas/testbank-p14-final/"><span class="nav-num">٦٧</span><span>Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٦٧ من ٦٧ · Testbank.pdf — ص14 (نهائي 2022/2023 نموذج 2) · صعب جدًا</p><h1>Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها</h1><p class="dek">تعبئة حدود 6×6 من −3.5 بخطوة 0.5 بالمرور الصفي، وداخلها sqrt(i+j)/(i·j)+(i+j)²، ثم طباعة، مجموع غير الصحيحة، إشارات فوق القطر في Y[15]، حاصل ضرب N عشوائي فردي، وعدّ P/N/Z بـswitch.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="../../final/">٣ · الامتحان الشامل</a></div><div><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="testbank-p14-final-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>Final Form 2: Input/Show/Sum/Printsign/Product/Printcount/main</h2><p class="source"><span>المصدر</span> Testbank.pdf — صفحة 14 (صورة ورقة الامتحان مع Sample Output)</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Create project (CFinalExam).
+Q1) Write a function Input that receives a 2D array [6 rows, 6 columns] of doubles from main and fills it: 1. The boundaries of the array start with -3.5 and increment by 0.5 for every element. 2. The rest: Array[i][j] = sqrt(i+j)/(i*j) + (i+j)^2. (Hint: use math function library.)
+Q2) Show receives a 2D array [6][6] of doubles and prints it in tabular form.
+Q3) Sum receives a 2D array [6][6] of doubles and returns the sum of elements with a fractional part not equal to zero.
+Q4) Printsign receives a 2D array [6][6] of doubles and a 1D array [15] of characters; checks elements above the main diagonal and stores P if positive, N if negative, Z if zero, then prints the 1D array every five elements in a line.
+Q5) Product receives an integer N, generates N random numbers between -39 and -9, returns the product of odd generated numbers.
+Q6) Printcount receives a 1D array [15] of characters and prints the count of P's, N's and Z's using switch statement.
+Q7) main: print university ID and name; declare 6×6 array X of doubles; call Input(X); Show(X); Sum(X); declare Y[15] characters; Printsign(X,Y); define N and read it; call Product(N); Printcount(Y).</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N=5 لحاصل الضرب العشوائي؛ srand(1) لتكرار الناتج.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>X بالصفوف الستة المطابقة لنموذج الامتحان؛ sum=458.345؛ Y: خمسة N ثم P P P Z P ثم خمسة P؛ مع srand(1) يظهر Product ثابت؛ P=9 N=5 Z=1.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>الحدود i==0||i==5||j==0||j==5 وتُملأ بترتيب الصفوف.</li><li>v يبدأ −3.5 ويزيد 0.5 لكل خلية حدودية فقط.</li><li>الداخل i,j من 1 إلى 4 فقط فلا قسمة على صفر.</li><li>Sum تجمع ما ليس له جزء صحيح (A != (int)A).</li><li>فوق القطر j&gt;i وعدده 15؛ خمسة أحرف في السطر.</li><li>Product من −39 إلى −9: rand()%31−39.</li><li>Printcount بـswitch على الحرف.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li><li>&lt;cmath&gt;</li><li>&lt;cstdlib&gt;</li><li>&lt;iomanip&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 5</span>
+<span class="term-out">      -3.5        -3      -2.5        -2      -1.5        -1
+      -0.5   5.41421   9.86603   16.6667    25.559         0
+       0.5   9.86603      16.5   25.3727   36.3062         1
+       1.5   16.6667   25.3727   36.2722   49.2205         2
+       2.5    25.559   36.3062   49.2205   64.1768         3
+       3.5         4       4.5         5       5.5         6
+sum=458.345
+N N N N N 
+P P P Z P 
+P P P P P 
+Enter n as integer: Product=185861
+P=9
+N=5
+Z=1</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>Input تفحص الحدود أثناء المرور الصفي: الصف الأول ست قيم −3.5..−1، ثم في الصف الثاني الحدّان −0.5 و0، وهكذا حتى 6 في الزاوية.</li><li>لأن v لا يزيد إلا على الخلايا الحدودية فالترتيب يطابق نموذج الامتحان.</li><li>Show تستعمل setw(10) دون fixed فتُطبع القيم الافتراضية (5.41421، 9.86603، 16.6667...).</li><li>Sum تقارن القيمة بجزئها الصحيح: كل ما يخالف ذلك (مثل −3.5 و5.41421) يُجمع، فالناتج 458.345.</li><li>فوق القطر 15 خلية: صف 0 خمس قيم سالبة N، ثم الصف 1 القيم 9.86603 و16.6667 و25.559 و0 (P P P Z)، ثم خمس قيم موجبة P.</li><li>Product يكافأ الفردي فقط؛ السالب الفردي v%2 يساوي −1 وهو !=0 فيُضرب.</li><li>Printcount يجمع عدّادات P وN وZ بـswitch من Y.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+void Input(double A[6][6]) {
+    double v = -3.5;
+    for (int i = 0; i &lt; 6; i++)
+        for (int j = 0; j &lt; 6; j++) {
+            if (i == 0 || i == 5 || j == 0 || j == 5) {
+                A[i][j] = v;
+                v += 0.5;
+            } else {
+                A[i][j] = sqrt(i + j) / (i * j) + (i + j) * (i + j);
+            }
+        }
+}
+void Show(double A[6][6]) {
+    for (int i = 0; i &lt; 6; i++) {
+        for (int j = 0; j &lt; 6; j++)
+            cout &lt;&lt; setw(10) &lt;&lt; A[i][j];
+        cout &lt;&lt; endl;
+    }
+}
+double Sum(double A[6][6]) {
+    double s = 0;
+    for (int i = 0; i &lt; 6; i++)
+        for (int j = 0; j &lt; 6; j++)
+            if (A[i][j] != (int)A[i][j])
+                s += A[i][j];
+    return s;
+}
+void Printsign(double A[6][6], char Y[15]) {
+    int k = 0;
+    for (int i = 0; i &lt; 6; i++)
+        for (int j = 0; j &lt; 6; j++)
+            if (j &gt; i) {
+                if (A[i][j] &gt; 0) Y[k++] = &#39;P&#39;;
+                else if (A[i][j] &lt; 0) Y[k++] = &#39;N&#39;;
+                else Y[k++] = &#39;Z&#39;;
+            }
+    for (int i = 0; i &lt; 15; i++) {
+        cout &lt;&lt; Y[i] &lt;&lt; &quot; &quot;;
+        if ((i + 1) % 5 == 0) cout &lt;&lt; endl;
+    }
+}
+long long Product(int N) {
+    long long p = 1;
+    for (int i = 0; i &lt; N; i++) {
+        int v = rand() % 31 - 39;
+        if (v % 2 != 0) p *= v;
+    }
+    return p;
+}
+void Printcount(char Y[15]) {
+    int p = 0, n = 0, z = 0;
+    for (int i = 0; i &lt; 15; i++) {
+        switch (Y[i]) {
+        case &#39;P&#39;: p++; break;
+        case &#39;N&#39;: n++; break;
+        case &#39;Z&#39;: z++; break;
+        }
+    }
+    cout &lt;&lt; &quot;P=&quot; &lt;&lt; p &lt;&lt; endl;
+    cout &lt;&lt; &quot;N=&quot; &lt;&lt; n &lt;&lt; endl;
+    cout &lt;&lt; &quot;Z=&quot; &lt;&lt; z &lt;&lt; endl;
+}
+int main() {
+    // 2200901000 Name
+    srand(1);
+    double X[6][6];
+    Input(X);
+    Show(X);
+    cout &lt;&lt; &quot;sum=&quot; &lt;&lt; Sum(X) &lt;&lt; endl;
+    char Y[15];
+    Printsign(X, Y);
+    int N;
+    cout &lt;&lt; &quot;Enter n as integer: &quot;;
+    cin &gt;&gt; N;
+    cout &lt;&lt; &quot;Product=&quot; &lt;&lt; Product(N) &lt;&lt; endl;
+    Printcount(Y);
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>زيادة v لكل خلية داخلية فيختل ترتيب الحدود.</li><li>بدء v من 0 أو سالب آخر، أو كتابة v+=0.5 خارج if.</li><li>قسمة sqrt(i+j)/(i*j) لقيم حافة فيها i أو j صفر ولو كانت الحدود لا تمر بالصيغة.</li><li>احتساب العناصر الصحيحة في Sum مثل −3 و0 و1 و4.</li><li>أخذ العناصر تحت القطر بدل فوقه، أو قسمة الطباعة إلى سطر واحد.</li><li>عبور N سالب إلى %2 ينتج −1؛ الشرط v%2!=0 صحيح لذلك.</li><li>في Product منتج فارغ يجب أن يبدأ من 1 لا 0.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="testbank-p14-final-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>Final practice A: حدود 4×4 وY[6]</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اكتب برنامجًا كاملًا: املأ A[4][4] مزدوجة؛ حدودها بالمرور الصفي تبدأ −2.0 بخطوة 0.5، وداخلها sqrt(i+j)/(i*j)+(i+j). اطبعها جدوليًا. اجمع العناصر التي ليس لها جزء صحيح. املأ Y[6] من العناصر فوق القطر: P للموجب وN للسالب وZ للصفر، واطبع ثلاثة أحرف في كل سطر. عرّف ProductK(N) يعيد حاصل ضرب N عددًا عشوائيًا فرديًا بين −19 و−5 (srand(4))، ثم اقرأ N=4 واطبع Product وعدّ P/N/Z بـswitch.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N=4؛ srand(4).</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>جدول 4×4، مجموع الكسور، ستة أحرف، ثم Product وP/N/Z.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>حدود 4×4 تُملأ بالمرور الصفي</li><li>الداخل i,j من 1 إلى 2</li><li>فوق القطر j&gt;i</li><li>3 أحرف في السطر</li><li>Product بين −19 و−5</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li><li>&lt;cmath&gt;</li><li>&lt;cstdlib&gt;</li><li>&lt;iomanip&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 4</span>
+<span class="term-out">        -2      -1.5        -1      -0.5
+         0   3.41421   3.86603       0.5
+         1   3.86603       4.5       1.5
+         2       2.5         3       3.5
+sum=21.6463
+N N N 
+P P P 
+Product=-13
+P=3
+N=3
+Z=0</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>حدود 4×4: الصف الأول أربع قيم −2..−0.5 ثم الحدّان الجانبيان للصفين 1 و2 ثم الصف الأخير.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>فوق القطر 6 خلايا في 4×4: (0,1..3) و(1,2..3) و(2,3).</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>ProductK: rand()%15 يعطي 0..14 ثم اطرح 19.</p></details><label class="work-label" for="ans-testbank-p14-final-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-testbank-p14-final-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+void Input(double A[4][4]){double v=-2.0;for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++){if(i==0||i==3||j==0||j==3){A[i][j]=v;v+=0.5;}else A[i][j]=sqrt(i+j)/(i*j)+(i+j);}}
+void Show(double A[4][4]){for(int i=0;i&lt;4;i++){for(int j=0;j&lt;4;j++)cout&lt;&lt;setw(10)&lt;&lt;A[i][j];cout&lt;&lt;endl;}}
+double Sum(double A[4][4]){double s=0;for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++)if(A[i][j]!=(int)A[i][j])s+=A[i][j];return s;}
+void Printsign(double A[4][4],char Y[6]){int k=0;for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++)if(j&gt;i){Y[k++]=A[i][j]&gt;0?&#39;P&#39;:(A[i][j]&lt;0?&#39;N&#39;:&#39;Z&#39;);}for(int i=0;i&lt;6;i++){cout&lt;&lt;Y[i]&lt;&lt;&quot; &quot;;if((i+1)%3==0)cout&lt;&lt;endl;}}
+long long ProductK(int N){long long p=1;for(int i=0;i&lt;N;i++){int v=rand()%15-19;if(v%2!=0)p*=v;}return p;}
+void Printcount(char Y[6]){int p=0,n=0,z=0;for(int i=0;i&lt;6;i++){switch(Y[i]){case &#39;P&#39;:p++;break;case &#39;N&#39;:n++;break;case &#39;Z&#39;:z++;break;}}cout&lt;&lt;&quot;P=&quot;&lt;&lt;p&lt;&lt;endl&lt;&lt;&quot;N=&quot;&lt;&lt;n&lt;&lt;endl&lt;&lt;&quot;Z=&quot;&lt;&lt;z&lt;&lt;endl;}
+int main(){srand(4);double A[4][4];Input(A);Show(A);cout&lt;&lt;&quot;sum=&quot;&lt;&lt;Sum(A)&lt;&lt;endl;char Y[6];Printsign(A,Y);int N;cin&gt;&gt;N;cout&lt;&lt;&quot;Product=&quot;&lt;&lt;ProductK(N)&lt;&lt;endl;Printcount(Y);return 0;}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/testbank-p12-final/"><small>الفكرة السابقة</small><span>٦٦ — Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../final/"><small>بعد إتمام الأفكار</small><span>الامتحان الشامل — النمط ٣</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>
