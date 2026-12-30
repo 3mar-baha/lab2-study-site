@@ -1,6 +1,6 @@
 {
-  "compiled": 153,
-  "passed": 153,
+  "compiled": 159,
+  "passed": 159,
   "results": [
     {
       "id": "types-sum-p1",
@@ -766,6 +766,36 @@
       "id": "exam2-showcount-p3",
       "status": "PASS",
       "stdout": "Vowels = 5\n"
+    },
+    {
+      "id": "exam2-store-p1",
+      "status": "PASS",
+      "stdout": "Z Z Z * * \n* # * # * \n"
+    },
+    {
+      "id": "exam2-store-p2",
+      "status": "PASS",
+      "stdout": "U L C \nT K B \n"
+    },
+    {
+      "id": "exam2-store-p3",
+      "status": "PASS",
+      "stdout": "10 9 8 7 6 \n5 4 3 2 1 \n"
+    },
+    {
+      "id": "exam2-print-p1",
+      "status": "PASS",
+      "stdout": "Z Z Z Z Z Z Z Z \n# X * * * * Z * \n# # X * * Z * * \n# # # X Z * * * \n# # # Z X * * * \n# # Z # # X * * \n# Z # # # # X * \nZ Z Z Z Z Z Z Z \n"
+    },
+    {
+      "id": "exam2-print-p2",
+      "status": "PASS",
+      "stdout": "code\nmath\nlab\npass\n"
+    },
+    {
+      "id": "exam2-print-p3",
+      "status": "PASS",
+      "stdout": "0: 1 2 3 4 \n1: 5 6 7 8 \n2: 9 10 11 12 \n3: 13 14 15 16 \n"
     }
   ]
 }
