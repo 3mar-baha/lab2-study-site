@@ -72,7 +72,7 @@ int main() {
   traps: ["نسيان & في read فلا تتغير القيم الأصلية.", "فصل الأعداد العشرية بالفاصلة بدل النقطة في cin.", "استخدام i%2 على float؛ الكود المرفق يحوّل (int)i أولًا.", "قسمة even/count على عدد صحيح فلا يظهر الكسر؛ اجعل count float.", "متوسط لا يقسم على صفر: الحدان a وb يجب أن يحتويَا عددًا زوجيًا على الأقل في avgEven."],
  },
  p2: {
-  title: "Sum, Even, Max, AvgOdd: قائمة بدالة read", context: "اكتب read(float&,float&) لقراءة عددين، وSumجمعهما، وPrintEven لطباعة الزوجي بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي بينهما. اقرأ x وz ثم كرر بقائمة while(a!=-1): اقرأ a واعرض عبر switch: 1 المجموع، 2 طباعة الزوجي، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=3 وz=8 والاختيارات 1 2 3 4 ثم −1.",
+  title: "تدريب A: الجمع والزوجية والأكبر ومتوسط الفردي بقائمة read", context: "اكتب read(float&,float&) لقراءة عددين، وSumجمعهما، وPrintEven لطباعة الزوجي بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي بينهما. اقرأ x وz ثم كرر بقائمة while(a!=-1): اقرأ a واعرض عبر switch: 1 المجموع، 2 طباعة الزوجي، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=3 وz=8 والاختيارات 1 2 3 4 ثم −1.",
   inputs: ["3 8 ثم 1 و2 و3 و4 و−1."], outputs: ["Sum = 11؛ Evens: 4 6 8؛ Max = 8؛ Avg odd = 5."],
   constraints: ["read بالمراجع", "switch داخل while", "زوجي بين x وz شاملًا", "قسمة عشرية"], libs: ["<iostream>"], stdin: "3 8\n1\n2\n3\n4\n-1",
   code: `#include <iostream>
@@ -86,7 +86,7 @@ int main(){float x,z;read(x,z);int a=1;while(a!=-1){cin>>a;switch(a){case 1:cout
   hints: ["read تستدعي cin مرة للعددين.", "في avgOdd اجمع الفردي فقط وعدّه ثم اقسم عليه.", "switch يحتاج break بعد كل حالة، و−1 تترك الحلقة."],
  },
  p3: {
-  title: "Product, Multiples, Max, AvgOdd: قائمة أخرى", context: "عرّف read2 لعددين، وProduct لضربهما، وPrintMult3 لطباعة مضاعفات 3 بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي. اقرأ x وz ثم كرر بقائمة while(a!=-1): 1 product، 2 إظهار مضاعفات 3، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=2 وz=9 ثم 1 2 3 4 −1.",
+  title: "تدريب B: المنتج ومضاعفات 3 والأكبر ومتوسط الفردي بقائمة read2", context: "عرّف read2 لعددين، وProduct لضربهما، وPrintMult3 لطباعة مضاعفات 3 بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي. اقرأ x وz ثم كرر بقائمة while(a!=-1): 1 product، 2 إظهار مضاعفات 3، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=2 وz=9 ثم 1 2 3 4 −1.",
   inputs: ["2 9 ثم 1 2 3 4 −1."], outputs: ["Product = 18؛ Multiples of 3: 3 6 9؛ Max = 9؛ Avg odd = 6."],
   constraints: ["read2 بالمراجع", "مضاعفات 3 بين a وb", "switch داخل while", "print ثم break"], libs: ["<iostream>"], stdin: "2 9\n1\n2\n3\n4\n-1",
   code: `#include <iostream>
@@ -100,4 +100,3 @@ int main(){float x,z;read2(x,z);int a=1;while(a!=-1){cin>>a;switch(a){case 1:cou
  },
 },
 ];
-

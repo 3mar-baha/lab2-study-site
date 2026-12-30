@@ -5284,7 +5284,7 @@
     "stdout": "Please Enter x,y,z : Please Enter a The value must between 1-4 or -1 to exit: \nThe avg of x,y and z is: 4.33333\nPlease Enter a The value must between 1-4 or -1 to exit: \nThe ODD numbers Between: 2 And 7 is: \n3 5 7 \nPlease Enter a The value must between 1-4 or -1 to exit: \nThe Minimum number is: 2\nPlease Enter a The value must between 1-4 or -1 to exit: \nThe avg of even Number is: 4\nPlease Enter a The value must between 1-4 or -1 to exit: \n"
    },
    "p2": {
-    "title": "Sum, Even, Max, AvgOdd: قائمة بدالة read",
+    "title": "تدريب A: الجمع والزوجية والأكبر ومتوسط الفردي بقائمة read",
     "context": "اكتب read(float&,float&) لقراءة عددين، وSumجمعهما، وPrintEven لطباعة الزوجي بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي بينهما. اقرأ x وz ثم كرر بقائمة while(a!=-1): اقرأ a واعرض عبر switch: 1 المجموع، 2 طباعة الزوجي، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=3 وz=8 والاختيارات 1 2 3 4 ثم −1.",
     "inputs": [
      "3 8 ثم 1 و2 و3 و4 و−1."
@@ -5311,7 +5311,7 @@
     "stdout": "Sum = 11\nEvens: 4 6 8\nMax = 8\nAvg odd = 5\n"
    },
    "p3": {
-    "title": "Product, Multiples, Max, AvgOdd: قائمة أخرى",
+    "title": "تدريب B: المنتج ومضاعفات 3 والأكبر ومتوسط الفردي بقائمة read2",
     "context": "عرّف read2 لعددين، وProduct لضربهما، وPrintMult3 لطباعة مضاعفات 3 بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي. اقرأ x وz ثم كرر بقائمة while(a!=-1): 1 product، 2 إظهار مضاعفات 3، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=2 وz=9 ثم 1 2 3 4 −1.",
     "inputs": [
      "2 9 ثم 1 2 3 4 −1."
@@ -5882,7 +5882,7 @@
     "stdout": "Average = 14\n********\n      * \n     *  \n    *   \n   *    \n  *     \n *      \n********\n"
    },
    "p2": {
-    "title": "Even average: من 3a إلى b² وشكل 6×6",
+    "title": "تدريب A: متوسط الزوجي بين 3a وb² وشكل 6×6",
     "context": "اقرأ a وb صحيحين. احسب بـwhile متوسط الأعداد الزوجية في المجال [3a, b²] شاملًا للحدين، ثم اطبع شكل 6×6: الصف الأول والأخير ست نجوم، وفي كل صف من 1 إلى 4 نجمة في العمود 5−r. اختبرها بـa=2 وb=5.",
     "inputs": [
      "a=2 وb=5."
@@ -5909,7 +5909,7 @@
     "stdout": "Average = 15\n******\n    * \n   *  \n  *   \n *    \n******\n"
    },
    "p3": {
-    "title": "Even average: من n² إلى m² وشكل 9×9",
+    "title": "تدريب B: متوسط الزوجي بين n² وm² وشكل 9×9",
     "context": "اقرأ n وm موجبين. احسب بـwhile متوسط الأعداد الزوجية بين n² وm² شاملًا، ثم اطبع شكل 9×9: الصف 0 والصف 8 كاملان بتسع نجوم، وفي الصفوف 1..7 نجمة عند العمود 8−r. اختبرها بـn=2 وm=5.",
     "inputs": [
      "n=2 وm=5."
