@@ -107,7 +107,7 @@ function footerNav(i) {
 
 function ideaPage(idea, i) {
   const head = `<div class="chapter-head"><p class="kicker">الفكرة ${idea.num} من ٧٠ · ${h(idea.lab)} · ${h(idea.difficulty)}</p><h1>${h(idea.title)}</h1><p class="dek">${md(idea.summary)}</p></div>
-<div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div>`;
+<div class="route"><a class="route-step done" href="#${idea.id}-p1">١ · ادرس الأصل</a><span class="arrow">←</span><a class="route-step" href="#${idea.id}-p2">٢ · حل المشابه</a><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div>`;
   const island = `    v.island_of<web.NoMsg, lab2progress.State, lab2progress.Msg>(web.IslandSpec { name: "progress-${idea.id}", src: progress_src.clone(), trigger: .Visible, state: "${idea.id}" }, lab2progress.init_state, lab2progress.draw)`;
   const p1 = emitQuestion(idea, 'p1', idea.p1, { pattern: 1 });
   const p2 = emitQuestion(idea, 'p2', idea.p2, { pattern: 2 });
@@ -154,7 +154,7 @@ for (let i = 0; i < ideas.length; i++) {
   const R = (html) => `    raw(mut v, ${bstr(html)})`;
   const lines = [R(top)];
   lines.push(R(`<div class="chapter-head"><p class="kicker">الفكرة ${idea.num} من ٧٠ · ${h(idea.lab)} · ${h(idea.difficulty)}</p><h1>${h(idea.title)}</h1><p class="dek">${md(idea.summary)}</p></div>`));
-  lines.push(R(`<div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div>`));
+  lines.push(R(`<div class="route"><a class="route-step done" href="#${idea.id}-p1">١ · ادرس الأصل</a><span class="arrow">←</span><a class="route-step" href="#${idea.id}-p2">٢ · حل المشابه</a><span class="arrow">←</span><a class="route-step" href="/final/">٣ · الامتحان الشامل</a></div>`));
   lines.push(`    v.island_of<web.NoMsg, lab2progress.State, lab2progress.Msg>(web.IslandSpec { name: "progress-${idea.id}", src: progress_src.clone(), trigger: .Visible, state: "${idea.id}" }, lab2progress.init_state, lab2progress.draw)`);
   lines.push(emitQuestion(idea, 'p1', idea.p1, { pattern: 1 }));
   lines.push(R(`<div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div>`));
@@ -357,7 +357,6 @@ if (!ws.includes('examples/lab2-site')) {
   ws = ws.replace('"examples/lab2-progress",', '"examples/lab2-progress",\n        "examples/lab2-site",');
   writeFileSync(join(WEB, 'workspace.blood'), ws, 'utf8');
 }
-
 
 
 

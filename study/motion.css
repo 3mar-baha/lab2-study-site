@@ -120,13 +120,8 @@ details > summary::before { transition: transform var(--motion-lift) var(--motio
 .nav-main:active,
 .nav-idea:active { transform: translateX(-1px); }
 
-/* 5 · every disclosure opens softly; content stays fully legible */
-@keyframes motion-details-in {
-  from { opacity: 0; transform: translateY(-4px); }
-}
-details[open] > :not(summary) {
-  animation: motion-details-in 260ms var(--motion-ease) backwards;
-}
+/* 5 · disclosures: app.js animates the wrapper height plus a short fade.
+   Without JavaScript the native details toggle still works instantly. */
 
 /* 6 · visible, consistent keyboard focus */
 :where(a, button, summary, input):focus-visible {
@@ -142,8 +137,7 @@ details[open] > :not(summary) {
   .route,
   .pattern-card,
   .site-search-panel,
-  .search-results li,
-  details[open] > :not(summary) {
+  .search-results li {
     animation: none !important;
   }
 }
@@ -175,7 +169,7 @@ details[open] > :not(summary) {
   .pattern-card,
   .site-search-panel,
   .search-results li,
-  details[open] > :not(summary),
+  .details-body,
   .nav-main,
   .nav-idea,
   .pn,
@@ -187,7 +181,8 @@ details[open] > :not(summary) {
   .draft-clear,
   .author-card,
   .visits,
-  .visits b {
+  .visits b,
+  .to-top {
     animation: none !important;
     transition: none !important;
     transform: none !important;

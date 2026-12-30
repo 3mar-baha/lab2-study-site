@@ -7,6 +7,8 @@
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function prefersReduced() { return !!(reduceMotion && reduceMotion.matches); }
   var speech = { done: 'تم', copy: 'نسخ الكود', copied: 'تم النسخ ✓', couldNot: 'انسخ يدويًا' };
 
   function toast(el, msg) {
@@ -90,6 +92,16 @@
       }
     });
     document.addEventListener('click', function (e) { if (!siteSearch.contains(e.target)) hideSearch(); });
+    searchInput.setAttribute('aria-keyshortcuts', '/');
+    searchInput.title = 'اضغط / للانتقال السريع إلى البحث';
+    window.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    });
     hideSearch();
   }
 
@@ -152,6 +164,106 @@
     clear.addEventListener('click', function () { if (!ta.value) return; ta.value = ''; store.set(key, ''); msg.textContent = 'مُسحت المسودة.'; ta.focus(); });
   });
 
+  /* ---------- smooth, measurable disclosure panels (hints and solutions) ---------- */
+  $$('details').forEach(function (detail, index) {
+    var summary = null;
+    for (var k = 0; k < detail.children.length; k++) {
+      if (detail.children[k].tagName === 'SUMMARY') { summary = detail.children[k]; break; }
+    }
+    if (!summary) return;
+    var body = document.createElement('div');
+    body.className = 'details-body';
+    body.id = 'details-body-' + (index + 1);
+    var node = summary.nextSibling;
+    while (node) { var next = node.nextSibling; body.appendChild(node); node = next; }
+    detail.appendChild(body);
+    summary.setAttribute('aria-controls', body.id);
+    var state = detail.open ? 'open' : 'closed';
+    var anim = null;
+    function resetBody() {
+      body.style.height = '';
+      body.style.overflow = '';
+      body.style.opacity = '';
+      body.style.transform = '';
+    }
+    function cancelAnim() {
+      if (!anim) return;
+      var old = anim;
+      anim = null;
+      old.onfinish = null;
+      old.oncancel = null;
+      try { old.cancel(); } catch (e) {}
+    }
+    function openDetail(instant) {
+      if (state === 'open' || state === 'opening') return;
+      var from = state === 'closing' ? body.getBoundingClientRect().height : 0;
+      cancelAnim();
+      resetBody();
+      if (!detail.open) detail.open = true;
+      if (instant || prefersReduced() || typeof body.animate !== 'function') { state = 'open'; return; }
+      var to = body.getBoundingClientRect().height;
+      if (!to) { state = 'open'; return; }
+      state = 'opening';
+      body.style.overflow = 'hidden';
+      var mine = body.animate([
+        { height: from + 'px', opacity: from ? 1 : 0, transform: from ? 'none' : 'translateY(-5px)' },
+        { height: to + 'px', opacity: 1, transform: 'none' }
+      ], { duration: 300, easing: 'cubic-bezier(.22,.61,.36,1)' });
+      anim = mine;
+      mine.onfinish = function () {
+        if (anim !== mine || state !== 'opening') return;
+        anim = null;
+        state = 'open';
+        resetBody();
+      };
+      mine.oncancel = function () { if (anim === mine) anim = null; };
+    }
+    function closeDetail(instant) {
+      if (state === 'closed' || state === 'closing') return;
+      var from = body.getBoundingClientRect().height;
+      cancelAnim();
+      resetBody();
+      if (instant || prefersReduced() || typeof body.animate !== 'function' || !from) {
+        if (detail.open) detail.open = false;
+        state = 'closed';
+        return;
+      }
+      state = 'closing';
+      body.style.overflow = 'hidden';
+      var mine = body.animate([
+        { height: from + 'px', opacity: 1, transform: 'none' },
+        { height: '0px', opacity: 0, transform: 'translateY(-4px)' }
+      ], { duration: 220, easing: 'cubic-bezier(.4,0,.2,1)' });
+      anim = mine;
+      mine.onfinish = function () {
+        if (anim !== mine || state !== 'closing') return;
+        anim = null;
+        state = 'closed';
+        if (detail.open) detail.open = false;
+        resetBody();
+      };
+      mine.oncancel = function () { if (anim === mine) anim = null; };
+    }
+    detail.__lab2Open = openDetail;
+    summary.addEventListener('click', function (e) {
+      if (e.defaultPrevented || (e.button && e.button !== 0)) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (prefersReduced()) return;
+      e.preventDefault();
+      if (state === 'open' || state === 'opening') closeDetail(false);
+      else openDetail(false);
+    });
+    detail.addEventListener('toggle', function () {
+      if (detail.open) {
+        if (state === 'closed' || state === 'closing') openDetail(false);
+      } else if (state === 'open' || state === 'opening') {
+        cancelAnim();
+        resetBody();
+        state = 'closed';
+      }
+    });
+  });
+
   /* ---------- final exam: submit and reveal all ---------- */
   var examHead = $('.exam-rule');
   if (examHead) {
@@ -160,7 +272,12 @@
     var note = document.createElement('span'); note.className = 'submit-note'; note.textContent = 'اكتب محاولة لكل سؤال أولًا. التسليم يفتح الحلول النموذجية للأسئلة كلها مرة واحدة.';
     wrap.appendChild(submit); wrap.appendChild(note); examHead.parentNode.insertBefore(wrap, examHead.nextSibling);
     function revealAll(state) {
-      $$('details.solution').forEach(function (d) { d.open = state; });
+      $$('details.solution').forEach(function (d) {
+        if (state) {
+          if (typeof d.__lab2Open === 'function') d.__lab2Open(true);
+          else d.open = true;
+        } else d.open = false;
+      });
     }
     submit.addEventListener('click', function () {
       var ok = store.get('lab2-exam-submitted');
@@ -177,6 +294,76 @@
       note.textContent = 'فُتحت الحلول بعد التسليم. يمكنك مراجعة كل سؤال ثم العودة إلى الفكرة عبر الفهرس.';
     }
   }
+
+  /* ---------- reveal the active study idea in the sidebar on load ---------- */
+  var rail = $('.rail');
+  var railActive = rail ? $('.nav-idea.active, .nav-main.active', rail) : null;
+  function fitRail() {
+    var masthead = $('.masthead');
+    if (masthead) document.documentElement.style.setProperty('--masthead-h', masthead.offsetHeight + 'px');
+  }
+  if (rail) {
+    fitRail();
+    window.addEventListener('resize', fitRail, { passive: true });
+  }
+  if (rail && railActive) {
+    requestAnimationFrame(function () {
+      var rr = rail.getBoundingClientRect();
+      var ar = railActive.getBoundingClientRect();
+      if (window.matchMedia('(max-width: 1030px)').matches) {
+        if (rail.scrollWidth > rail.clientWidth + 4) {
+          /* RTL scrollLeft is negative in modern browsers; adding only the
+             horizontal delta keeps the page itself from moving sideways. */
+          rail.scrollLeft += (ar.left + ar.width / 2) - (rr.left + rr.width / 2);
+        }
+      } else if (rail.scrollHeight > rail.clientHeight + 4) {
+        var center = (Math.max(rr.top, 0) + Math.min(rr.bottom, window.innerHeight)) / 2;
+        rail.scrollTop += (ar.top + ar.height / 2) - center;
+      }
+    });
+  }
+
+  /* ---------- floating back-to-top control ---------- */
+  var toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', 'العودة إلى الأعلى');
+  toTop.title = 'العودة إلى الأعلى';
+  toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  document.body.appendChild(toTop);
+  var topRaf = 0;
+  var foot = $('.foot');
+  var lastNav = $('.pn-row');
+  var lastScrollTop = window.scrollY;
+  var mobileClimbing = false;
+  function syncTop() {
+    topRaf = 0;
+    var fr = foot ? foot.getBoundingClientRect() : null;
+    var lift = 0;
+    if (fr && fr.top < window.innerHeight && fr.bottom > 0) lift = Math.max(0, Math.ceil(window.innerHeight - fr.top + 14));
+    toTop.style.setProperty('--to-top-lift', lift + 'px');
+    var y = window.scrollY;
+    var show = y > 560;
+    /* On narrow screens the button shares its edge with full-width content,
+       so it stays out of the way while reading down and appears when climbing. */
+    if (window.matchMedia('(max-width: 1030px)').matches) {
+      if (y < lastScrollTop - 4) mobileClimbing = true;
+      else if (y > lastScrollTop + 4) mobileClimbing = false;
+      if (y <= 560) mobileClimbing = false;
+      if (!mobileClimbing) show = false;
+      if (fr && fr.top < window.innerHeight) show = false;
+      if (lastNav && lastNav.getBoundingClientRect().top < window.innerHeight) show = false;
+    }
+    lastScrollTop = y;
+    toTop.classList.toggle('is-visible', show);
+    toTop.tabIndex = show ? 0 : -1;
+  }
+  window.addEventListener('scroll', function () { if (!topRaf) topRaf = requestAnimationFrame(syncTop); }, { passive: true });
+  syncTop();
+  toTop.addEventListener('click', function () {
+    if (prefersReduced()) window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 
   /* ---------- visitor counter: continues from ~163, one hit per browser ---------- */
   var visitEls = $$('[data-visits]');
@@ -257,7 +444,6 @@
   }
 
   /* ---------- smoother wheel scrolling on fine-pointer devices ---------- */
-  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
   if (window.requestAnimationFrame && reduceMotion && finePointer) {
     var wheelRoot = document.documentElement;

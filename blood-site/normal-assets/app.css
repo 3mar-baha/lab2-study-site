@@ -81,3 +81,51 @@ code[dir="ltr"],pre[dir="ltr"],span[dir="ltr"]{unicode-bidi:isolate}
 
 /* Wheel engine suspends native CSS smooth timing while it drives the scroll. */
 html.wheel-smooth-active{scroll-behavior:auto}
+
+/* Visual polish: readable wrapping, reachable rail, clickable route steps */
+.cover h1,.chapter-head h1,.q-head h2,.pn>span{text-wrap:balance}
+@media (min-width:1031px){
+  .nav-idea>span:last-child{text-wrap:balance}
+  .rail{height:calc(100vh - var(--masthead-h,76px));min-height:0;max-height:calc(100vh - var(--masthead-h,76px));overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+  .rail::-webkit-scrollbar{width:6px}
+  .rail::-webkit-scrollbar-track{background:transparent}
+  .rail::-webkit-scrollbar-thumb{background:var(--rule);border-radius:999px}
+  .rail::-webkit-scrollbar-thumb:hover{background:var(--ox)}
+}
+@media (max-width:1030px){
+  .rail{scrollbar-width:thin;scrollbar-color:var(--rule) transparent;-webkit-overflow-scrolling:touch}
+}
+.route .route-step[href]{color:var(--ink);cursor:pointer;text-decoration:none;transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .2s cubic-bezier(.22,.61,.36,1)}
+.route .route-step[href]:hover{background:#fff;border-color:var(--ox);color:var(--ox-dark)}
+.route .route-step.done[href]{color:var(--ox-dark)}
+
+/* Smooth, measurable disclosure bodies created by app.js */
+.details-body{display:flow-root;min-height:0}
+details.hint>.details-body>p{margin:6px 10px 10px;font-size:.93rem;color:#3f3a30}
+
+/* Floating back-to-top control */
+.to-top{position:fixed;right:22px;bottom:calc(22px + var(--to-top-lift,0px));z-index:70;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--ox-dark);border-radius:50%;background:radial-gradient(circle at 32% 25%,#9a3040 0%,var(--ox-dark) 72%);color:#fff7ea;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px) scale(.9);box-shadow:0 4px 12px rgba(42,28,20,.2);transition:opacity .2s ease,transform .24s cubic-bezier(.22,.61,.36,1),visibility 0s linear .24s,background-color .18s ease}
+.to-top svg{display:block;width:20px;height:20px;pointer-events:none}
+.to-top.is-visible{opacity:1;visibility:visible;transform:none;transition:opacity .2s ease,transform .24s cubic-bezier(.22,.61,.36,1),visibility 0s,background-color .18s ease}
+.to-top:hover{background:var(--ox-dark)}
+.to-top.is-visible:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.to-top.is-visible:hover{transform:translateY(-2px)}}
+@media (min-width:1031px){.to-top{right:auto;left:8px}}
+@media (max-width:700px){.to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--to-top-lift,0px));width:42px;height:42px}}
+@media print{.to-top{display:none!important}.details-body{height:auto!important;max-height:none!important;opacity:1!important;overflow:visible!important;transform:none!important}}
+
+/* Phone layout for the home plan: keep the four essential columns,
+   drop the two identical pattern columns so nothing is cut off. */
+@media (max-width:700px){
+  .plan .tbl{overflow-x:visible}
+  .plan table{table-layout:fixed;width:100%}
+  .plan th:nth-child(1){width:34px}
+  .plan th:nth-child(3){width:92px}
+  .plan th:nth-child(4){width:64px}
+  .plan th:nth-child(n+5),.plan td:nth-child(n+5){display:none}
+  .plan th{padding:6px 5px;font-size:.67rem;white-space:normal}
+  .plan td{padding:7px 5px;font-size:.8rem;overflow-wrap:anywhere}
+  .plan .level{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45;padding:1px 3px;font-size:.7rem}
+  .plan td bdi.ltr-short{white-space:normal}
+  .plan td small{display:none}
+}
