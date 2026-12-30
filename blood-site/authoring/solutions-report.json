@@ -1,6 +1,6 @@
 {
-  "compiled": 165,
-  "passed": 165,
+  "compiled": 168,
+  "passed": 168,
   "results": [
     {
       "id": "types-sum-p1",
@@ -826,6 +826,21 @@
       "id": "exam2-main-p3",
       "status": "PASS",
       "stdout": "10\n30\n5\n"
+    },
+    {
+      "id": "quiz8-piecewise-p1",
+      "status": "PASS",
+      "stdout": "50\n"
+    },
+    {
+      "id": "quiz8-piecewise-p2",
+      "status": "PASS",
+      "stdout": "28\n"
+    },
+    {
+      "id": "quiz8-piecewise-p3",
+      "status": "PASS",
+      "stdout": "33\n"
     }
   ]
 }

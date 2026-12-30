@@ -57,8 +57,11 @@
 | ٥١ | ShowCount: عدّ الحروف بـswitch (`exam2-showcount`) | امتحان 2.pdf — السؤال Q4 | امتحان 2 القديم — Q4 (Lab12 مصفوفات) | ShowCount بـswitch | CountXO بـswitch | CountVowels بـswitch | متوسط |
 | ٥٢ | Store: سحب عشوائي خارج القطر وطباعة معكوسة (`exam2-store`) | امتحان 2.pdf — السؤال Q3 | امتحان 2 القديم — Q3 (Lab12→Lab10) | Store وطباعة 10 عناصر معكوسة | PickAbove: 6 خلايا فوق القطر | ReversePrint5 لمصفوفة أرقام | صعب |
 | ٥٣ | Print: طباعة مصفوفة الحروف 8×8 (`exam2-print`) | امتحان 2.pdf — السؤال Q2 | امتحان 2 القديم — Q2 (Lab12 مصفوفات) | Print للمصفوفة 8×8 | PrintWords: طباعة كلمات منفصلة | PrintNumbered: ترقيم الصفوف | سهل |
+| ٥٤ | Compute: قوى وجذور بدالة واحدة (`exam2-compute`) | امتحان 2.pdf — السؤال Q6 | امتحان 2 القديم — Q6 (Lab8-9 دوال) | Compute في امتحان 2 | Formula: مربع فوق جذر | CircleCalc: مساحة ومحيط | صعب |
+| ٥٥ | main امتحان 2: ست دوال وتسلسل الاستدعاءات (`exam2-main`) | امتحان 2.pdf — السؤال Q7 | امتحان 2 القديم — Q7 (تجميع) | تنفيذ main لامتحان 2 | main مصغّر: Print ثم Area | main: ثلاثة إحصاءات | صعب |
+| ٥٦ | Quiz-8: c=2a²+3b ثم فروع الطباعة (`quiz8-piecewise`) | Quiz-8.pdf — السؤال المطلوب | Quiz-8.pdf — العمليات والاختيار | c=2a²+3b وفروع c | Piecewise: 3x²+2y | Difference branches | سهل–متوسط |
 
-عدد الصفوف: 53.
+عدد الصفوف: 56.
 
 ## ما لم يوضع بعد
 
