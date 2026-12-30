@@ -177,4 +177,106 @@
       note.textContent = 'فُتحت الحلول بعد التسليم. يمكنك مراجعة كل سؤال ثم العودة إلى الفكرة عبر الفهرس.';
     }
   }
+
+  /* ---------- visitor counter: continues from ~163, one hit per browser ---------- */
+  var visitEls = $$('[data-visits]');
+  if (visitEls.length) {
+    var VISIT_OFFSET = 52;   /* old API value was 111 when the baseline 163 was set */
+    var VISIT_FLOOR = 163;
+    function paintVisits(value, animate) {
+      var text = String(value);
+      visitEls.forEach(function (el) {
+        if (el.textContent === text) return;
+        el.textContent = text;
+        if (!animate) return;
+        var badge = el.closest('.visits');
+        if (!badge) return;
+        badge.classList.remove('is-fresh');
+        void badge.offsetWidth;
+        badge.classList.add('is-fresh');
+      });
+    }
+    var cachedVisits = parseInt(store.get('lab2-study-visits-last') || '', 10);
+    paintVisits(Math.max(VISIT_FLOOR, cachedVisits || VISIT_FLOOR), false);
+    var visitSeen = store.get('lab2-visit-seen');
+    var visitEndpoint = 'https://abacus.jasoncameron.dev/' + (visitSeen ? 'get/' : 'hit/') + '3mar-baha-lab2/visits';
+    try {
+      fetch(visitEndpoint, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (j) {
+        if (!j || typeof j.value !== 'number' || !isFinite(j.value)) throw new Error('bad payload');
+        var shown = Math.max(VISIT_FLOOR, j.value + VISIT_OFFSET);
+        paintVisits(shown, true);
+        store.set('lab2-study-visits-last', String(shown));
+        if (!visitSeen) store.set('lab2-visit-seen', '1');
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  /* ---------- smoother wheel scrolling on fine-pointer devices ---------- */
+  var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var finePointer = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : null;
+  if (window.requestAnimationFrame && reduceMotion && finePointer) {
+    var wheelRoot = document.documentElement;
+    var wheelCurrent = 0, wheelTarget = 0, wheelRaf = 0, wheelLast = 0, wheelActive = false;
+    function wheelLimit() { return Math.max(0, wheelRoot.scrollHeight - window.innerHeight); }
+    function wheelEnd() {
+      wheelActive = false;
+      if (wheelRaf) { cancelAnimationFrame(wheelRaf); wheelRaf = 0; }
+      wheelRoot.classList.remove('wheel-smooth-active');
+    }
+    function wheelCancel() { if (wheelActive) wheelEnd(); }
+    function wheelFrame(now) {
+      if (!wheelActive) return;
+      var dt = Math.max(1, Math.min(64, now - wheelLast));
+      wheelLast = now;
+      var limit = wheelLimit();
+      wheelTarget = Math.max(0, Math.min(limit, wheelTarget));
+      var alpha = 1 - Math.exp(-dt / 95);
+      wheelCurrent += (wheelTarget - wheelCurrent) * alpha;
+      if (Math.abs(wheelTarget - wheelCurrent) < 0.35 || Math.abs(wheelCurrent - window.scrollY) > 260) {
+        wheelCurrent = wheelTarget;
+        window.scrollTo(0, wheelCurrent);
+        wheelEnd();
+        return;
+      }
+      window.scrollTo(0, wheelCurrent);
+      wheelRaf = requestAnimationFrame(wheelFrame);
+    }
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented) return;
+      if (reduceMotion.matches || !finePointer.matches) return;
+      if (!e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      var source = e.target && e.target.nodeType === 1 ? e.target : null;
+      if (source) {
+        var inner = source.closest('textarea, input, select, .site-search-panel');
+        if (inner) {
+          if (inner.classList.contains('site-search-panel')) {
+            if (inner.scrollHeight > inner.clientHeight) return;
+          } else return;
+        }
+      }
+      var limit = wheelLimit();
+      if (limit <= 0) return;
+      var delta = e.deltaY;
+      if (e.deltaMode === 1) delta *= 32;
+      else if (e.deltaMode === 2) delta *= window.innerHeight;
+      delta = Math.max(-220, Math.min(220, delta));
+      e.preventDefault();
+      if (!wheelActive) {
+        wheelCurrent = window.scrollY;
+        wheelTarget = wheelCurrent;
+        wheelActive = true;
+        wheelRoot.classList.add('wheel-smooth-active');
+        wheelLast = performance.now();
+        wheelRaf = requestAnimationFrame(wheelFrame);
+      }
+      wheelTarget = Math.max(0, Math.min(limit, wheelTarget + delta * 1.12));
+    }, { passive: false });
+    window.addEventListener('keydown', wheelCancel, { passive: true });
+    window.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') wheelCancel(); }, { passive: true });
+    window.addEventListener('blur', wheelCancel);
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', wheelCancel);
+  }
 })();
