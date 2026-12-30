@@ -132,3 +132,108 @@ details.hint>.details-body>p{margin:6px 10px 10px;font-size:.93rem;color:#3f3a30
   .plan td bdi.ltr-short{white-space:normal}
   .plan td small{display:none}
 }
+
+/* ============================================================
+   UX polish pass — small usability refinements
+   ============================================================ */
+
+/* 1–2 · selection colours for paper and for dark code/console surfaces */
+::selection{background:#791f2b;color:#fff9ef;text-shadow:none}
+::-moz-selection{background:#791f2b;color:#fff9ef;text-shadow:none}
+.codeblock pre.code::selection,
+.codeblock pre.code *::selection,
+.term-body::selection,
+.term-body *::selection{background:#efc574;color:#1a1510;text-shadow:none}
+
+/* 3 · Arabic headings should not use negative tracking */
+h1,h2,h3,h4,.cover h1,.chapter-head h1,.q-head h2{letter-spacing:normal}
+
+/* 4 · avoid lonely last words in prose */
+.content p,.content li{text-wrap:pretty}
+
+/* 5 · readable supporting labels */
+.brand small{font-size:.72rem}
+.rail-head{font-size:.74rem}
+.search-status{font-size:.76rem}
+.search-results small{font-size:.76rem;line-height:1.55}
+.otag,.block-label span,.q-label{font-size:.75rem}
+.block-label small{font-size:.74rem}
+.term-bar{font-size:.72rem}
+.codebar .lang{font-size:.72rem}
+.copybtn{font-size:.75rem}
+.pn small{font-size:.72rem}
+.author-copy small{font-size:.7rem}
+.visits-label{font-size:.74rem}
+.draft-status{font-size:.76rem}
+.draft-clear{font-size:.75rem}
+.submit-note{font-size:.76rem}
+.foot-top{font-size:.76rem}
+
+/* 6 · clearer placeholders */
+.site-search-input::placeholder{color:#6b6254;opacity:1}
+textarea.work::placeholder{color:#6f6557;opacity:1}
+
+/* 8 · themed scrollbars */
+html{color-scheme:light;scrollbar-width:thin;scrollbar-color:#b6a78e var(--paper)}
+.rail,.site-search-panel,.tbl,textarea.work{scrollbar-width:thin;scrollbar-color:#b6a78e transparent}
+.codeblock pre.code,.term-body{scrollbar-width:thin;scrollbar-color:#8b775d #211d18}
+.rail::-webkit-scrollbar,.site-search-panel::-webkit-scrollbar,.tbl::-webkit-scrollbar,textarea.work::-webkit-scrollbar,.codeblock pre.code::-webkit-scrollbar,.term-body::-webkit-scrollbar{width:10px;height:10px}
+.rail::-webkit-scrollbar-track,.site-search-panel::-webkit-scrollbar-track,.tbl::-webkit-scrollbar-track,textarea.work::-webkit-scrollbar-track{background:var(--paper2)}
+.rail::-webkit-scrollbar-thumb,.site-search-panel::-webkit-scrollbar-thumb,.tbl::-webkit-scrollbar-thumb,textarea.work::-webkit-scrollbar-thumb{background:#b6a78e;border:2px solid var(--paper2);border-radius:999px}
+.rail::-webkit-scrollbar-thumb:hover,.site-search-panel::-webkit-scrollbar-thumb:hover{background:#8f7d63}
+.codeblock pre.code::-webkit-scrollbar-track,.term-body::-webkit-scrollbar-track{background:#211d18}
+.codeblock pre.code::-webkit-scrollbar-thumb,.term-body::-webkit-scrollbar-thumb{background:#806c55;border:2px solid #211d18;border-radius:999px}
+
+/* 10 · responsive tap feedback without double-tap zoom delay */
+html{touch-action:manipulation}
+html,a,button,summary,input,textarea,select,label{-webkit-tap-highlight-color:rgba(121,31,43,.14)}
+
+/* 12–13 · search clear control and visible slash hint */
+.site-search-input{padding:8px 12px 8px 42px}
+.site-search-input::-webkit-search-cancel-button,.site-search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+.site-search-clear{position:absolute;top:50%;left:8px;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:var(--paper2);color:var(--ox-dark);font:700 1.15rem/1 var(--sans);cursor:pointer;z-index:2;transition:background-color .18s ease,color .18s ease}
+.site-search-clear:hover{background:var(--ox);color:#fff}
+.search-slash{position:absolute;top:50%;left:11px;transform:translateY(-50%);display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--rule);border-radius:4px;background:#fffaf0;color:var(--muted);font-family:var(--mono);font-size:.74rem;line-height:1;pointer-events:none;z-index:2;transition:opacity .15s ease,visibility .15s}
+.site-search-input:focus ~ .search-slash,.site-search-input:not(:placeholder-shown) ~ .search-slash{opacity:0;visibility:hidden}
+
+/* 16 · clear-draft confirmation state */
+.draft-clear.is-confirming{background:var(--ox-dark);border-color:var(--ox-dark);color:#fff}
+
+/* 18 · disabled timer buttons are visibly inactive */
+.timer-btn:disabled,.timer-btn:disabled:hover{background:var(--muted);border-color:var(--muted);color:#f6f0e4;opacity:.5;cursor:not-allowed}
+
+/* 20 · keyboard focus on the dark, horizontally scrollable code region */
+.codeblock pre.code:focus-visible{outline:2px solid #ffd479;outline-offset:-3px}
+
+/* 21 · visually hidden polite status region */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 24 · scan-friendly plan rows */
+.plan tbody tr td{transition:background-color .18s ease}
+.plan tbody tr:focus-within td{background:var(--ox-soft)}
+@media (hover:hover) and (pointer:fine){.plan tbody tr:hover td{background:var(--ox-soft)}}
+
+/* 25 · breathing room around anchor targets */
+.question,details,section[id],article[id],h1[id],h2[id],h3[id],main[id]{scroll-margin-top:22px}
+
+/* 7, 9, 11 · phone sizes and touch targets */
+@media(max-width:700px){
+  .codeblock pre.code{font-size:.83rem}
+  .term-body{font-size:.82rem}
+  .brand small{font-size:.68rem}
+  .route{font-size:.72rem}
+  .term-bar{font-size:.68rem}
+  .track-pill{font-size:.76rem}
+  .timer-btn{font-size:.75rem}
+  .foot{font-size:.74rem}
+  .search-slash{display:none}
+  .site-search-input{min-height:44px;padding:10px 12px 10px 50px}
+  .site-search-clear{left:5px;width:40px;height:40px;font-size:1.25rem}
+  .nav-main{font-size:.76rem}
+  .nav-idea{font-size:.78rem}
+  .nav-main,.nav-idea{display:inline-flex;align-items:center;min-height:40px;padding:7px 9px}
+  .tracker-row{gap:5px}
+  details>summary{padding:9px 11px;line-height:1.55}
+  .track-pill,.timer-btn,.copybtn,.draft-clear,.submit-exam,.foot-top{min-height:40px;padding-top:8px;padding-bottom:8px}
+  .route .route-step{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:4px 8px}
+}

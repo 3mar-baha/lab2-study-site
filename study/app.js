@@ -26,7 +26,11 @@
     function paint() {
       pills.forEach(function (b, i) { b.classList.toggle('track-on', state[i] === '1'); b.setAttribute('aria-pressed', state[i] === '1' ? 'true' : 'false'); });
       var note = $('.tracker-note', box);
-      if (note) note.textContent = state.join('') === '111' ? 'أتممت الأنماط الثلاثة لهذه الفكرة.' : 'اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.';
+      if (note) {
+        var done = state.filter(function (s) { return s === '1'; }).length;
+        note.setAttribute('aria-live', 'polite');
+        note.textContent = done === 3 ? 'أتممت الأنماط الثلاثة لهذه الفكرة.' : done === 0 ? 'اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.' : 'أنجزت ' + done + ' من 3 مراحل؛ تُحفظ في هذا المتصفح.';
+      }
     }
     pills.forEach(function (b, i) {
       b.addEventListener('click', function () { state[i] = state[i] === '1' ? '0' : '1'; store.set(key, state.join('')); paint(); });
@@ -42,6 +46,26 @@
     var searchList = $('.search-results', siteSearch);
     var searchStatus = $('.search-status', siteSearch);
     var searchEmpty = $('.search-empty', siteSearch);
+    searchEmpty.setAttribute('role', 'status');
+    searchEmpty.setAttribute('aria-live', 'polite');
+    searchInput.setAttribute('enterkeyhint', 'search');
+    searchInput.setAttribute('autocapitalize', 'off');
+    searchInput.setAttribute('autocorrect', 'off');
+    searchInput.setAttribute('spellcheck', 'false');
+    searchInput.setAttribute('inputmode', 'search');
+    var searchClear = document.createElement('button');
+    searchClear.type = 'button';
+    searchClear.className = 'site-search-clear';
+    searchClear.hidden = true;
+    searchClear.setAttribute('aria-label', 'مسح البحث');
+    searchClear.title = 'مسح البحث';
+    searchClear.textContent = '×';
+    siteSearch.insertBefore(searchClear, searchPanel);
+    var searchSlash = document.createElement('kbd');
+    searchSlash.className = 'search-slash';
+    searchSlash.setAttribute('aria-hidden', 'true');
+    searchSlash.textContent = '/';
+    siteSearch.insertBefore(searchSlash, searchClear);
     function normSearch(s) {
       return (s || '').toString().toLowerCase()
         .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
@@ -60,6 +84,7 @@
     function runSearch() {
       var q = normSearch(searchInput.value.trim());
       searchList.textContent = '';
+      searchClear.hidden = !searchInput.value;
       if (!q) {
         searchStatus.textContent = '';
         searchEmpty.hidden = true;
@@ -86,10 +111,34 @@
     searchInput.addEventListener('focus', function () { if (searchInput.value.trim()) runSearch(); });
     searchInput.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { searchInput.value = ''; runSearch(); searchInput.blur(); }
+      else if (e.key === 'ArrowDown') {
+        var firstDown = $('.search-results a', siteSearch);
+        if (firstDown) { e.preventDefault(); firstDown.focus(); }
+      }
       else if (e.key === 'Enter') {
         var first = $('.search-results a', siteSearch);
         if (first) { e.preventDefault(); first.click(); }
       }
+    });
+    searchList.addEventListener('keydown', function (e) {
+      var links = $$('.search-results a', siteSearch);
+      var idx = links.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') {
+        if (idx >= 0 && idx < links.length - 1) { e.preventDefault(); links[idx + 1].focus(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (idx > 0) links[idx - 1].focus();
+        else { searchInput.focus(); searchInput.select(); }
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+    searchClear.addEventListener('click', function () {
+      searchInput.value = '';
+      runSearch();
+      searchInput.focus();
     });
     document.addEventListener('click', function (e) { if (!siteSearch.contains(e.target)) hideSearch(); });
     searchInput.setAttribute('aria-keyshortcuts', '/');
@@ -110,22 +159,64 @@
   if (timer) {
     var clock = $('.timer-clock', timer);
     var btns = $$('.timer-btn', timer);
-    var left = 5400, tick = null, running = false;
+    var TOTAL = 5400;
+    var left = TOTAL, tick = null, running = false, started = false;
+    function paintTimerButtons() {
+      if (btns[0]) {
+        btns[0].textContent = (!running && started && left > 0) ? 'متابعة' : 'ابدأ';
+        btns[0].disabled = running || left <= 0;
+      }
+      if (btns[1]) btns[1].disabled = !running;
+      if (btns[2]) btns[2].disabled = !running && left === TOTAL;
+    }
     function draw() {
       var m = Math.floor(left / 60), s = left % 60;
       if (clock) clock.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      paintTimerButtons();
     }
-    function stop() { running = false; if (tick) clearInterval(tick); tick = null; }
+    function focusQuietly(el) {
+      if (!el || el.disabled) return;
+      try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); }
+    }
+    function stop() {
+      running = false;
+      if (tick) { clearInterval(tick); tick = null; }
+      paintTimerButtons();
+    }
     if (btns[0]) btns[0].addEventListener('click', function () {
-      if (running || left <= 0) return; running = true;
-      tick = setInterval(function () { if (left > 0) { left--; draw(); } if (left <= 0) stop(); }, 1000);
+      if (running || left <= 0) return;
+      running = true;
+      started = true;
+      paintTimerButtons();
+      focusQuietly(btns[1]);
+      tick = setInterval(function () {
+        if (left > 0) left--;
+        draw();
+        if (left <= 0) stop();
+      }, 1000);
     });
-    if (btns[1]) btns[1].addEventListener('click', stop);
-    if (btns[2]) btns[2].addEventListener('click', function () { stop(); left = 5400; draw(); });
+    if (btns[1]) btns[1].addEventListener('click', function () {
+      if (!running) return;
+      stop();
+      focusQuietly(btns[0]);
+    });
+    if (btns[2]) btns[2].addEventListener('click', function () {
+      if (btns[2].disabled) return;
+      stop();
+      left = TOTAL;
+      started = false;
+      draw();
+      focusQuietly(btns[0]);
+    });
     draw();
   }
 
   /* ---------- copy code ---------- */
+  var copyLive = document.createElement('span');
+  copyLive.className = 'sr-only';
+  copyLive.setAttribute('role', 'status');
+  copyLive.setAttribute('aria-live', 'polite');
+  document.body.appendChild(copyLive);
   $$('.copybtn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var block = btn.closest('.codeblock'), code = block ? $('pre.code code', block) : null;
@@ -137,10 +228,23 @@
         var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
         document.body.removeChild(ta); return ok;
       }
-      function done(ok) { btn.textContent = ok ? speech.copied : speech.couldNot; setTimeout(function () { btn.textContent = speech.copy; }, 1800); }
+      function done(ok) {
+        btn.textContent = ok ? speech.copied : speech.couldNot;
+        copyLive.textContent = ok ? 'تم نسخ الكود.' : 'تعذّر النسخ التلقائي؛ انسخ الكود يدويًا.';
+        clearTimeout(btn._uxTimer);
+        btn._uxTimer = setTimeout(function () { btn.textContent = speech.copy; }, 1800);
+        clearTimeout(copyLive._uxTimer);
+        copyLive._uxTimer = setTimeout(function () { copyLive.textContent = ''; }, 2200);
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacy()); });
       else done(legacy());
     });
+  });
+  $$('.codeblock pre.code').forEach(function (pre) {
+    pre.tabIndex = 0;
+    pre.setAttribute('role', 'region');
+    var q = pre.closest('article.question');
+    pre.setAttribute('aria-label', (q ? 'كود الحل النموذجي' : 'كود C++') + ' — قابل للتمرير أفقيًا');
   });
 
   /* ---------- draft saving for every workspace textarea ---------- */
@@ -150,18 +254,51 @@
     if (saved !== null) ta.value = saved;
     var bar = document.createElement('div'); bar.className = 'draft-status';
     var msg = document.createElement('span'); msg.className = 'draft-msg';
-    msg.textContent = saved ? 'استُعيدت مسودتك المحفوظة.' : 'مسودة الحل تُحفظ تلقائيًا في هذا المتصفح.';
+    msg.textContent = saved ? 'استُعيدت مسودتك المحفوظة.' : 'مسودة الحل تُحفظ تلقائيًا في هذا المتصفح. Ctrl+Enter لفتح الحل.';
     var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'draft-clear'; clear.textContent = 'امسح المسودة';
+    clear.setAttribute('aria-label', 'امسح المسودة');
     bar.appendChild(msg); bar.appendChild(clear); ta.parentNode.insertBefore(bar, ta.nextSibling);
-    var t = null;
+    var t = null, clearTimer = null;
     function save() {
       if (ta.value) store.set(key, ta.value); else store.set(key, '');
       var now = new Date();
       msg.textContent = 'حُفظت المسودة ' + ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
     }
-    ta.addEventListener('input', function () { clearTimeout(t); t = setTimeout(save, 350); });
+    function resetClear() {
+      clearTimeout(clearTimer);
+      clear.classList.remove('is-confirming');
+      clear.textContent = 'امسح المسودة';
+      clear.setAttribute('aria-label', 'امسح المسودة');
+    }
+    ta.setAttribute('aria-keyshortcuts', 'Control+Enter Meta+Enter');
+    ta.title = 'Ctrl+Enter لفتح الحل النموذجي أو إغلاقه';
+    ta.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || !(e.ctrlKey || e.metaKey)) return;
+      var article = ta.closest('article.question');
+      var solution = article ? article.querySelector('details.solution') : null;
+      var sum = solution ? solution.querySelector('summary') : null;
+      if (!sum) return;
+      e.preventDefault();
+      sum.click();
+    });
+    ta.addEventListener('input', function () { resetClear(); msg.textContent = 'جارٍ حفظ المسودة…'; clearTimeout(t); t = setTimeout(save, 350); });
     ta.addEventListener('blur', function () { clearTimeout(t); save(); });
-    clear.addEventListener('click', function () { if (!ta.value) return; ta.value = ''; store.set(key, ''); msg.textContent = 'مُسحت المسودة.'; ta.focus(); });
+    clear.addEventListener('click', function () {
+      if (!ta.value) return;
+      if (!clear.classList.contains('is-confirming')) {
+        clear.classList.add('is-confirming');
+        clear.textContent = 'تأكيد المسح؟';
+        clear.setAttribute('aria-label', 'تأكيد مسح المسودة');
+        clearTimer = setTimeout(resetClear, 3000);
+        return;
+      }
+      resetClear();
+      ta.value = '';
+      store.set(key, '');
+      msg.textContent = 'مُسحت المسودة.';
+      ta.focus();
+    });
+    clear.addEventListener('blur', resetClear);
   });
 
   /* ---------- smooth, measurable disclosure panels (hints and solutions) ---------- */
@@ -298,6 +435,7 @@
   /* ---------- reveal the active study idea in the sidebar on load ---------- */
   var rail = $('.rail');
   var railActive = rail ? $('.nav-idea.active, .nav-main.active', rail) : null;
+  if (railActive) railActive.setAttribute('aria-current', 'page');
   function fitRail() {
     var masthead = $('.masthead');
     if (masthead) document.documentElement.style.setProperty('--masthead-h', masthead.offsetHeight + 'px');
@@ -325,7 +463,11 @@
 
   /* ---------- back-to-top: floating button in the desktop gutter, footer button on phones ---------- */
   var foot = $('.foot');
+  var brand = $('.brand');
   function goTop() {
+    if (brand) {
+      try { brand.focus({ preventScroll: true }); } catch (e) { brand.focus(); }
+    }
     if (prefersReduced()) window.scrollTo(0, 0);
     else window.scrollTo({ top: 0, behavior: 'smooth' });
   }

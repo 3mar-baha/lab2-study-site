@@ -60,6 +60,20 @@ const hooks = {
   railFix: css.includes('--masthead-h') && js.includes('railActive'),
   mobilePlan: css.includes('.plan td small{display:none}'),
   oldCssRuleGone: !motion.includes('details[open] > :not(summary)'),
+  uxSelection: css.includes('::selection{background:#791f2b') && css.includes('#efc574'),
+  uxTypography: css.includes('letter-spacing:normal') && css.includes('text-wrap:pretty'),
+  uxScrollbars: css.includes('scrollbar-color:#b6a78e') && css.includes('::-webkit-scrollbar'),
+  uxTouch: css.includes('touch-action:manipulation') && css.includes('min-height:40px'),
+  uxSearchExtras: js.includes("className = 'site-search-clear'") && js.includes("className = 'search-slash'") && js.includes('enterkeyhint') && js.includes('ArrowDown'),
+  uxDraft: js.includes('جارٍ حفظ المسودة') && js.includes('is-confirming'),
+  uxTracker: js.includes('أنجزت '),
+  uxTimer: js.includes('paintTimerButtons') && js.includes('متابعة'),
+  uxKeyboard: js.includes('Control+Enter') && js.includes("pre.setAttribute('role', 'region')") && js.includes('tabIndex = 0'),
+  uxLive: js.includes('copyLive') && js.includes('sr-only'),
+  uxCurrent: js.includes("aria-current', 'page'"),
+  uxTopFocus: js.includes('preventScroll') && js.includes('var brand ='),
+  uxTableRows: css.includes('tr:focus-within td'),
+  uxMargins: css.includes('scroll-margin-top:22px'),
 };
 for (const [name, ok] of Object.entries(hooks)) if (!ok) problems.push(`missing or stale UI hook: ${name}`);
 const summary = { htmlFiles: files.length, pagesWithSearch, pagesWithMotion, pagesWithVisits, pagesWithAuthor, pagesWithRouteAnchors, catalogItems, codeBlocks, highlightedBlocks, tokenSpans, arabicDigits, oldFooter, inventoryLinks, scopeText, oldFinder, hooks, problems: problems.length };
