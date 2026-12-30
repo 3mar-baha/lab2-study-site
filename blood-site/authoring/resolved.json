@@ -5614,6 +5614,116 @@
     "code": "#include <iostream>\nusing namespace std;\nint main(){int x;cin>>x;double f;if(x>0)f=(double)(x+2)*(x+2)/(x+1);else if(x==0)f=2*x+3;else f=(double)x*x;cout<<\"f = \"<<f<<endl;int n;cin>>n;double s=0;int i=1;while(i<=n){if(i%4==0)s+=(i*i+2)/(4.0*i);i++;}cout<<\"Sum = \"<<s<<endl;int num,minNeg=0;bool found=false;do{cin>>num;if(num<0){if(!found||num<minNeg)minNeg=num;found=true;}}while(num<=0);if(found)cout<<\"Minimum negative = \"<<minNeg<<endl;else cout<<\"No negative numbers\"<<endl;int rows=8,cols=8;for(int r=0;r<rows;r++){int k=r<rows-1-r?r:rows-1-r;if(r==0||r==rows-1){for(int c=0;c<cols;c++)cout<<\"*\";}else{for(int c=0;c<cols;c++){if(c==k||c==cols-1-k)cout<<\"*\";else cout<<\" \";}}cout<<endl;}return 0;}",
     "stdout": "f = 6.25\nSum = 6.22917\nMinimum negative = -7\n********\n *    * \n  *  *  \n   **   \n   **   \n  *  *  \n *    * \n********\n"
    }
+  },
+  {
+   "id": "testbank-p12-final",
+   "num": "٦٦",
+   "title": "Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5",
+   "lab": "Testbank.pdf — ص12–13 (نهائي 2022/2023، Lab12 وLab9)",
+   "difficulty": "صعب جدًا",
+   "summary": "Fill أقطار عشوائية 0..9 وبقية الخلايا pow(i,j)−2، طباعة جدولية، حاصل ضرب الفردي غير الصفري، عدّ أرقام القطرين في B[10] بلا if/switch وطبعها معكوسة، متسلسلة جذر وقوى، ثم عدّ ما تحت القطر بـswitch.",
+   "p1": {
+    "title": "Final Form 1: سبع فقرات كاملة مع main",
+    "source": "Testbank.pdf — صفحتا 12 و13 (صور ورقة الامتحان)",
+    "original": "Create a C++ project (FinalC++).\nQ1) Write a function Fill that receives a 2D array [5 rows, 5 columns] of integers and fills it: 1. The elements of the main and secondary diagonal with random numbers between 0 and 9. 2. The rest: A[i][j]=pow(i,j)-2.\nQ2) Printarr2 receives a 2D array [5][5] and prints it in tabular form.\nQ3) Product receives a 2D array [5][5] and returns the product of odd elements except zeros.\nQ4) Printarr1 receives A[5][5] and a 1D array B[10]; B stores the count of occurrences of each value in the main and secondary diagonal of A (without using if and switch statements), then print B in reverse order in one line.\nQ5) Total receives one integer N and returns the result of: Σ from x=1 to N of (sqrt(x+5)/x + (x+2)^5). (Hint: use math function library.)\nQ6) Countelements receives A[5][5] and prints the elements below the main diagonal (every five elements in one line) then prints the count of even and odd elements among these using switch statement.\nQ7) main: 1. Print your university ID and name. 2. Declare 2D array A 5×5. 3. Call Fill(A). 4. Call Printarr2(A). 5. Call Product(A). 6. Declare 1D B[10] all zeros. 7. Call Printarr1(A,B). 8. Define N and read it. 9. Call Total(N). 10. Call Countelements(A).",
+    "inputs": [
+     "N=5 للمتسلسلة. البقية مولّدة بـsrand(1) لتكرار العرض."
+    ],
+    "outputs": [
+     "جدول A ثم Product ثم عدّادات B معكوسة ثم Total=28981 ثم تحت القطر سطرين وEven/Odd. القيم الفعلية في مواضع الخروج أدناه."
+    ],
+    "constraints": [
+     "الأقطار i==j أو i+j==4؛ المركز يُحسب مرة واحدة في B.",
+     "عدّ B بلا if ولا switch.",
+     "Product يتجاهل الصفر ويتجاهل الزوجي.",
+     "Total ترجع int وفق نموذج الامتحان (الإشارة المرجعية 28981 عند N=5).",
+     "تحت القطر i>j عشر قيم، خمسة في كل سطر، والعدّ بـswitch."
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<cstdlib>",
+     "<iomanip>"
+    ],
+    "stdin": "5",
+    "code": "#include <iostream>\n#include <cmath>\n#include <cstdlib>\n#include <iomanip>\nusing namespace std;\nvoid Fill(int A[5][5]) {\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++) {\n            if (i == j || i + j == 4)\n                A[i][j] = rand() % 10;\n            else\n                A[i][j] = (int)pow(i, j) - 2;\n        }\n}\nvoid Printarr2(int A[5][5]) {\n    for (int i = 0; i < 5; i++) {\n        for (int j = 0; j < 5; j++)\n            cout << setw(5) << A[i][j];\n        cout << endl;\n    }\n}\nlong long Product(int A[5][5]) {\n    long long p = 1;\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++)\n            if (A[i][j] != 0 && A[i][j] % 2 != 0)\n                p *= A[i][j];\n    return p;\n}\nvoid Printarr1(int A[5][5], int B[10]) {\n    for (int i = 0; i < 10; i++) B[i] = 0;\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++) {\n            int onDiag = (i == j) || (i + j == 4);\n            B[onDiag ? A[i][j] : 0] += onDiag;\n        }\n    for (int i = 9; i >= 0; i--)\n        cout << B[i] << \" \";\n    cout << endl;\n}\nint Total(int N) {\n    double s = 0;\n    for (int x = 1; x <= N; x++)\n        s += sqrt(x + 5.0) / x + pow(x + 2.0, 5);\n    return (int)s;\n}\nvoid Countelements(int A[5][5]) {\n    int even = 0, odd = 0, printed = 0;\n    for (int i = 0; i < 5; i++)\n        for (int j = 0; j < 5; j++)\n            if (i > j) {\n                int v = A[i][j];\n                cout << v << \" \";\n                printed++;\n                if (printed % 5 == 0) cout << endl;\n                switch (v % 2) {\n                case 0: even++; break;\n                default: odd++; break;\n                }\n            }\n    cout << \"Even=\" << even << endl;\n    cout << \"Odd=\" << odd << endl;\n}\nint main() {\n    // 202410001 Student Name\n    srand(1);\n    int A[5][5];\n    Fill(A);\n    cout << \"Array A:\" << endl;\n    Printarr2(A);\n    long long p = Product(A);\n    cout << \"Product=\" << p << endl;\n    int B[10];\n    Printarr1(A, B);\n    int N;\n    cout << \"Enter N: \";\n    cin >> N;\n    cout << \"Total=\" << Total(N) << endl;\n    Countelements(A);\n    return 0;\n}",
+    "explain": [
+     "Fill يفحص القطرين أولًا فيضع فيهما أرقامًا عشوائية 0..9، وإلا يحسب pow(i,j)−2 (مثل i=0,j=1 تعطي −2).",
+     "Printarr2 تستعمل setw(5) لمحاذاة الأعمدة.",
+     "Product يضرب فقط ما هو فردي وغير صفري؛ الواحد هو العنصر المحايد.",
+     "Printarr1: التعبير المنطقي onDiag يساوي 0 أو 1 فيُجمع في B[القيمة] دون if؛ الفهرس يُستبدل بـ0 عند الخلايا خارج القطرين حتى لا نقرأ خارج B، والإضافة 0 لا تغيّر شيئًا.",
+     "Printarr1 تطبع من B[9] إلى B[0] لأن المطلوب معكوس. المجموع على القطرين 9 خلايا فالمركز يزيد عداده مرة واحدة.",
+     "Total تجمع الجذر والقوى في double ثم تعيد int؛ عند N=5 يكون الناتج 28981.098... وتُطبع 28981.",
+     "Countelements تطبع تحت القطر خمس قيم في السطر، وswitch على v%2 يعدّ الزوجي في الحالة 0 والباقي (بما فيه السالب الفردي) في default."
+    ],
+    "traps": [
+     "إضافة B[A[i][j]] لكل الخلايا دون حصرها بالأقطار أو دون حماية الفهرس.",
+     "إسقاط المركز مرتين في عدّ B.",
+     "استعمال if داخل Printarr1 رغم منع السؤال.",
+     "حاصل ضرب فارغ يساوي 0 بدل 1 إذا بدأ product=0.",
+     "احتساب (x+2)^5 مرة واحدة خارج المجموع؛ نموذج الامتحان Total=28981 يثبت أنها داخل المجموع.",
+     "المتسلسلة تبدأ من x=1 لا 0.",
+     "عدّ السالب الفردي حتى في default؛ switch على v%2 يعطي −1 للسالب الفردي فلا يطابق case 1."
+    ],
+    "stdout": "Array A:\n    1   -2   -2   -2    7\n   -1    4   -1    0   -1\n   -1    0    9    6   14\n   -1    4    7    8   79\n    8    2   14   62    2\nProduct=-34839\n1 2 1 0 0 2 0 1 1 1 \nEnter N: Total=28981\n-1 -1 0 -1 4 \n7 8 2 14 62 \nEven=6\nOdd=4\n"
+   },
+   "p2": {
+    "title": "Final practice A: 4×4 وأربع خصائص",
+    "context": "اكتب برنامجًا كاملًا: املأ A[4][4] بحيث تكون الأقطار عشوائية 0..9 بـsrand(2) وبقية الخلايا i*j+1. اطبع A جدوليًا. اكتب ProductOdd يعيد حاصل ضرب العناصر الفردية غير الصفرية. اكتب عدّاد الأرقام على القطرين في B[10] ثم اطبعه معكوسًا. اكتب Total(N) = Σ من x=1 إلى N لـ(sqrt(x+3)/x + (x+1)^4) وأعد int. اطبع عناصر A تحت القطر الرئيسي ثلاثة في كل سطر ثم عدّ زوجيها وفرديها بـswitch. المدخل N=4.",
+    "inputs": [
+     "N=4؛ والتعبئة بـsrand(2)."
+    ],
+    "outputs": [
+     "جدول A ثم Product ثم B معكوسًا ثم Total ثم تحت القطر وEven/Odd."
+    ],
+    "constraints": [
+     "قطرا 4×4 بلا تكرار فهارس",
+     "B[10] بلا if/switch",
+     "ProductOdd يتجاهل 0",
+     "Total تجمع في double وتعيد int",
+     "3 قيم في كل سطر تحت القطر"
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<cstdlib>",
+     "<iomanip>"
+    ],
+    "stdin": "4",
+    "code": "#include <iostream>\n#include <cmath>\n#include <cstdlib>\n#include <iomanip>\nusing namespace std;\nvoid fillA(int A[4][4]){for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(i==j||i+j==3)A[i][j]=rand()%10;else A[i][j]=i*j+1;}\nvoid printA(int A[4][4]){for(int i=0;i<4;i++){for(int j=0;j<4;j++)cout<<setw(4)<<A[i][j];cout<<endl;}}\nlong long productOdd(int A[4][4]){long long p=1;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(A[i][j]!=0&&A[i][j]%2!=0)p*=A[i][j];return p;}\nvoid printDigits(int A[4][4],int B[10]){for(int k=0;k<10;k++)B[k]=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++){int onDiag=(i==j)||(i+j==3);B[onDiag?A[i][j]:0]+=onDiag;}for(int k=9;k>=0;k--)cout<<B[k]<<\" \";cout<<endl;}\nint total(int N){double s=0;for(int x=1;x<=N;x++)s+=sqrt(x+3.0)/x+pow(x+1.0,4);return (int)s;}\nvoid countBelow(int A[4][4]){int even=0,odd=0,k=0;for(int i=0;i<4;i++)for(int j=0;j<4;j++)if(i>j){int v=A[i][j];cout<<v<<\" \";k++;if(k%3==0)cout<<endl;switch(v%2){case 0:even++;break;default:odd++;break;}}if(k%3!=0)cout<<endl;cout<<\"Even=\"<<even<<endl<<\"Odd=\"<<odd<<endl;}\nint main(){srand(2);int A[4][4];fillA(A);printA(A);cout<<\"Product=\"<<productOdd(A)<<endl;int B[10];printDigits(A,B);int N;cin>>N;cout<<\"Total=\"<<total(N)<<endl;countBelow(A);return 0;}",
+    "hints": [
+     "في 4×4 القطر الثانوي j=3−i، والمركز غير موجود فعدّ الخلايا الثمانية كلها في B.",
+     "ProductOdd يضرب فقط فرديًا غير صفري.",
+     "Total: اجمع الجذر والقوة الرابعة معًا ثم حوّل المجموع إلى int.",
+     "تحت القطر i>j: 3+2+1=6 خلايا."
+    ],
+    "stdout": "   5   1   1   6\n   1   8   5   4\n   1   4   0   7\n   0   4   7   1\nProduct=1225\n0 1 0 1 2 1 0 0 1 2 \nTotal=982\n1 1 4 \n0 4 7 \nEven=3\nOdd=3\n"
+   },
+   "p3": {
+    "title": "Final practice B: 5×5 حتمية 1..25",
+    "context": "املأ A[5][5] بـA[i][j]=i*5+j+1. اطبع A جدوليًا. اكتب دالة تجمع العناصر الفردية غير الصفرية في B[26] كعدّادات للقيم 0..25 على القطرين (بلا if/switch) واطبع B معكوسة. اكتب دالة Total(N) = Σ من x=1 إلى N لـ(sqrt(x+6)/(x+1) + (x+3)^3) تعيد int. اطبع عناصر A فوق القطر الثانوي أربعة في كل سطر ثم عدّ زوجيها وفرديها بـswitch. المدخل N=3.",
+    "inputs": [
+     "N=3؛ A حتمية 1..25."
+    ],
+    "outputs": [
+     "جدول 1..25، ثم B معكوسًا، ثم Total، ثم 10 قيم فوق القطر الثانوي (i+j<4) مقسّمة 4+4+2 مع Even/Odd."
+    ],
+    "constraints": [
+     "B[26] للقيم 0..25",
+     "onDiag للقطرين",
+     "Total تعيد int",
+     "فوق القطر الثانوي i+j<4",
+     "4 قيم في السطر ثم سطر جديد عند الحاجة"
+    ],
+    "libs": [
+     "<iostream>",
+     "<cmath>",
+     "<iomanip>"
+    ],
+    "stdin": "3",
+    "code": "#include <iostream>\n#include <cmath>\n#include <iomanip>\nusing namespace std;\nvoid fillA(int A[5][5]){for(int i=0;i<5;i++)for(int j=0;j<5;j++)A[i][j]=i*5+j+1;}\nvoid printA(int A[5][5]){for(int i=0;i<5;i++){for(int j=0;j<5;j++)cout<<setw(4)<<A[i][j];cout<<endl;}}\nvoid printDigits(int A[5][5],int B[26]){for(int k=0;k<26;k++)B[k]=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++){int onDiag=(i==j)||(i+j==4);B[onDiag?A[i][j]:0]+=onDiag;}for(int k=25;k>=0;k--)cout<<B[k]<<\" \";cout<<endl;}\nint total(int N){double s=0;for(int x=1;x<=N;x++)s+=sqrt(x+6.0)/(x+1)+pow(x+3.0,3);return (int)s;}\nvoid countAboveSecondary(int A[5][5]){int even=0,odd=0,k=0;for(int i=0;i<5;i++)for(int j=0;j<5;j++)if(i+j<4){int v=A[i][j];cout<<v<<\" \";k++;if(k%4==0)cout<<endl;switch(v%2){case 0:even++;break;default:odd++;break;}}if(k%4!=0)cout<<endl;cout<<\"Even=\"<<even<<endl<<\"Odd=\"<<odd<<endl;}\nint main(){int A[5][5];fillA(A);printA(A);int B[26];printDigits(A,B);int N;cin>>N;cout<<\"Total=\"<<total(N)<<endl;countAboveSecondary(A);return 0;}",
+    "stdout": "   1   2   3   4   5\n   6   7   8   9  10\n  11  12  13  14  15\n  16  17  18  19  20\n  21  22  23  24  25\n1 0 0 0 1 0 1 0 1 0 0 0 1 0 0 0 1 0 1 0 1 0 0 0 1 0 \nTotal=408\n1 2 3 4 \n6 7 8 11 \n12 16 \nEven=6\nOdd=4\n"
+   }
   }
  ],
  "papers": [
