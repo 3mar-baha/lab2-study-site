@@ -314,7 +314,7 @@ int main() {
 },
 {
   id: "calculator", num: "٠٥", title: "الآلة الحاسبة بـ do-while", lab: "لاب 5–6 — الحلقات", difficulty: "متوسط",
-  summary: "قائمة آلة حاسبة: تحقق من العامل وre-ask عند القسمة على صفر، ثم تكرار بـ do-while.",
+  summary: "قائمة آلة حاسبة: تحقق من العامل وأعد طلبه عند القسمة على صفر، ثم كرر بـdo-while.",
   p1: {
     title: "آلة حاسبة بأربع عمليات وتكرار", source: "Quiz 6 - Do while.txt — Calculator Quiz",
     original: "Calculator Quiz\n1. Ask the user to enter two numbers, A and B. Then ask the user to enter an operator (+, -, *, /).\n - If the user chooses '/', make sure that B is not equal to 0.\n - If the user enters an invalid operator, keep asking until they enter a correct one.\n2. Display the result in the following format: A operator B = result\n3. After showing the result, ask the user if they want to perform another calculation using 'Y'/'N' or 'y'/'n' using do while loop.\n - If the user enters any other character, keep asking them again until they enter a valid character.",
@@ -586,6 +586,7 @@ export const papers = [
 import { arrayIdeas } from './content-arrays.mjs';
 import { functionIdeas } from './content-functions.mjs';
 export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas).concat(lab13cIdeas).concat(lab13dIdeas).concat(lab13eIdeas).concat(lab13fIdeas).concat(lab13gIdeas).concat(lab13hIdeas).concat(lab13iIdeas).concat(lab1Ideas).concat(exam3Ideas).concat(exam3bIdeas).concat(exam3cIdeas).concat(final1Ideas).concat(final1bIdeas).concat(final1cIdeas).concat(final1dIdeas).concat(exam2Ideas).concat(exam2bIdeas).concat(exam2cIdeas).concat(exam2dIdeas).concat(quiz8Ideas).concat(testbankIdeas).concat(quiz1Ideas).concat(quiz3Ideas).concat(quiz5Ideas).concat(paper12Ideas).concat(testbank2Ideas).concat(testbank3Ideas).concat(testbank4Ideas).concat(testbank5Ideas).concat(testbank6Ideas).concat(testbank7Ideas);
+
 
 
 

@@ -65,12 +65,12 @@
 | ٥٩ | Quiz 3: فاتورة الكهرباء بشرائح المنزل والمتجر (`quiz3-electricity-bill`) | Quiz 3.pdf — Electricity Company Billing System | Quiz 3.pdf — الاختيار المتداخل | فاتورة كهرباء الأردن: منزل أو متجر | شحن الهاتف: عادي أم سريع | تصنيف الوزن: خفيف أم ثقيل | متوسط |
 | ٦٠ | Quiz 5: مجموع كسري بتحقق موجب ثم switch (`quiz5-series-switch`) | Quiz 5 -for loop.pdf — السؤال الكامل مع الحل | Quiz 5 -for loop.pdf — الحلقات والاختيار | مجموع B وفروع N الفردي والزوجي | SeriesSum: تحقق موجب ومجموع ثم switch | Multiples average parity | متوسط |
 | ٦١ | 12.pdf: قائمة R وتعديل N والإحصاء والنمط التنازلي (`paper12-menu-r`) | 12.pdf — السؤال الكامل مع الحل المرفق | 12.pdf — القرارات والحلقات | قائمة R بأربع حالات ونمط Rows | قائمة K: تحية وتعديل وإحصاء ومثلث نجوم | قائمة S مع النمط التنازلي | صعب |
-| ٦٢ | Testbank ص15–18: خمس دوال وقائمة switch (`testbank-p15-functions`) | Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15) | Testbank.pdf — ص15–18 (Lab9 دوال + اختيار) | خمس دوال عائمة وقائمة or -1 | Sum, Even, Max, AvgOdd: قائمة بدالة read | Product, Multiples, Max, AvgOdd: قائمة أخرى | صعب |
+| ٦٢ | Testbank ص15–18: خمس دوال وقائمة switch (`testbank-p15-functions`) | Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15) | Testbank.pdf — ص15–18 (Lab9 دوال + اختيار) | خمس دوال عائمة وقائمة −1 | Sum, Even, Max, AvgOdd: قائمة بدالة read | Product, Multiples, Max, AvgOdd: قائمة أخرى | صعب |
 | ٦٣ | Testbank ص10: أقطار 5×5 في Y[9] بست دوال (`testbank-p10-diagonals`) | Testbank.pdf — صفحة 10 (صورة عرض مصوّرة) | Testbank.pdf — ص10 (Lab12 مصفوفات ثنائية + دوال) | أقطار X في Y ومتوسط الزوجي وعدّ ما تحت القطر | فوق القطر في Z[6]: مصفوفة 4×4 | X حتمية 1..25: أقطار ومتوسط مضاعفات 3 | صعب |
-| ٦٤ | Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum (`testbank-p6-midterm`) | Testbank.pdf — صفحة 6 (صورة ورقة امتحان) | Testbank.pdf — ص6 (منتصف الفصل، قرارات وحلقات) | MIDEXAM: أربع حالات لـr | MIDEXAM variant: count/min/sum ومثلث نجوم | MIDEXAM variant: parity وsum حتى −1 | صعب |
-| ٦٥ | Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية (`testbank-p7-mid`) | Testbank.pdf — صفحة 7 (صورة ورقة امتحان) | Testbank.pdf — ص7 (منتصف الفصل: قرارات، تكرار، أنماط) | MIDEXAM ص7: f(x) ثم المتسلسلة ثم أصغر سالب ثم الساعة الرملية | Practice A: قطع ومتسلسلة فردية وساعة 6×6 | Practice B: قطع ومضاعفات 4 وساعة 8×8 | صعب |
-| ٦٦ | Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5 (`testbank-p12-final`) | Testbank.pdf — صفحتا 12 و13 (صور ورقة الامتحان) | Testbank.pdf — ص12–13 (نهائي 2022/2023، Lab12 وLab9) | Final Form 1: سبع فقرات كاملة مع main | Final practice A: 4×4 وأربع خصائص | Final practice B: 5×5 حتمية 1..25 | صعب جدًا |
-| ٦٧ | Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها (`testbank-p14-final`) | Testbank.pdf — صفحة 14 (صورة ورقة الامتحان مع Sample Output) | Testbank.pdf — ص14 (نهائي 2022/2023 نموذج 2) | Final Form 2: Input/Show/Sum/Printsign/Product/Printcount/main | Final practice A: حدود 4×4 وY[6] | Final practice B: حدود 5×5 وY[10] | صعب جدًا |
+| ٦٤ | Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum (`testbank-p6-midterm`) | Testbank.pdf — صفحة 6 (صورة ورقة امتحان) | Testbank.pdf — ص6 (منتصف الفصل، قرارات وحلقات) | MIDEXAM: أربع حالات لـr | تدريب MIDEXAM: count/min/sum ومثلث نجوم | تدريب MIDEXAM: الزوجية والمجموع حتى −1 | صعب |
+| ٦٥ | Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية (`testbank-p7-mid`) | Testbank.pdf — صفحة 7 (صورة ورقة امتحان) | Testbank.pdf — ص7 (منتصف الفصل: قرارات، تكرار، أنماط) | MIDEXAM ص7: f(x) ثم المتسلسلة ثم أصغر سالب ثم الساعة الرملية | تدريب A: قطع ومتسلسلة فردية وساعة 6×6 | تدريب B: قطع ومضاعفات 4 وساعة 8×8 | صعب |
+| ٦٦ | Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5 (`testbank-p12-final`) | Testbank.pdf — صفحتا 12 و13 (صور ورقة الامتحان) | Testbank.pdf — ص12–13 (نهائي 2022/2023، Lab12 وLab9) | Final Form 1: سبع فقرات كاملة مع main | تدريب نهائي A: 4×4 وأربع خصائص | تدريب نهائي B: 5×5 حتمية 1..25 | صعب جدًا |
+| ٦٧ | Testbank ص14 النهائي Form 2: مصفوفة double 6×6 وحدودها (`testbank-p14-final`) | Testbank.pdf — صفحة 14 (صورة ورقة الامتحان مع Sample Output) | Testbank.pdf — ص14 (نهائي 2022/2023 نموذج 2) | Final Form 2: Input/Show/Sum/Printsign/Product/Printcount/main | تدريب نهائي A: حدود 4×4 وY[6] | تدريب نهائي B: حدود 5×5 وY[10] | صعب جدًا |
 
 عدد الصفوف: 67.
 
@@ -93,5 +93,5 @@
 
 ## ما لم يوضع بعد
 
-- Testbank.pdf: الصفحات 4 و6–8 و10–18 لم تُحوّل كبرامج متكاملة؛ بعض نصوصها المصوّرة غير مقروءة بما يكفي للنقل الحرفي، وتفصيل كل صفحة في TESTBANK-MAP.md.
+- Testbank.pdf: الصفحات 4 و8 و11 لم تُحوّل كبرنامج كامل؛ الشكل في 4 غير واضح تحت العلامة المائية، وصورة العرض في 8 ضبابية، وفروع 11 متعددة مع رسم صغير وصياغة ملتبسة. الصفحات 2 و3 و5 مغطاة فكريًا بثلاثيات قائمة، والتفاصيل في TESTBANK-MAP.md.
 - فاينل 1 Q1 (إنشاء المشروع) مغطى مفهوميًا بـLab1 وليس له صف منفصل.

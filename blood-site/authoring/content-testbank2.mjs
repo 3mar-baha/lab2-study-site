@@ -3,7 +3,7 @@ export const testbank2Ideas = [
  id: "testbank-p15-functions", num: "٦٢", title: "Testbank ص15–18: خمس دوال وقائمة switch", lab: "Testbank.pdf — ص15–18 (Lab9 دوال + اختيار)", difficulty: "صعب",
  summary: "خمس دوال على أعداد عشرية: read لثلاثة أعداد، avg لمتوسطها، print للأعداد الفردية بين حدين، min للأصغر، avgEven لمتوسط الزوجية؛ ثم قائمة while/switch للاختيار بينها.",
  p1: {
-  title: "خمس دوال عائمة وقائمة or -1", source: "Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15)",
+  title: "خمس دوال عائمة وقائمة −1", source: "Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15)",
   original: "Define five functions:\n1. Function read to read three float numbers.\n2. Function avg to calculate and return the average of three float numbers.\n3. Function print to print all odd numbers between two float numbers.\n4. Function min to find and return the minimum number of two float numbers.\n5. Function avgEven to calculate and return the average of even numbers between two float numbers.\nIn main: define three floats x,y,z; call read for them; define an integer a with initial value one; using while loop while a != -1: read new value of a; using switch test a: case 1 call avg(x,y,z) and print; case 2 call print(x,z); case 3 call min(x,y) and print; case 4 call avgEven(x,z) and print.",
   inputs: ["x=2، y=4، z=7 ثم اختيارات القائمة 1 و2 و3 و4 ثم −1."],
   outputs: ["Avg = 4.33333؛ Odd numbers: 3 5 7؛ Minimum = 2؛ Average even = 4؛ ثم تتوقف الحلقة عند −1."],
@@ -100,3 +100,4 @@ int main(){float x,z;read2(x,z);int a=1;while(a!=-1){cin>>a;switch(a){case 1:cou
  },
 },
 ];
+

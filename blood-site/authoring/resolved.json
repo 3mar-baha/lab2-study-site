@@ -357,7 +357,7 @@
    "title": "الآلة الحاسبة بـ do-while",
    "lab": "لاب 5–6 — الحلقات",
    "difficulty": "متوسط",
-   "summary": "قائمة آلة حاسبة: تحقق من العامل وre-ask عند القسمة على صفر، ثم تكرار بـ do-while.",
+   "summary": "قائمة آلة حاسبة: تحقق من العامل وأعد طلبه عند القسمة على صفر، ثم كرر بـdo-while.",
    "p1": {
     "title": "آلة حاسبة بأربع عمليات وتكرار",
     "source": "Quiz 6 - Do while.txt — Calculator Quiz",
@@ -4486,7 +4486,7 @@
    },
    "p2": {
     "title": "PrintWords: طباعة كلمات منفصلة",
-    "context": "اكتب دالة PrintWords(char A[2][2][5])؟ لا: لديك char W[4][6] = code, math, lab, pass. اطبع كل كلمة في سطر مستعملًا حلقة على الصفوف فقط.",
+    "context": "لديك مصفوفة char W[4][6] تحمل الكلمات code وmath وlab وpass. اطبع كل كلمة في سطر مستقل بحلقة على الصفوف فقط.",
     "inputs": [],
     "outputs": [
      "code ثم math ثم lab ثم pass."
@@ -4808,7 +4808,7 @@
     "constraints": [
      "fill: rand()%51−5",
      "printA: 5 عناصر لكل سطر",
-     "modifyA: الفردي يصبح next even = x+1",
+     "modifyA: الفردي يصبح الزوجي التالي = x+1",
      "min: فقط >0",
      "aver: فقط <0 قسمة double"
     ],
@@ -5245,7 +5245,7 @@
    "difficulty": "صعب",
    "summary": "خمس دوال على أعداد عشرية: read لثلاثة أعداد، avg لمتوسطها، print للأعداد الفردية بين حدين، min للأصغر، avgEven لمتوسط الزوجية؛ ثم قائمة while/switch للاختيار بينها.",
    "p1": {
-    "title": "خمس دوال عائمة وقائمة or -1",
+    "title": "خمس دوال عائمة وقائمة −1",
     "source": "Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15)",
     "original": "Define five functions:\n1. Function read to read three float numbers.\n2. Function avg to calculate and return the average of three float numbers.\n3. Function print to print all odd numbers between two float numbers.\n4. Function min to find and return the minimum number of two float numbers.\n5. Function avgEven to calculate and return the average of even numbers between two float numbers.\nIn main: define three floats x,y,z; call read for them; define an integer a with initial value one; using while loop while a != -1: read new value of a; using switch test a: case 1 call avg(x,y,z) and print; case 2 call print(x,z); case 3 call min(x,y) and print; case 4 call avgEven(x,z) and print.",
     "inputs": [
@@ -5471,7 +5471,7 @@
     "stdout": "Enter r: Enter positive integers (-1 to stop): Count = 4\nMaximum = 12\nSum = 32\n"
    },
    "p2": {
-    "title": "MIDEXAM variant: count/min/sum ومثلث نجوم",
+    "title": "تدريب MIDEXAM: count/min/sum ومثلث نجوم",
     "context": "اقرأ r. إذا 0 اطبع Welcome. إذا 1 اقرأ n: إن كان زوجيًا اطبع n−4 وإلا اطبع n+6. إذا 2 اقرأ أعدادًا موجبة حتى −1 ثم اطبع عددها وأصغرها ومجموعها. إذا 4 اقرأ rows واطبع مثلث نجوم صاعدًا (الصف i فيه i نجوم). وإلا اطبع Invalid.",
     "inputs": [
      "r=2 ثم 6 3 10 −1."
@@ -5498,7 +5498,7 @@
     "stdout": "Count = 3\nMinimum = 3\nSum = 19\n"
    },
    "p3": {
-    "title": "MIDEXAM variant: parity وsum حتى −1",
+    "title": "تدريب MIDEXAM: الزوجية والمجموع حتى −1",
     "context": "اقرأ c. إذا 0 اطبع اسمك. إذا 1 اقرأ n: الزوجي اطبع n+4 والفردي n−3. إذا 2 اقرأ أعدادًا موجبة حتى −1 ثم اطبع عددها وأكبرها ومجموعها. إذا 5 اقرأ rows واطبع الصف i بالأعداد من i إلى 1. اختبرها بـc=2 والمدخلات 5 5 8 2 −1.",
     "inputs": [
      "c=2 ثم 5 5 8 2 −1."
@@ -5565,7 +5565,7 @@
     "stdout": "f = 1.77778\nSum = 9.25\nEnter numbers (positive ends): Minimum negative = -9\n**********\n *      * \n  *    *  \n   *  *   \n    **    \n    **    \n   *  *   \n  *    *  \n *      * \n**********\n"
    },
    "p2": {
-    "title": "Practice A: قطع ومتسلسلة فردية وساعة 6×6",
+    "title": "تدريب A: قطع ومتسلسلة فردية وساعة 6×6",
     "context": "اقرأ x ثم احسب f=(x−1)²/(x+2) إذا x>1، و2x+1 إذا x=1، وx² إذا x<1 (بدون دوال رياضية). اقرأ n ثم اجمع بـwhile الحدود (i²+1)/(2i) للأعداد الفردية i فقط. اقرأ أعدادًا بـdo-while حتى أول موجب واطبع أصغر سالب. أخيرًا اطبع إطار ساعة رملية 6×6 بالنجوم (صف كامل أعلى وآخر، ونجمتان تتقاربان حتى ** في الوسط). اختبرها بـx=3 وn=7 والأعداد −3 −8 −1 4.",
     "inputs": [
      "3، 7، ثم −3 −8 −1 4."
@@ -5593,7 +5593,7 @@
     "stdout": "f = 0.8\nSum = 8.8381\nMinimum negative = -8\n******\n *  * \n  **  \n  **  \n *  * \n******\n"
    },
    "p3": {
-    "title": "Practice B: قطع ومضاعفات 4 وساعة 8×8",
+    "title": "تدريب B: قطع ومضاعفات 4 وساعة 8×8",
     "context": "اقرأ x واحسب f=(x+2)²/(x+1) إذا x>0، و2x+3 إذا x=0، وx² إذا x<0. اقرأ n واجمع بـwhile الحدود (i²+2)/(4i) للمضاعفات 4 فقط. اقرأ أعدادًا بـdo-while حتى أول موجب واطبع أصغر سالب. أخيرًا اطبع إطار ساعة رملية 8×8. اختبرها بـx=3 وn=12 والأعداد −5 −2 −7 1.",
     "inputs": [
      "3، 12، ثم −5 −2 −7 1."
@@ -5668,7 +5668,7 @@
     "stdout": "Array A:\n    1   -2   -2   -2    7\n   -1    4   -1    0   -1\n   -1    0    9    6   14\n   -1    4    7    8   79\n    8    2   14   62    2\nProduct=-34839\n1 2 1 0 0 2 0 1 1 1 \nEnter N: Total=28981\n-1 -1 0 -1 4 \n7 8 2 14 62 \nEven=6\nOdd=4\n"
    },
    "p2": {
-    "title": "Final practice A: 4×4 وأربع خصائص",
+    "title": "تدريب نهائي A: 4×4 وأربع خصائص",
     "context": "اكتب برنامجًا كاملًا: املأ A[4][4] بحيث تكون الأقطار عشوائية 0..9 بـsrand(2) وبقية الخلايا i*j+1. اطبع A جدوليًا. اكتب ProductOdd يعيد حاصل ضرب العناصر الفردية غير الصفرية. اكتب عدّاد الأرقام على القطرين في B[10] ثم اطبعه معكوسًا. اكتب Total(N) = Σ من x=1 إلى N لـ(sqrt(x+3)/x + (x+1)^4) وأعد int. اطبع عناصر A تحت القطر الرئيسي ثلاثة في كل سطر ثم عدّ زوجيها وفرديها بـswitch. المدخل N=4.",
     "inputs": [
      "N=4؛ والتعبئة بـsrand(2)."
@@ -5700,7 +5700,7 @@
     "stdout": "   5   1   1   6\n   1   8   5   4\n   1   4   0   7\n   0   4   7   1\nProduct=1225\n0 1 0 1 2 1 0 0 1 2 \nTotal=982\n1 1 4 \n0 4 7 \nEven=3\nOdd=3\n"
    },
    "p3": {
-    "title": "Final practice B: 5×5 حتمية 1..25",
+    "title": "تدريب نهائي B: 5×5 حتمية 1..25",
     "context": "املأ A[5][5] بـA[i][j]=i*5+j+1. اطبع A جدوليًا. اكتب دالة تجمع العناصر الفردية غير الصفرية في B[26] كعدّادات للقيم 0..25 على القطرين (بلا if/switch) واطبع B معكوسة. اكتب دالة Total(N) = Σ من x=1 إلى N لـ(sqrt(x+6)/(x+1) + (x+3)^3) تعيد int. اطبع عناصر A فوق القطر الثانوي أربعة في كل سطر ثم عدّ زوجيها وفرديها بـswitch. المدخل N=3.",
     "inputs": [
      "N=3؛ A حتمية 1..25."
@@ -5740,7 +5740,7 @@
      "N=5 لحاصل الضرب العشوائي؛ srand(1) لتكرار الناتج."
     ],
     "outputs": [
-     "X بالصفوف الستة المطابقة لنموذج الامتحان؛ sum=458.345؛ Y: خمسة N ثم P P P Z P ثم خمسة P؛ مع srand(1) يظهر Product ثابت؛ P=9 N=5 Z=1."
+     "X يطابق نموذج الامتحان (صفّه الأول −3.5 −3 −2.5 −2 −1.5 −1)؛ sum=458.345؛ Y: N N N N N / P P P Z P / P P P P P؛ Product=185861 ببذرة srand(1) (النموذج المطبوع يظهر 189 ببذرة مختلفة)؛ P=9 N=5 Z=1."
     ],
     "constraints": [
      "الحدود i==0||i==5||j==0||j==5 وتُملأ بترتيب الصفوف.",
@@ -5780,13 +5780,13 @@
     "stdout": "      -3.5        -3      -2.5        -2      -1.5        -1\n      -0.5   5.41421   9.86603   16.6667    25.559         0\n       0.5   9.86603      16.5   25.3727   36.3062         1\n       1.5   16.6667   25.3727   36.2722   49.2205         2\n       2.5    25.559   36.3062   49.2205   64.1768         3\n       3.5         4       4.5         5       5.5         6\nsum=458.345\nN N N N N \nP P P Z P \nP P P P P \nEnter n as integer: Product=185861\nP=9\nN=5\nZ=1\n"
    },
    "p2": {
-    "title": "Final practice A: حدود 4×4 وY[6]",
+    "title": "تدريب نهائي A: حدود 4×4 وY[6]",
     "context": "اكتب برنامجًا كاملًا: املأ A[4][4] مزدوجة؛ حدودها بالمرور الصفي تبدأ −2.0 بخطوة 0.5، وداخلها sqrt(i+j)/(i*j)+(i+j). اطبعها جدوليًا. اجمع العناصر التي ليس لها جزء صحيح. املأ Y[6] من العناصر فوق القطر: P للموجب وN للسالب وZ للصفر، واطبع ثلاثة أحرف في كل سطر. عرّف ProductK(N) يعيد حاصل ضرب N عددًا عشوائيًا فرديًا بين −19 و−5 (srand(4))، ثم اقرأ N=4 واطبع Product وعدّ P/N/Z بـswitch.",
     "inputs": [
      "N=4؛ srand(4)."
     ],
     "outputs": [
-     "جدول 4×4، مجموع الكسور، ستة أحرف، ثم Product وP/N/Z."
+     "sum=21.6463؛ Y: N N N / P P P؛ Product=-13 ببذرة srand(4)؛ P=3 N=3 Z=0."
     ],
     "constraints": [
      "حدود 4×4 تُملأ بالمرور الصفي",
@@ -5811,13 +5811,13 @@
     "stdout": "        -2      -1.5        -1      -0.5\n         0   3.41421   3.86603       0.5\n         1   3.86603       4.5       1.5\n         2       2.5         3       3.5\nsum=21.6463\nN N N \nP P P \nProduct=-13\nP=3\nN=3\nZ=0\n"
    },
    "p3": {
-    "title": "Final practice B: حدود 5×5 وY[10]",
+    "title": "تدريب نهائي B: حدود 5×5 وY[10]",
     "context": "املأ A[5][5] مزدوجة؛ حدودها تبدأ −1.5 بخطوة 0.5 بالمرور الصفي، وداخلها sqrt(i+j+1)/(i+j)+(i+j)^2. اطبعها جدوليًا واجمع غير الصحيحة. املأ Y[10] بإشارات العناصر فوق القطر (P/N/Z) واطبع خمسة أحرف في السطر. عرّف ProductM(N) لحاصل ضرب فردي N عددًا عشوائيًا بين −29 و−7 (srand(7))؛ اقرأ N=5 ثم اطبع Product وعدّ P/N/Z بـswitch.",
     "inputs": [
      "N=5؛ srand(7)."
     ],
     "outputs": [
-     "جدول 5×5، مجموع الكسور، عشرة أحرف في سطرين، ثم Product وP/N/Z."
+     "sum=177.297؛ Y: N N Z P P / P P P P P؛ Product=459 ببذرة srand(7)؛ P=7 N=2 Z=1."
     ],
     "constraints": [
      "حدود 5×5 بالمرور الصفي",

@@ -57,7 +57,7 @@ int main(){char A[8][8];Fill(A);Print(A);return 0;}`,
   traps: ["نسيان endl.", "طباعة الأعمدة قبل الصفوف (j خارجًا) فيظهر ترانسبوز القالب.", "استعمال 7 بدل 8 في حدود الحلقات."],
  },
  p2: {
-  title: "PrintWords: طباعة كلمات منفصلة", context: "اكتب دالة PrintWords(char A[2][2][5])؟ لا: لديك char W[4][6] = code, math, lab, pass. اطبع كل كلمة في سطر مستعملًا حلقة على الصفوف فقط.", inputs: [], outputs: ["code ثم math ثم lab ثم pass."], constraints: ["char[4][6]", "cout<<W[i] يطبع حتى النهاية الصفرية", "endl بعد كل كلمة"], libs: ["<iostream>"], stdin: "",
+  title: "PrintWords: طباعة كلمات منفصلة", context: "لديك مصفوفة char W[4][6] تحمل الكلمات code وmath وlab وpass. اطبع كل كلمة في سطر مستقل بحلقة على الصفوف فقط.", inputs: [], outputs: ["code ثم math ثم lab ثم pass."], constraints: ["char[4][6]", "cout<<W[i] يطبع حتى النهاية الصفرية", "endl بعد كل كلمة"], libs: ["<iostream>"], stdin: "",
   code: `#include <iostream>
 using namespace std;
 int main(){const char W[4][6]={"code","math","lab","pass"};for(int i=0;i<4;i++)cout<<W[i]<<endl;return 0;}`,
@@ -71,4 +71,5 @@ int main(){int A[4][4];for(int i=0;i<4;i++)for(int j=0;j<4;j++)A[i][j]=i*4+j+1;f
  },
 },
 ];
+
 

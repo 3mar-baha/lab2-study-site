@@ -6,7 +6,7 @@ export const testbankIdeas = [
   title: "حزمة Testbank ص9: ثماني دوال", source: "Testbank.pdf — صفحة 9 (نص مصوّر)",
   original: "Write a C program as follows:\n• Define 1d array A of 25 integer elements.\n• Define 1d array B of 6 character elements.\n• Write fill function that receives array A and fill array with random numbers between -5 and 45.\n• Write the read function that receives array B and from the main and insert the element of the array by the user.\n• Write printA function that receives array A and print Array(each 5 elements on one line)\n• Write printB function that receives array B and print Array in reverse order on one line.\n• Write modifyB function that receives array B from main and replaces A with Z.\n• Write modifyA function that receives array A from main and convert odd elements with even.\n• Write min function that receives array A from main and return the minimum element of positive elements.\n• Write aver function that receives array A from main and return the average of negative elements.",
   inputs: ["B من المستخدم: A Z B A C A (ستة أحرف).", "A عشوائية −5..45 ببذرة srand(1) للعرض."], outputs: ["A في خمسة أسطر (5 لكل سطر)، ثم B معكوسة، ثم B بعد الاستبدال، ثم A بعد تعديل الفردي، ثم أصغر موجب ومتوسط السالب."],
-  constraints: ["fill: rand()%51−5", "printA: 5 عناصر لكل سطر", "modifyA: الفردي يصبح next even = x+1", "min: فقط >0", "aver: فقط <0 قسمة double"], libs: ["<iostream>", "<cstdlib>"], stdin: "AZBACA",
+  constraints: ["fill: rand()%51−5", "printA: 5 عناصر لكل سطر", "modifyA: الفردي يصبح الزوجي التالي = x+1", "min: فقط >0", "aver: فقط <0 قسمة double"], libs: ["<iostream>", "<cstdlib>"], stdin: "AZBACA",
   code: `#include <iostream>
 #include <cstdlib>
 using namespace std;
@@ -47,3 +47,4 @@ int main(){int A[5]={-3,0,7,2,9};cout<<"Min = "<<MinPos(A,5)<<endl;return 0;}`,
  },
 },
 ];
+

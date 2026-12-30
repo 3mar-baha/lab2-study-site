@@ -60,7 +60,7 @@ int main() {
   traps: ["إضافة −1 إلى sum أو عدّها ضمن count.", "نسيان maxNum بقيمة ابتدائية مناسبة لعناصر موجبة أو سالبة.", "المثلث: البدء من 1 إلى rows يعطي شكلًا صاعدًا لا تنازليًا.", "فرع else للقيم غير 0 و1 و2 و5."],
  },
  p2: {
-  title: "MIDEXAM variant: count/min/sum ومثلث نجوم", context: "اقرأ r. إذا 0 اطبع Welcome. إذا 1 اقرأ n: إن كان زوجيًا اطبع n−4 وإلا اطبع n+6. إذا 2 اقرأ أعدادًا موجبة حتى −1 ثم اطبع عددها وأصغرها ومجموعها. إذا 4 اقرأ rows واطبع مثلث نجوم صاعدًا (الصف i فيه i نجوم). وإلا اطبع Invalid.",
+  title: "تدريب MIDEXAM: count/min/sum ومثلث نجوم", context: "اقرأ r. إذا 0 اطبع Welcome. إذا 1 اقرأ n: إن كان زوجيًا اطبع n−4 وإلا اطبع n+6. إذا 2 اقرأ أعدادًا موجبة حتى −1 ثم اطبع عددها وأصغرها ومجموعها. إذا 4 اقرأ rows واطبع مثلث نجوم صاعدًا (الصف i فيه i نجوم). وإلا اطبع Invalid.",
   inputs: ["r=2 ثم 6 3 10 −1."], outputs: ["Count = 3، Minimum = 3، Sum = 19."],
   constraints: ["while(num!=-1)", "min بتهيئة int", "sum وcount", "مثلث صاعد i=1..rows"], libs: ["<iostream>"], stdin: "2\n6 3 10 -1",
   code: `#include <iostream>
@@ -69,7 +69,7 @@ int main(){int r;cin>>r;if(r==0)cout<<"Welcome"<<endl;else if(r==1){int n;cin>>n
   hints: ["r=2: ابدأ بقراءة أول عدد قبل while.", "minNum يبدأ بأكبر int حتى يضبطه أول عدد موجب.", "r=4: الصف i يطبع نجمة متبوعة بمسافة i مرات."],
  },
  p3: {
-  title: "MIDEXAM variant: parity وsum حتى −1", context: "اقرأ c. إذا 0 اطبع اسمك. إذا 1 اقرأ n: الزوجي اطبع n+4 والفردي n−3. إذا 2 اقرأ أعدادًا موجبة حتى −1 ثم اطبع عددها وأكبرها ومجموعها. إذا 5 اقرأ rows واطبع الصف i بالأعداد من i إلى 1. اختبرها بـc=2 والمدخلات 5 5 8 2 −1.",
+  title: "تدريب MIDEXAM: الزوجية والمجموع حتى −1", context: "اقرأ c. إذا 0 اطبع اسمك. إذا 1 اقرأ n: الزوجي اطبع n+4 والفردي n−3. إذا 2 اقرأ أعدادًا موجبة حتى −1 ثم اطبع عددها وأكبرها ومجموعها. إذا 5 اقرأ rows واطبع الصف i بالأعداد من i إلى 1. اختبرها بـc=2 والمدخلات 5 5 8 2 −1.",
   inputs: ["c=2 ثم 5 5 8 2 −1."], outputs: ["Count = 4، Maximum = 8، Sum = 20."],
   constraints: ["if/else if مع else", "while حتى −1", "maxNum وsum لا تشمل −1", "نمط تنازلي j من i إلى 1"], libs: ["<iostream>"], stdin: "2\n5 5 8 2 -1",
   code: `#include <iostream>
@@ -78,3 +78,4 @@ int main(){int c;cin>>c;if(c==0)cout<<"Name"<<endl;else if(c==1){int n;cin>>n;if
  },
 },
 ];
+
