@@ -1,6 +1,6 @@
 {
-  "compiled": 180,
-  "passed": 180,
+  "compiled": 183,
+  "passed": 183,
   "results": [
     {
       "id": "types-sum-p1",
@@ -901,6 +901,21 @@
       "id": "quiz5-series-switch-p3",
       "status": "PASS",
       "stdout": "S = 6\nEven 3\n"
+    },
+    {
+      "id": "paper12-menu-r-p1",
+      "status": "PASS",
+      "stdout": "Enter the value of R: Enter positive numbers (-1 to stop): Count of even numbers: 2\nMaximum number: 12\nMinimum number: 4\n"
+    },
+    {
+      "id": "paper12-menu-r-p2",
+      "status": "PASS",
+      "stdout": "Odd count: 2\nMaximum: 8\nMinimum: 3\n"
+    },
+    {
+      "id": "paper12-menu-r-p3",
+      "status": "PASS",
+      "stdout": "5 4 3 2 1 \n4 3 2 1 \n3 2 1 \n2 1 \n1 \n"
     }
   ]
 }
