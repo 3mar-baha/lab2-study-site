@@ -110,7 +110,7 @@ Minimum negative = -8
 using namespace std;
 int main(){int x;cin&gt;&gt;x;double f;if(x&gt;1)f=(double)(x-1)*(x-1)/(x+2);else if(x==1)f=2*x+1;else f=(double)x*x;cout&lt;&lt;&quot;f = &quot;&lt;&lt;f&lt;&lt;endl;int n;cin&gt;&gt;n;double s=0;int i=1;while(i&lt;=n){if(i%2!=0)s+=(i*i+1)/(2.0*i);i++;}cout&lt;&lt;&quot;Sum = &quot;&lt;&lt;s&lt;&lt;endl;int num,minNeg=0;bool found=false;do{cin&gt;&gt;num;if(num&lt;0){if(!found||num&lt;minNeg)minNeg=num;found=true;}}while(num&lt;=0);if(found)cout&lt;&lt;&quot;Minimum negative = &quot;&lt;&lt;minNeg&lt;&lt;endl;else cout&lt;&lt;&quot;No negative numbers&quot;&lt;&lt;endl;int rows=6,cols=6;for(int r=0;r&lt;rows;r++){int k=r&lt;rows-1-r?r:rows-1-r;if(r==0||r==rows-1){for(int c=0;c&lt;cols;c++)cout&lt;&lt;&quot;*&quot;;}else{for(int c=0;c&lt;cols;c++){if(c==k||c==cols-1-k)cout&lt;&lt;&quot;*&quot;;else cout&lt;&lt;&quot; &quot;;}}cout&lt;&lt;endl;}return 0;}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/testbank-p6-midterm/"><small>الفكرة السابقة</small><span>٦٤ — Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../ideas/testbank-p12-final/"><small>الفكرة التالية</small><span>٦٦ — Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5</span></a></nav></main>
 </div>
-<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+<footer class="foot"><span>أُعيد بناؤه بـ Blood وأداة blood-web ثم حُوّل إلى موقع ثابت.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
 </div>
 
 </body>
