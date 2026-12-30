@@ -5236,6 +5236,102 @@
     "code": "#include <iostream>\nusing namespace std;\nint main(){int S;cin>>S;if(S==0)cout<<\"Student\"<<endl;else if(S==1){int n;cin>>n;if(n%2==0)cout<<n+2<<endl;else cout<<n+3<<endl;}else if(S==2){int num,c=0,mx=-2147483648,mn=2147483647;cin>>num;while(num!=-1){if(num%2==0)c++;if(num>mx)mx=num;if(num<mn)mn=num;cin>>num;}cout<<\"Count of even numbers: \"<<c<<endl;cout<<\"Maximum number: \"<<mx<<endl;cout<<\"Minimum number: \"<<mn<<endl;}else if(S==5){int Rows;cin>>Rows;for(int i=Rows;i>=1;i--){for(int j=i;j>=1;j--)cout<<j<<\" \";cout<<endl;}}else cout<<\"Bad Choice\"<<endl;return 0;}",
     "stdout": "5 4 3 2 1 \n4 3 2 1 \n3 2 1 \n2 1 \n1 \n"
    }
+  },
+  {
+   "id": "testbank-p15-functions",
+   "num": "٦٢",
+   "title": "Testbank ص15–18: خمس دوال وقائمة switch",
+   "lab": "Testbank.pdf — ص15–18 (Lab9 دوال + اختيار)",
+   "difficulty": "صعب",
+   "summary": "خمس دوال على أعداد عشرية: read لثلاثة أعداد، avg لمتوسطها، print للأعداد الفردية بين حدين، min للأصغر، avgEven لمتوسط الزوجية؛ ثم قائمة while/switch للاختيار بينها.",
+   "p1": {
+    "title": "خمس دوال عائمة وقائمة or -1",
+    "source": "Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15)",
+    "original": "Define five functions:\n1. Function read to read three float numbers.\n2. Function avg to calculate and return the average of three float numbers.\n3. Function print to print all odd numbers between two float numbers.\n4. Function min to find and return the minimum number of two float numbers.\n5. Function avgEven to calculate and return the average of even numbers between two float numbers.\nIn main: define three floats x,y,z; call read for them; define an integer a with initial value one; using while loop while a != -1: read new value of a; using switch test a: case 1 call avg(x,y,z) and print; case 2 call print(x,z); case 3 call min(x,y) and print; case 4 call avgEven(x,z) and print.",
+    "inputs": [
+     "x=2، y=4، z=7 ثم اختيارات القائمة 1 و2 و3 و4 ثم −1."
+    ],
+    "outputs": [
+     "Avg = 4.33333؛ Odd numbers: 3 5 7؛ Minimum = 2؛ Average even = 4؛ ثم تتوقف الحلقة عند −1."
+    ],
+    "constraints": [
+     "read تستقبل القيم بالمراجع &.",
+     "avg ترجع float وتقسم على 3.0.",
+     "print تعدّ الفردي بين a وb شاملًا للحدين.",
+     "min تُقارن وتعيد الأصغر.",
+     "avgEven تجمع الزوجي وتحتفظ بعدّاد ثم تقسم.",
+     "while(a!=-1) مع قراءة a قبل كل switch."
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "2 4 7\n1\n2\n3\n4\n-1",
+    "code": "#include <iostream>\nusing namespace std;\nvoid read(float &a, float &b, float &c) {\n    cout << \"Please Enter x,y,z : \";\n    cin >> a >> b >> c;\n}\nfloat avg(float a, float b, float c) {\n    return (a + b + c) / 3;\n}\nvoid print(float a, float b) {\n    cout << \"The ODD numbers Between: \" << a << \" And \" << b << \" is: \" << endl;\n    for (float i = a; i <= b; i++) {\n        if ((int)i % 2 != 0)\n            cout << i << \" \";\n    }\n    cout << endl;\n}\nfloat min(float a, float b) {\n    if (a < b)\n        return a;\n    else\n        return b;\n}\nfloat avgEven(float a, float b) {\n    float count = 0, even = 0, avg;\n    for (float i = a; i <= b; i++) {\n        if ((int)i % 2 == 0) {\n            even += i;\n            ++count;\n        }\n    }\n    avg = even / count;\n    return avg;\n}\nint main() {\n    float x, y, z;\n    read(x, y, z);\n    int a = 1;\n    while (a != -1) {\n        cout << \"Please Enter a The value must between 1-4 or -1 to exit: \";\n        cin >> a;\n        cout << endl;\n        switch (a) {\n        case 1:\n            cout << \"The avg of x,y and z is: \" << avg(x, y, z) << endl;\n            break;\n        case 2:\n            print(x, z);\n            break;\n        case 3:\n            cout << \"The Minimum number is: \" << min(x, y) << endl;\n            break;\n        case 4:\n            cout << \"The avg of even Number is: \" << avgEven(x, z) << endl;\n            break;\n        }\n    }\n    return 0;\n}",
+    "explain": [
+     "read تستعمل المراجع فتُعدّل x وy وz الأصلية.",
+     "avg(2,4,7) = 13/3 = 4.33333.",
+     "print(2,7) تفحص 2..7 وتطبع الفردي فقط: 3 5 7.",
+     "min(2,4) = 2، وavgEven(2,7) تجمع 2+4+6=12 على 3 قيم = 4.",
+     "الشرط while(a!=-1) يوقف التكرار دون حالة case خاصة بـ−1."
+    ],
+    "traps": [
+     "نسيان & في read فلا تتغير القيم الأصلية.",
+     "فصل الأعداد العشرية بالفاصلة بدل النقطة في cin.",
+     "استخدام i%2 على float؛ الكود المرفق يحوّل (int)i أولًا.",
+     "قسمة even/count على عدد صحيح فلا يظهر الكسر؛ اجعل count float.",
+     "متوسط لا يقسم على صفر: الحدان a وb يجب أن يحتويَا عددًا زوجيًا على الأقل في avgEven."
+    ],
+    "stdout": "Please Enter x,y,z : Please Enter a The value must between 1-4 or -1 to exit: \nThe avg of x,y and z is: 4.33333\nPlease Enter a The value must between 1-4 or -1 to exit: \nThe ODD numbers Between: 2 And 7 is: \n3 5 7 \nPlease Enter a The value must between 1-4 or -1 to exit: \nThe Minimum number is: 2\nPlease Enter a The value must between 1-4 or -1 to exit: \nThe avg of even Number is: 4\nPlease Enter a The value must between 1-4 or -1 to exit: \n"
+   },
+   "p2": {
+    "title": "Sum, Even, Max, AvgOdd: قائمة بدالة read",
+    "context": "اكتب read(float&,float&) لقراءة عددين، وSumجمعهما، وPrintEven لطباعة الزوجي بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي بينهما. اقرأ x وz ثم كرر بقائمة while(a!=-1): اقرأ a واعرض عبر switch: 1 المجموع، 2 طباعة الزوجي، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=3 وz=8 والاختيارات 1 2 3 4 ثم −1.",
+    "inputs": [
+     "3 8 ثم 1 و2 و3 و4 و−1."
+    ],
+    "outputs": [
+     "Sum = 11؛ Evens: 4 6 8؛ Max = 8؛ Avg odd = 5."
+    ],
+    "constraints": [
+     "read بالمراجع",
+     "switch داخل while",
+     "زوجي بين x وz شاملًا",
+     "قسمة عشرية"
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "3 8\n1\n2\n3\n4\n-1",
+    "code": "#include <iostream>\nusing namespace std;\nvoid read(float &a, float &b){cin>>a>>b;}\nfloat Sum(float a,float b){return a+b;}\nvoid PrintEven(float a,float b){cout<<\"Evens:\";for(float i=a;i<=b;i++)if((int)i%2==0)cout<<\" \"<<i;cout<<endl;}\nfloat MaxNum(float a,float b){return a>b?a:b;}\nfloat AvgOdd(float a,float b){float s=0,c=0;for(float i=a;i<=b;i++)if((int)i%2!=0){s+=i;c++;}return c==0?0:s/c;}\nint main(){float x,z;read(x,z);int a=1;while(a!=-1){cin>>a;switch(a){case 1:cout<<\"Sum = \"<<Sum(x,z)<<endl;break;case 2:PrintEven(x,z);break;case 3:cout<<\"Max = \"<<MaxNum(x,z)<<endl;break;case 4:cout<<\"Avg odd = \"<<AvgOdd(x,z)<<endl;break;}}return 0;}",
+    "hints": [
+     "read تستدعي cin مرة للعددين.",
+     "في avgOdd اجمع الفردي فقط وعدّه ثم اقسم عليه.",
+     "switch يحتاج break بعد كل حالة، و−1 تترك الحلقة."
+    ],
+    "stdout": "Sum = 11\nEvens: 4 6 8\nMax = 8\nAvg odd = 5\n"
+   },
+   "p3": {
+    "title": "Product, Multiples, Max, AvgOdd: قائمة أخرى",
+    "context": "عرّف read2 لعددين، وProduct لضربهما، وPrintMult3 لطباعة مضاعفات 3 بينهما، وMaxNum للأكبر، وAvgOdd لمتوسط الفردي. اقرأ x وz ثم كرر بقائمة while(a!=-1): 1 product، 2 إظهار مضاعفات 3، 3 الأكبر، 4 متوسط الفردي. اختبرها بـx=2 وz=9 ثم 1 2 3 4 −1.",
+    "inputs": [
+     "2 9 ثم 1 2 3 4 −1."
+    ],
+    "outputs": [
+     "Product = 18؛ Multiples of 3: 3 6 9؛ Max = 9؛ Avg odd = 6."
+    ],
+    "constraints": [
+     "read2 بالمراجع",
+     "مضاعفات 3 بين a وb",
+     "switch داخل while",
+     "print ثم break"
+    ],
+    "libs": [
+     "<iostream>"
+    ],
+    "stdin": "2 9\n1\n2\n3\n4\n-1",
+    "code": "#include <iostream>\nusing namespace std;\nvoid read2(float &a,float &b){cin>>a>>b;}\nfloat Product(float a,float b){return a*b;}\nvoid PrintMult3(float a,float b){cout<<\"Multiples of 3:\";for(float i=a;i<=b;i++)if((int)i%3==0)cout<<\" \"<<i;cout<<endl;}\nfloat MaxNum(float a,float b){return a>b?a:b;}\nfloat AvgOdd(float a,float b){float s=0,c=0;for(float i=a;i<=b;i++)if((int)i%2!=0){s+=i;c++;}return c==0?0:s/c;}\nint main(){float x,z;read2(x,z);int a=1;while(a!=-1){cin>>a;switch(a){case 1:cout<<\"Product = \"<<Product(x,z)<<endl;break;case 2:PrintMult3(x,z);break;case 3:cout<<\"Max = \"<<MaxNum(x,z)<<endl;break;case 4:cout<<\"Avg odd = \"<<AvgOdd(x,z)<<endl;break;}}return 0;}",
+    "stdout": "Product = 18\nMultiples of 3: 3 6 9\nMax = 9\nAvg odd = 6\n"
+   }
   }
  ],
  "papers": [

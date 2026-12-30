@@ -1,6 +1,6 @@
 {
-  "compiled": 183,
-  "passed": 183,
+  "compiled": 186,
+  "passed": 186,
   "results": [
     {
       "id": "types-sum-p1",
@@ -916,6 +916,21 @@
       "id": "paper12-menu-r-p3",
       "status": "PASS",
       "stdout": "5 4 3 2 1 \n4 3 2 1 \n3 2 1 \n2 1 \n1 \n"
+    },
+    {
+      "id": "testbank-p15-functions-p1",
+      "status": "PASS",
+      "stdout": "Please Enter x,y,z : Please Enter a The value must between 1-4 or -1 to exit: \nThe avg of x,y and z is: 4.33333\nPlease Enter a The value must between 1-4 or -1 to exit: \nThe ODD numbers Between: 2 And 7 is: \n3 5 7 \nPlease Enter a The value must between 1-4 or -1 to exit: \nThe Minimum number is: 2\nPlease Enter a The value must between 1-4 or -1 to exit: \nThe avg of even Number is: 4\nPlease Enter a The value must between 1-4 or -1 to exit: \n"
+    },
+    {
+      "id": "testbank-p15-functions-p2",
+      "status": "PASS",
+      "stdout": "Sum = 11\nEvens: 4 6 8\nMax = 8\nAvg odd = 5\n"
+    },
+    {
+      "id": "testbank-p15-functions-p3",
+      "status": "PASS",
+      "stdout": "Product = 18\nMultiples of 3: 3 6 9\nMax = 9\nAvg odd = 6\n"
     }
   ]
 }

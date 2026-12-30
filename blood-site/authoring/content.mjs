@@ -1,3 +1,4 @@
+import { testbank2Ideas } from './content-testbank2.mjs';
 import { paper12Ideas } from './content-12.mjs';
 import { quiz5Ideas } from './content-quiz5.mjs';
 import { quiz3Ideas } from './content-quiz3.mjs';
@@ -579,7 +580,8 @@ export const papers = [
 
 import { arrayIdeas } from './content-arrays.mjs';
 import { functionIdeas } from './content-functions.mjs';
-export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas).concat(lab13cIdeas).concat(lab13dIdeas).concat(lab13eIdeas).concat(lab13fIdeas).concat(lab13gIdeas).concat(lab13hIdeas).concat(lab13iIdeas).concat(lab1Ideas).concat(exam3Ideas).concat(exam3bIdeas).concat(exam3cIdeas).concat(final1Ideas).concat(final1bIdeas).concat(final1cIdeas).concat(final1dIdeas).concat(exam2Ideas).concat(exam2bIdeas).concat(exam2cIdeas).concat(exam2dIdeas).concat(quiz8Ideas).concat(testbankIdeas).concat(quiz1Ideas).concat(quiz3Ideas).concat(quiz5Ideas).concat(paper12Ideas);
+export const ideas = baseIdeas.concat(arrayIdeas).concat(functionIdeas).concat(lab13Ideas).concat(lab13bIdeas).concat(lab13cIdeas).concat(lab13dIdeas).concat(lab13eIdeas).concat(lab13fIdeas).concat(lab13gIdeas).concat(lab13hIdeas).concat(lab13iIdeas).concat(lab1Ideas).concat(exam3Ideas).concat(exam3bIdeas).concat(exam3cIdeas).concat(final1Ideas).concat(final1bIdeas).concat(final1cIdeas).concat(final1dIdeas).concat(exam2Ideas).concat(exam2bIdeas).concat(exam2cIdeas).concat(exam2dIdeas).concat(quiz8Ideas).concat(testbankIdeas).concat(quiz1Ideas).concat(quiz3Ideas).concat(quiz5Ideas).concat(paper12Ideas).concat(testbank2Ideas);
+
 
 
 
