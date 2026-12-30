@@ -1,6 +1,6 @@
 {
-  "compiled": 201,
-  "passed": 201,
+  "compiled": 210,
+  "passed": 210,
   "results": [
     {
       "id": "types-sum-p1",
@@ -1006,6 +1006,51 @@
       "id": "testbank-p14-final-p3",
       "status": "PASS",
       "stdout": "      -1.5        -1      -0.5         0       0.5\n         1   4.86603   9.66667    16.559       1.5\n         2   9.66667    16.559   25.4899       2.5\n         3    16.559   25.4899    36.441       3.5\n         4       4.5         5       5.5         6\nsum=177.297\nN N Z P P \nP P P P P \nProduct=459\nP=7\nN=2\nZ=1\n"
+    },
+    {
+      "id": "testbank-p4-even-shape-p1",
+      "status": "PASS",
+      "stdout": "Average = 14\n********\n      * \n     *  \n    *   \n   *    \n  *     \n *      \n********\n"
+    },
+    {
+      "id": "testbank-p4-even-shape-p2",
+      "status": "PASS",
+      "stdout": "Average = 15\n******\n    * \n   *  \n  *   \n *    \n******\n"
+    },
+    {
+      "id": "testbank-p4-even-shape-p3",
+      "status": "PASS",
+      "stdout": "Average = 14\n*********\n       * \n      *  \n     *   \n    *    \n   *     \n  *      \n *       \n*********\n"
+    },
+    {
+      "id": "testbank-p8-functions-p1",
+      "status": "PASS",
+      "stdout": "Enter two integers for Show: 7\t10\t9\t6\n10\t3\t5\t2\n9\t4\t10\t4\n9\t8\t9\t7\n9\t10\t5\t2\n2\t8\t7\t2\nEnter x for Solve: y = 244\nEnter an integer for Check: Check = O\n"
+    },
+    {
+      "id": "testbank-p8-functions-p2",
+      "status": "PASS",
+      "stdout": "4\t6\t8\n3\t8\t3\n6\t5\t7\n2\t6\t6\ny = 8.82916\nCheck = O\n"
+    },
+    {
+      "id": "testbank-p8-functions-p3",
+      "status": "PASS",
+      "stdout": "6\t9\t10\t7\t10\n5\t7\t9\t6\t9\n5\t10\t9\t10\t5\n10\t8\t8\t7\t7\ny = 16.8165\nCheck = E\n"
+    },
+    {
+      "id": "testbank-p11-final-p1",
+      "status": "PASS",
+      "stdout": "Factorial = 120\n"
+    },
+    {
+      "id": "testbank-p11-final-p2",
+      "status": "PASS",
+      "stdout": "Average even = 8\nAverage odd = 11\n"
+    },
+    {
+      "id": "testbank-p11-final-p3",
+      "status": "PASS",
+      "stdout": "0 0 0 0 0 0 0 0 \n  1             \n    2           \n      3         \n        4       \n          5     \n            6   \n9 9 9 9 9 9 9 9 \n"
     }
   ]
 }

@@ -9,3 +9,8 @@
 .submit-exam:disabled{background:var(--green);border-color:var(--green);cursor:default}
 .submit-note{font-family:var(--sans);font-size:.74rem;color:var(--muted);max-width:520px;line-height:1.7}
 @media print{.draft-status,.exam-actions,.draft-clear{display:none!important}}
+
+/* Inline English, code, numbers and formulas as isolated LTR islands inside Arabic prose. */
+bdi.ltr-run{unicode-bidi:isolate;direction:ltr}
+bdi.ltr-short{white-space:nowrap}
+code[dir="ltr"],pre[dir="ltr"],span[dir="ltr"]{unicode-bidi:isolate}
