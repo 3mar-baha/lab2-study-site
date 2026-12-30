@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>٦٦ — Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5 | مختبر حاسوب (٢)</title>
+<meta name="description" content="Fill أقطار عشوائية 0..9 وبقية الخلايا pow(i,j)−2، طباعة جدولية، حاصل ضرب الفردي غير الصفري، عدّ أرقام القطرين في B[10] بلا if/switch وطبعها معكوسة، متسلسلة جذر وقوى، ثم عدّ ما تحت القطر بـswitch.">
+<link rel="stylesheet" href="../../assets/book.83c73df19672.css">
+<style>@view-transition{navigation:auto}</style>
+
+<link rel="stylesheet" href="../../app.css">
+<script defer src="../../app.js"></script>
+</head>
+<body>
+<div class="book" dir="rtl" lang="ar">
+<a class="skip" href="#content">تخطَّ إلى المحتوى</a>
+<header class="masthead"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">٢</span><span><b>مختبر حاسوب (٢)</b><small>دفتر الأنماط الثلاثة · C++</small></span></a><span class="mast-meta">الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span></header>
+<div class="layout">
+<nav class="rail" aria-label="فهرس الدفتر">
+  <p class="rail-head">أوراق الدفتر</p>
+  <a class="nav-main" href="../../">الفهرس وطريقة الدراسة</a><a class="nav-main" href="../../inventory/">جرد أوراق السنوات</a><a class="nav-main" href="../../final/">الامتحان الشامل — النمط ٣</a>
+  <p class="rail-head">أفكار الدراسة</p>
+  <a class="nav-idea" href="../../ideas/types-sum/"><span class="nav-num">٠١</span><span>الأنواع والإدخال والجمع</span></a><a class="nav-idea" href="../../ideas/max3/"><span class="nav-num">٠٢</span><span>أكبر ثلاثة أعداد بـ if و&amp;&amp;</span></a><a class="nav-idea" href="../../ideas/grades/"><span class="nav-num">٠٣</span><span>سلسلة التقديرات وswitch</span></a><a class="nav-idea" href="../../ideas/billing-while/"><span class="nav-num">٠٤</span><span>فاتورة الكهرباء والتحقق بحلقة while</span></a><a class="nav-idea" href="../../ideas/calculator/"><span class="nav-num">٠٥</span><span>الآلة الحاسبة بـ do-while</span></a><a class="nav-idea" href="../../ideas/z-pattern/"><span class="nav-num">٠٦</span><span>رسم حرف Z بحلقات متداخلة</span></a><a class="nav-idea" href="../../ideas/series-m/"><span class="nav-num">٠٧</span><span>متسلسلة المضروب واختيار رسمة</span></a><a class="nav-idea" href="../../ideas/array1d-max/"><span class="nav-num">٠٨</span><span>أكبر عنصر في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/array2d-border/"><span class="nav-num">٠٩</span><span>حدود المصفوفة الثنائية</span></a><a class="nav-idea" href="../../ideas/solve-function/"><span class="nav-num">١٠</span><span>دالة تحسب قيمة وتطبعها</span></a><a class="nav-idea" href="../../ideas/sum-primes/"><span class="nav-num">١١</span><span>دالة تجمع الأولية بين عددين</span></a><a class="nav-idea" href="../../ideas/div3-cube/"><span class="nav-num">١٢</span><span>القسمة على 3 ومكعب العدد</span></a><a class="nav-idea" href="../../ideas/twocheck-function/"><span class="nav-num">١٣</span><span>دالة تقرر بين الضرب والجمع</span></a><a class="nav-idea" href="../../ideas/secondary-diagonal/"><span class="nav-num">١٤</span><span>مجموع القطر الثانوي</span></a><a class="nav-idea" href="../../ideas/negatives-to-zero/"><span class="nav-num">١٥</span><span>استبدال القيم السالبة بالصفر</span></a><a class="nav-idea" href="../../ideas/calculate-value/"><span class="nav-num">١٦</span><span>دالة ترجع مربع الزوجي</span></a><a class="nav-idea" href="../../ideas/symmetric-matrix/"><span class="nav-num">١٧</span><span>هل المصفوفة متماثلة؟</span></a><a class="nav-idea" href="../../ideas/identity-matrix/"><span class="nav-num">١٨</span><span>هل المصفوفة واحدية؟</span></a><a class="nav-idea" href="../../ideas/upper-triangle/"><span class="nav-num">١٩</span><span>مجموع المثلث العلوي</span></a><a class="nav-idea" href="../../ideas/diagonal-difference/"><span class="nav-num">٢٠</span><span>الفرق المطلق بين القطرين</span></a><a class="nav-idea" href="../../ideas/modify-row/"><span class="nav-num">٢١</span><span>تعديل الصف الخامس بمؤشر العمود</span></a><a class="nav-idea" href="../../ideas/sum-odd-numbers/"><span class="nav-num">٢٢</span><span>جمع الفردي في مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/max-in-row/"><span class="nav-num">٢٣</span><span>أكبر عنصر في صف محدد</span></a><a class="nav-idea" href="../../ideas/display-diagonals/"><span class="nav-num">٢٤</span><span>عرض قطري مصفوفة 7×7</span></a><a class="nav-idea" href="../../ideas/recursive-factorial/"><span class="nav-num">٢٥</span><span>المضروب العودي</span></a><a class="nav-idea" href="../../ideas/transpose-matrix/"><span class="nav-num">٢٦</span><span>ترانسبوز مصفوفة 4×4</span></a><a class="nav-idea" href="../../ideas/count-primes-array/"><span class="nav-num">٢٧</span><span>عدّ الأولية داخل مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/reverse-array-recursive/"><span class="nav-num">٢٨</span><span>عكس مصفوفة أحادية عوديًا</span></a><a class="nav-idea" href="../../ideas/longest-sequence/"><span class="nav-num">٢٩</span><span>طول أطول تسلسل متساوٍ متتالٍ</span></a><a class="nav-idea" href="../../ideas/random-diagonal/"><span class="nav-num">٣٠</span><span>قطر رئيسي بقيم عشوائية والباقي −1</span></a><a class="nav-idea" href="../../ideas/recursive-sum/"><span class="nav-num">٣١</span><span>مجموع أول N عدد عوديًا</span></a><a class="nav-idea" href="../../ideas/recursive-max-array/"><span class="nav-num">٣٢</span><span>أكبر عنصر في مصفوفة عوديًا</span></a><a class="nav-idea" href="../../ideas/column-average/"><span class="nav-num">٣٣</span><span>متوسط العمود الثالث في 4×4</span></a><a class="nav-idea" href="../../ideas/fill-upper-triangle/"><span class="nav-num">٣٤</span><span>تعبئة المثلث العلوي عشوائيًا</span></a><a class="nav-idea" href="../../ideas/random-even-to-minus1/"><span class="nav-num">٣٥</span><span>استبدال الزوجي بـ−1 في مصفوفة عشوائية</span></a><a class="nav-idea" href="../../ideas/vs2022-first-project/"><span class="nav-num">٣٦</span><span>إنشاء مشروع Visual Studio 2022 وتشغيل أول برنامج</span></a><a class="nav-idea" href="../../ideas/exam3-fillmatrix/"><span class="nav-num">٣٧</span><span>FillMatrix: مثلث سفلي عشوائي والباقي 7</span></a><a class="nav-idea" href="../../ideas/exam3-rowsums/"><span class="nav-num">٣٨</span><span>SUMR: مجموع كل صف إلى مصفوفة أحادية</span></a><a class="nav-idea" href="../../ideas/exam3-print-matrix/"><span class="nav-num">٣٩</span><span>Print: طباعة مصفوفة 5×5 جدوليًا</span></a><a class="nav-idea" href="../../ideas/exam3-update/"><span class="nav-num">٤٠</span><span>Update: ضرب الصف الثالث بمؤشر صفه</span></a><a class="nav-idea" href="../../ideas/exam3-main/"><span class="nav-num">٤١</span><span>main امتحان 3: تنسيق سبع دوال</span></a><a class="nav-idea" href="../../ideas/final1-filli/"><span class="nav-num">٤٢</span><span>Filli: تعبئة 8×8 عشوائيًا بين −100 و100</span></a><a class="nav-idea" href="../../ideas/final1-printi/"><span class="nav-num">٤٣</span><span>Printi: طباعة 8×8 بعدد الصفوف والأعمدة</span></a><a class="nav-idea" href="../../ideas/final1-sum-even-positive/"><span class="nav-num">٤٤</span><span>SumEvenPositive: مجموع الموجب الزوجي في 8×8</span></a><a class="nav-idea" href="../../ideas/final1-fillc/"><span class="nav-num">٤٥</span><span>Fillc: قالب حروف 8×8</span></a><a class="nav-idea" href="../../ideas/final1-printc/"><span class="nav-num">٤٦</span><span>Printc: طباعة مصفوفة char جدوليًا</span></a><a class="nav-idea" href="../../ideas/final1-showcount/"><span class="nav-num">٤٧</span><span>ShowCount: عدّ الحروف مع استثناءات</span></a><a class="nav-idea" href="../../ideas/final1-compute/"><span class="nav-num">٤٨</span><span>Compute: صيغة الجذر والقوى والمضروب</span></a><a class="nav-idea" href="../../ideas/final1-main/"><span class="nav-num">٤٩</span><span>main فاينل 1: تنسيق مصفوفتي الحروف والأعداد</span></a><a class="nav-idea" href="../../ideas/exam2-fill/"><span class="nav-num">٥٠</span><span>Fill: قالب 8×8 بحرف Z والإطار</span></a><a class="nav-idea" href="../../ideas/exam2-showcount/"><span class="nav-num">٥١</span><span>ShowCount: عدّ الحروف بـswitch</span></a><a class="nav-idea" href="../../ideas/exam2-store/"><span class="nav-num">٥٢</span><span>Store: سحب عشوائي خارج القطر وطباعة معكوسة</span></a><a class="nav-idea" href="../../ideas/exam2-print/"><span class="nav-num">٥٣</span><span>Print: طباعة مصفوفة الحروف 8×8</span></a><a class="nav-idea" href="../../ideas/exam2-compute/"><span class="nav-num">٥٤</span><span>Compute: قوى وجذور بدالة واحدة</span></a><a class="nav-idea" href="../../ideas/exam2-main/"><span class="nav-num">٥٥</span><span>main امتحان 2: ست دوال وتسلسل الاستدعاءات</span></a><a class="nav-idea" href="../../ideas/quiz8-piecewise/"><span class="nav-num">٥٦</span><span>Quiz-8: c=2a²+3b ثم فروع الطباعة</span></a><a class="nav-idea" href="../../ideas/testbank-p9-toolkit/"><span class="nav-num">٥٧</span><span>Testbank ص9: حزمة دوال لمصفوفة 25 عددًا و6 أحرف</span></a><a class="nav-idea" href="../../ideas/quiz1-compound-formula/"><span class="nav-num">٥٨</span><span>Quiz 1: تحقق، معادلة كسرية مركّبة، ثم switch</span></a><a class="nav-idea" href="../../ideas/quiz3-electricity-bill/"><span class="nav-num">٥٩</span><span>Quiz 3: فاتورة الكهرباء بشرائح المنزل والمتجر</span></a><a class="nav-idea" href="../../ideas/quiz5-series-switch/"><span class="nav-num">٦٠</span><span>Quiz 5: مجموع كسري بتحقق موجب ثم switch</span></a><a class="nav-idea" href="../../ideas/paper12-menu-r/"><span class="nav-num">٦١</span><span>12.pdf: قائمة R وتعديل N والإحصاء والنمط التنازلي</span></a><a class="nav-idea" href="../../ideas/testbank-p15-functions/"><span class="nav-num">٦٢</span><span>Testbank ص15–18: خمس دوال وقائمة switch</span></a><a class="nav-idea" href="../../ideas/testbank-p10-diagonals/"><span class="nav-num">٦٣</span><span>Testbank ص10: أقطار 5×5 في Y[9] بست دوال</span></a><a class="nav-idea" href="../../ideas/testbank-p6-midterm/"><span class="nav-num">٦٤</span><span>Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum</span></a><a class="nav-idea" href="../../ideas/testbank-p7-mid/"><span class="nav-num">٦٥</span><span>Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية</span></a><a class="nav-idea active" href="../../ideas/testbank-p12-final/"><span class="nav-num">٦٦</span><span>Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5</span></a>
+  <p class="rail-foot">ابدأ بالنمط ١ ثم ٢ لكل فكرة، ثم الامتحان الشامل ٣.</p>
+</nav>
+<main id="content" class="content"><div class="chapter-head"><p class="kicker">الفكرة ٦٦ من ٦٦ · Testbank.pdf — ص12–13 (نهائي 2022/2023، Lab12 وLab9) · صعب جدًا</p><h1>Testbank ص12–13 النهائي Form 1: سبع دوال لمصفوفة 5×5</h1><p class="dek">Fill أقطار عشوائية 0..9 وبقية الخلايا pow(i,j)−2، طباعة جدولية، حاصل ضرب الفردي غير الصفري، عدّ أرقام القطرين في B[10] بلا if/switch وطبعها معكوسة، متسلسلة جذر وقوى، ثم عدّ ما تحت القطر بـswitch.</p></div><div class="route"><span class="route-step done">١ · ادرس الأصل</span><span class="arrow">←</span><span class="route-step">٢ · حل المشابه</span><span class="arrow">←</span><a class="route-step" href="../../final/">٣ · الامتحان الشامل</a></div><div><div data-b="1" class="tracker"><span data-b="2" class="tracker-title"><!--b:3-->تقدمك في هذه الفكرة</span><div data-b="4" class="tracker-row"><button data-b="5" type="button" class="track-pill" title="درست سؤال النمط الأول وشرحه" aria-pressed="false"><!--b:6-->١ · درست الأصل</button><button data-b="7" type="button" class="track-pill" title="حللت سؤال النمط الثاني بنفسك" aria-pressed="false"><!--b:8-->٢ · حللت المشابه</button><button data-b="9" type="button" class="track-pill" title="أجبت عن نصيب هذه الفكرة في النمط الثالث" aria-pressed="false"><!--b:10-->٣ · أتقنت في الامتحان</button></div><p data-b="11" class="tracker-note"><!--b:12-->اضغط كل مرحلة عندما تُنجزها؛ تُحفظ في هذا المتصفح.</p></div></div><article class="question pattern-1" id="testbank-p12-final-p1"><header class="q-head"><div class="pattern-mark"><span class="pnum">١</span><span class="plabel">النمط الأول · دراسة</span></div><h2>Final Form 1: سبع فقرات كاملة مع main</h2><p class="source"><span>المصدر</span> Testbank.pdf — صفحتا 12 و13 (صور ورقة الامتحان)</p></header><div class="original"><span class="otag">نص السؤال الأصلي — كما في الملف</span><pre dir="ltr">Create a C++ project (FinalC++).
+Q1) Write a function Fill that receives a 2D array [5 rows, 5 columns] of integers and fills it: 1. The elements of the main and secondary diagonal with random numbers between 0 and 9. 2. The rest: A[i][j]=pow(i,j)-2.
+Q2) Printarr2 receives a 2D array [5][5] and prints it in tabular form.
+Q3) Product receives a 2D array [5][5] and returns the product of odd elements except zeros.
+Q4) Printarr1 receives A[5][5] and a 1D array B[10]; B stores the count of occurrences of each value in the main and secondary diagonal of A (without using if and switch statements), then print B in reverse order in one line.
+Q5) Total receives one integer N and returns the result of: Σ from x=1 to N of (sqrt(x+5)/x + (x+2)^5). (Hint: use math function library.)
+Q6) Countelements receives A[5][5] and prints the elements below the main diagonal (every five elements in one line) then prints the count of even and odd elements among these using switch statement.
+Q7) main: 1. Print your university ID and name. 2. Declare 2D array A 5×5. 3. Call Fill(A). 4. Call Printarr2(A). 5. Call Product(A). 6. Declare 1D B[10] all zeros. 7. Call Printarr1(A,B). 8. Define N and read it. 9. Call Total(N). 10. Call Countelements(A).</pre></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N=5 للمتسلسلة. البقية مولّدة بـsrand(1) لتكرار العرض.</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>جدول A ثم Product ثم عدّادات B معكوسة ثم Total=28981 ثم تحت القطر سطرين وEven/Odd. القيم الفعلية في مواضع الخروج أدناه.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>الأقطار i==j أو i+j==4؛ المركز يُحسب مرة واحدة في B.</li><li>عدّ B بلا if ولا switch.</li><li>Product يتجاهل الصفر ويتجاهل الزوجي.</li><li>Total ترجع int وفق نموذج الامتحان (الإشارة المرجعية 28981 عند N=5).</li><li>تحت القطر i&gt;j عشر قيم، خمسة في كل سطر، والعدّ بـswitch.</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li><li>&lt;cmath&gt;</li><li>&lt;cstdlib&gt;</li><li>&lt;iomanip&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 5</span>
+<span class="term-out">Array A:
+    1   -2   -2   -2    7
+   -1    4   -1    0   -1
+   -1    0    9    6   14
+   -1    4    7    8   79
+    8    2   14   62    2
+Product=-34839
+1 2 1 0 0 2 0 1 1 1 
+Enter N: Total=28981
+-1 -1 0 -1 4 
+7 8 2 14 62 
+Even=6
+Odd=4</span></pre></div></div><section class="explain"><h3>الفكرة خطوة بخطوة</h3><ol><li>Fill يفحص القطرين أولًا فيضع فيهما أرقامًا عشوائية 0..9، وإلا يحسب pow(i,j)−2 (مثل i=0,j=1 تعطي −2).</li><li>Printarr2 تستعمل setw(5) لمحاذاة الأعمدة.</li><li>Product يضرب فقط ما هو فردي وغير صفري؛ الواحد هو العنصر المحايد.</li><li>Printarr1: التعبير المنطقي onDiag يساوي 0 أو 1 فيُجمع في B[القيمة] دون if؛ الفهرس يُستبدل بـ0 عند الخلايا خارج القطرين حتى لا نقرأ خارج B، والإضافة 0 لا تغيّر شيئًا.</li><li>Printarr1 تطبع من B[9] إلى B[0] لأن المطلوب معكوس. المجموع على القطرين 9 خلايا فالمركز يزيد عداده مرة واحدة.</li><li>Total تجمع الجذر والقوى في double ثم تعيد int؛ عند N=5 يكون الناتج 28981.098... وتُطبع 28981.</li><li>Countelements تطبع تحت القطر خمس قيم في السطر، وswitch على v%2 يعدّ الزوجي في الحالة 0 والباقي (بما فيه السالب الفردي) في default.</li></ol></section><details class="solution" open><summary>الحل النموذجي — مدقّق بالترجمة والتشغيل</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+void Fill(int A[5][5]) {
+    for (int i = 0; i &lt; 5; i++)
+        for (int j = 0; j &lt; 5; j++) {
+            if (i == j || i + j == 4)
+                A[i][j] = rand() % 10;
+            else
+                A[i][j] = (int)pow(i, j) - 2;
+        }
+}
+void Printarr2(int A[5][5]) {
+    for (int i = 0; i &lt; 5; i++) {
+        for (int j = 0; j &lt; 5; j++)
+            cout &lt;&lt; setw(5) &lt;&lt; A[i][j];
+        cout &lt;&lt; endl;
+    }
+}
+long long Product(int A[5][5]) {
+    long long p = 1;
+    for (int i = 0; i &lt; 5; i++)
+        for (int j = 0; j &lt; 5; j++)
+            if (A[i][j] != 0 &amp;&amp; A[i][j] % 2 != 0)
+                p *= A[i][j];
+    return p;
+}
+void Printarr1(int A[5][5], int B[10]) {
+    for (int i = 0; i &lt; 10; i++) B[i] = 0;
+    for (int i = 0; i &lt; 5; i++)
+        for (int j = 0; j &lt; 5; j++) {
+            int onDiag = (i == j) || (i + j == 4);
+            B[onDiag ? A[i][j] : 0] += onDiag;
+        }
+    for (int i = 9; i &gt;= 0; i--)
+        cout &lt;&lt; B[i] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; endl;
+}
+int Total(int N) {
+    double s = 0;
+    for (int x = 1; x &lt;= N; x++)
+        s += sqrt(x + 5.0) / x + pow(x + 2.0, 5);
+    return (int)s;
+}
+void Countelements(int A[5][5]) {
+    int even = 0, odd = 0, printed = 0;
+    for (int i = 0; i &lt; 5; i++)
+        for (int j = 0; j &lt; 5; j++)
+            if (i &gt; j) {
+                int v = A[i][j];
+                cout &lt;&lt; v &lt;&lt; &quot; &quot;;
+                printed++;
+                if (printed % 5 == 0) cout &lt;&lt; endl;
+                switch (v % 2) {
+                case 0: even++; break;
+                default: odd++; break;
+                }
+            }
+    cout &lt;&lt; &quot;Even=&quot; &lt;&lt; even &lt;&lt; endl;
+    cout &lt;&lt; &quot;Odd=&quot; &lt;&lt; odd &lt;&lt; endl;
+}
+int main() {
+    // 202410001 Student Name
+    srand(1);
+    int A[5][5];
+    Fill(A);
+    cout &lt;&lt; &quot;Array A:&quot; &lt;&lt; endl;
+    Printarr2(A);
+    long long p = Product(A);
+    cout &lt;&lt; &quot;Product=&quot; &lt;&lt; p &lt;&lt; endl;
+    int B[10];
+    Printarr1(A, B);
+    int N;
+    cout &lt;&lt; &quot;Enter N: &quot;;
+    cin &gt;&gt; N;
+    cout &lt;&lt; &quot;Total=&quot; &lt;&lt; Total(N) &lt;&lt; endl;
+    Countelements(A);
+    return 0;
+}</code></pre></div></details><section class="traps"><h3>فخاخ خصم العلامات</h3><ul><li>إضافة B[A[i][j]] لكل الخلايا دون حصرها بالأقطار أو دون حماية الفهرس.</li><li>إسقاط المركز مرتين في عدّ B.</li><li>استعمال if داخل Printarr1 رغم منع السؤال.</li><li>حاصل ضرب فارغ يساوي 0 بدل 1 إذا بدأ product=0.</li><li>احتساب (x+2)^5 مرة واحدة خارج المجموع؛ نموذج الامتحان Total=28981 يثبت أنها داخل المجموع.</li><li>المتسلسلة تبدأ من x=1 لا 0.</li><li>عدّ السالب الفردي حتى في default؛ switch على v%2 يعطي −1 للسالب الفردي فلا يطابق case 1.</li></ul></section></article><div class="interlude"><span>انتهت الدراسة. الآن أغلق الحل واختبر نفسك بسؤال يشبهه في المهارة ويختلف عنه في السياق والقيم.</span></div><article class="question pattern-2" id="testbank-p12-final-p2"><header class="q-head"><div class="pattern-mark"><span class="pnum">٢</span><span class="plabel">النمط الثاني · حلّ مشابه</span></div><h2>Final practice A: 4×4 وأربع خصائص</h2></header><div class="brief"><span class="otag">سؤال مشابه من تأليفنا — غير محلول</span><p>اكتب برنامجًا كاملًا: املأ A[4][4] بحيث تكون الأقطار عشوائية 0..9 بـsrand(2) وبقية الخلايا i*j+1. اطبع A جدوليًا. اكتب ProductOdd يعيد حاصل ضرب العناصر الفردية غير الصفرية. اكتب عدّاد الأرقام على القطرين في B[10] ثم اطبعه معكوسًا. اكتب Total(N) = Σ من x=1 إلى N لـ(sqrt(x+3)/x + (x+1)^4) وأعد int. اطبع عناصر A تحت القطر الرئيسي ثلاثة في كل سطر ثم عدّ زوجيها وفرديها بـswitch. المدخل N=4.</p></div><section class="req" aria-label="المتطلبات"><h4>المتطلبات</h4><dl><div class="req-row"><dt>المدخلات</dt><dd><ul><li>N=4؛ والتعبئة بـsrand(2).</li></ul></dd></div><div class="req-row"><dt>المخرجات وصيغتها الدقيقة</dt><dd><ul><li>جدول A ثم Product ثم B معكوسًا ثم Total ثم تحت القطر وEven/Odd.</li></ul></dd></div><div class="req-row"><dt>القيود</dt><dd><ul><li>قطرا 4×4 بلا تكرار فهارس</li><li>B[10] بلا if/switch</li><li>ProductOdd يتجاهل 0</li><li>Total تجمع في double وتعيد int</li><li>3 قيم في كل سطر تحت القطر</li></ul></dd></div><div class="req-row"><dt>المكتبات المسموحة</dt><dd><ul><li>&lt;iostream&gt;</li><li>&lt;cmath&gt;</li><li>&lt;cstdlib&gt;</li><li>&lt;iomanip&gt;</li></ul></dd></div></dl></section><div class="console-wrap"><div class="block-label"><span>مثال التشغيل</span><small>النتيجة الحقيقية للبرنامج النموذجي</small></div><div class="term" role="group" aria-label="شاشة مخرجات Console"><div class="term-bar"><span>Console</span><span><i class="dot in"></i>ما كتبه المستخدم <i class="dot out"></i>ما طبعه البرنامج</span></div><pre class="term-body" dir="ltr"><span class="term-in">❯ 4</span>
+<span class="term-out">   5   1   1   6
+   1   8   5   4
+   1   4   0   7
+   0   4   7   1
+Product=1225
+0 1 0 1 2 1 0 0 1 2 
+Total=982
+1 1 4 
+0 4 7 
+Even=3
+Odd=3</span></pre></div></div><details class="hint"><summary>تلميح ١ — ابدأ من هنا</summary><p>في 4×4 القطر الثانوي j=3−i، والمركز غير موجود فعدّ الخلايا الثمانية كلها في B.</p></details><details class="hint"><summary>تلميح ٢ — خطوة أبعد</summary><p>ProductOdd يضرب فقط فرديًا غير صفري.</p></details><details class="hint"><summary>تلميح ٣ — قبل الحل</summary><p>Total: اجمع الجذر والقوة الرابعة معًا ثم حوّل المجموع إلى int.</p></details><label class="work-label" for="ans-testbank-p12-final-p2">مساحة الحل — اكتب برنامجك هنا أولًا</label><textarea class="work" id="ans-testbank-p12-final-p2" dir="ltr" rows="9" spellcheck="false" placeholder="// اكتب برنامج C++ الكامل"></textarea><details class="solution"><summary>الحل النموذجي — افتحه بعد محاولتك الجدّية</summary><div class="codeblock"><div class="codebar"><span class="lang">C++</span><button type="button" class="copybtn" aria-label="انسخ الكود">نسخ الكود</button></div><pre class="code" dir="ltr"><code>#include &lt;iostream&gt;
+#include &lt;cmath&gt;
+#include &lt;cstdlib&gt;
+#include &lt;iomanip&gt;
+using namespace std;
+void fillA(int A[4][4]){for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++)if(i==j||i+j==3)A[i][j]=rand()%10;else A[i][j]=i*j+1;}
+void printA(int A[4][4]){for(int i=0;i&lt;4;i++){for(int j=0;j&lt;4;j++)cout&lt;&lt;setw(4)&lt;&lt;A[i][j];cout&lt;&lt;endl;}}
+long long productOdd(int A[4][4]){long long p=1;for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++)if(A[i][j]!=0&amp;&amp;A[i][j]%2!=0)p*=A[i][j];return p;}
+void printDigits(int A[4][4],int B[10]){for(int k=0;k&lt;10;k++)B[k]=0;for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++){int onDiag=(i==j)||(i+j==3);B[onDiag?A[i][j]:0]+=onDiag;}for(int k=9;k&gt;=0;k--)cout&lt;&lt;B[k]&lt;&lt;&quot; &quot;;cout&lt;&lt;endl;}
+int total(int N){double s=0;for(int x=1;x&lt;=N;x++)s+=sqrt(x+3.0)/x+pow(x+1.0,4);return (int)s;}
+void countBelow(int A[4][4]){int even=0,odd=0,k=0;for(int i=0;i&lt;4;i++)for(int j=0;j&lt;4;j++)if(i&gt;j){int v=A[i][j];cout&lt;&lt;v&lt;&lt;&quot; &quot;;k++;if(k%3==0)cout&lt;&lt;endl;switch(v%2){case 0:even++;break;default:odd++;break;}}if(k%3!=0)cout&lt;&lt;endl;cout&lt;&lt;&quot;Even=&quot;&lt;&lt;even&lt;&lt;endl&lt;&lt;&quot;Odd=&quot;&lt;&lt;odd&lt;&lt;endl;}
+int main(){srand(2);int A[4][4];fillA(A);printA(A);cout&lt;&lt;&quot;Product=&quot;&lt;&lt;productOdd(A)&lt;&lt;endl;int B[10];printDigits(A,B);int N;cin&gt;&gt;N;cout&lt;&lt;&quot;Total=&quot;&lt;&lt;total(N)&lt;&lt;endl;countBelow(A);return 0;}</code></pre></div></details></article><nav class="pn-row" aria-label="التنقل بين الأفكار"><a class="pn prev" href="../../ideas/testbank-p7-mid/"><small>الفكرة السابقة</small><span>٦٥ — Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية</span></a><a class="to-index" href="../../">الفهرس</a><a class="pn next" href="../../final/"><small>بعد إتمام الأفكار</small><span>الامتحان الشامل — النمط ٣</span></a></nav></main>
+</div>
+<footer class="foot"><span>مبني بـ Blood وأداة blood-web — لا JavaScript مكتوب بيد.</span><a href="../../inventory/">المنهجية والفجوات</a></footer>
+</div>
+
+</body>
+</html>
