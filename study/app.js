@@ -128,6 +128,11 @@
       submit.textContent = 'تم التسليم — الحلول مفتوحة'; submit.disabled = true;
       note.textContent = 'فُتحت الحلول بعد التسليم. يمكنك مراجعة كل سؤال ثم العودة إلى الفكرة عبر الفهرس.';
     });
-    if (store.get('lab2-exam-submitted') === '1') { submit.disabled = true; submit.textContent = 'تم التسليم — الحلول مفتوحة'; }
+    if (store.get('lab2-exam-submitted') === '1') {
+      revealAll(true);
+      submit.disabled = true;
+      submit.textContent = 'تم التسليم — الحلول مفتوحة';
+      note.textContent = 'فُتحت الحلول بعد التسليم. يمكنك مراجعة كل سؤال ثم العودة إلى الفكرة عبر الفهرس.';
+    }
   }
 })();
