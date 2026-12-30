@@ -254,7 +254,7 @@
     if (saved !== null) ta.value = saved;
     var bar = document.createElement('div'); bar.className = 'draft-status';
     var msg = document.createElement('span'); msg.className = 'draft-msg';
-    msg.textContent = saved ? 'استُعيدت مسودتك المحفوظة.' : 'مسودة الحل تُحفظ تلقائيًا في هذا المتصفح. Ctrl+Enter لفتح الحل.';
+    msg.textContent = saved ? 'استُعيدت المسودة · Ctrl+Enter للحل.' : 'حفظ تلقائي · Ctrl+Enter لفتح الحل.';
     var clear = document.createElement('button'); clear.type = 'button'; clear.className = 'draft-clear'; clear.textContent = 'امسح المسودة';
     clear.setAttribute('aria-label', 'امسح المسودة');
     bar.appendChild(msg); bar.appendChild(clear); ta.parentNode.insertBefore(bar, ta.nextSibling);
