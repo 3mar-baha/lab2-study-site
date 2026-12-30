@@ -1,6 +1,6 @@
 {
-  "compiled": 162,
-  "passed": 162,
+  "compiled": 165,
+  "passed": 165,
   "results": [
     {
       "id": "types-sum-p1",
@@ -811,6 +811,21 @@
       "id": "exam2-compute-p3",
       "status": "PASS",
       "stdout": "28.2743\n"
+    },
+    {
+      "id": "exam2-main-p1",
+      "status": "PASS",
+      "stdout": "ID 000 Name Student\nZ Z Z Z Z Z Z Z \n# X * * * * Z * \n# # X * * Z * * \n# # # X Z * * * \n# # # Z X * * * \n# # Z # # X * * \n# Z # # # # X * \nZ Z Z Z Z Z Z Z \nZ Z Z * * \n* # * # * \nX=6 Z=22 #=18 *=18\nF = 27.8052\nSum = 2 3 5 7 11 13 17 19 \n77\n"
+    },
+    {
+      "id": "exam2-main-p2",
+      "status": "PASS",
+      "stdout": "Ready\n12.5664\nDone\n"
+    },
+    {
+      "id": "exam2-main-p3",
+      "status": "PASS",
+      "stdout": "10\n30\n5\n"
     }
   ]
 }
