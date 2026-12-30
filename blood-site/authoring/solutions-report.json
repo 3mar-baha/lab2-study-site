@@ -1,6 +1,6 @@
 {
-  "compiled": 159,
-  "passed": 159,
+  "compiled": 162,
+  "passed": 162,
   "results": [
     {
       "id": "types-sum-p1",
@@ -796,6 +796,21 @@
       "id": "exam2-print-p3",
       "status": "PASS",
       "stdout": "0: 1 2 3 4 \n1: 5 6 7 8 \n2: 9 10 11 12 \n3: 13 14 15 16 \n"
+    },
+    {
+      "id": "exam2-compute-p1",
+      "status": "PASS",
+      "stdout": "F = 27.8052\n"
+    },
+    {
+      "id": "exam2-compute-p2",
+      "status": "PASS",
+      "stdout": "F = 10.5\n"
+    },
+    {
+      "id": "exam2-compute-p3",
+      "status": "PASS",
+      "stdout": "28.2743\n"
     }
   ]
 }
