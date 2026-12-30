@@ -323,7 +323,12 @@
     });
   }
 
-  /* ---------- floating back-to-top control ---------- */
+  /* ---------- back-to-top: floating button in the desktop gutter, footer button on phones ---------- */
+  var foot = $('.foot');
+  function goTop() {
+    if (prefersReduced()) window.scrollTo(0, 0);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   var toTop = document.createElement('button');
   toTop.type = 'button';
   toTop.className = 'to-top';
@@ -331,39 +336,29 @@
   toTop.title = 'العودة إلى الأعلى';
   toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   document.body.appendChild(toTop);
+  toTop.addEventListener('click', goTop);
+  if (foot) {
+    var footTop = document.createElement('button');
+    footTop.type = 'button';
+    footTop.className = 'foot-top';
+    footTop.textContent = '↑ العودة إلى الأعلى';
+    footTop.addEventListener('click', goTop);
+    foot.appendChild(footTop);
+  }
   var topRaf = 0;
-  var foot = $('.foot');
-  var lastNav = $('.pn-row');
-  var lastScrollTop = window.scrollY;
-  var mobileClimbing = false;
   function syncTop() {
     topRaf = 0;
-    var fr = foot ? foot.getBoundingClientRect() : null;
-    var lift = 0;
-    if (fr && fr.top < window.innerHeight && fr.bottom > 0) lift = Math.max(0, Math.ceil(window.innerHeight - fr.top + 14));
-    toTop.style.setProperty('--to-top-lift', lift + 'px');
-    var y = window.scrollY;
-    var show = y > 560;
-    /* On narrow screens the button shares its edge with full-width content,
-       so it stays out of the way while reading down and appears when climbing. */
-    if (window.matchMedia('(max-width: 1030px)').matches) {
-      if (y < lastScrollTop - 4) mobileClimbing = true;
-      else if (y > lastScrollTop + 4) mobileClimbing = false;
-      if (y <= 560) mobileClimbing = false;
-      if (!mobileClimbing) show = false;
-      if (fr && fr.top < window.innerHeight) show = false;
-      if (lastNav && lastNav.getBoundingClientRect().top < window.innerHeight) show = false;
-    }
-    lastScrollTop = y;
+    var show = window.scrollY > 560;
     toTop.classList.toggle('is-visible', show);
     toTop.tabIndex = show ? 0 : -1;
+    if (foot) {
+      var fr = foot.getBoundingClientRect();
+      var lift = fr.top < window.innerHeight && fr.bottom > 0 ? Math.max(0, Math.ceil(window.innerHeight - fr.top + 14)) : 0;
+      toTop.style.setProperty('--to-top-lift', lift + 'px');
+    }
   }
   window.addEventListener('scroll', function () { if (!topRaf) topRaf = requestAnimationFrame(syncTop); }, { passive: true });
   syncTop();
-  toTop.addEventListener('click', function () {
-    if (prefersReduced()) window.scrollTo(0, 0);
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
 
   /* ---------- visitor counter: continues from ~163, one hit per browser ---------- */
   var visitEls = $$('[data-visits]');

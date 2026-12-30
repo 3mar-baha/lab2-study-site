@@ -111,8 +111,11 @@ details.hint>.details-body>p{margin:6px 10px 10px;font-size:.93rem;color:#3f3a30
 .to-top.is-visible:active{transform:scale(.94)}
 @media (hover:hover) and (pointer:fine){.to-top.is-visible:hover{transform:translateY(-2px)}}
 @media (min-width:1031px){.to-top{right:auto;left:8px}}
-@media (max-width:700px){.to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px) + var(--to-top-lift,0px));width:42px;height:42px}}
-@media print{.to-top{display:none!important}.details-body{height:auto!important;max-height:none!important;opacity:1!important;overflow:visible!important;transform:none!important}}
+@media (max-width:1030px){.to-top{display:none!important}}
+.foot-top{display:none;font-family:var(--sans);font-size:.74rem;line-height:1.5;color:var(--ox-dark);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:2px 0;cursor:pointer;transition:color .18s ease,border-color .18s ease}
+.foot-top:hover{color:var(--ox);border-color:var(--ox)}
+@media (max-width:1030px){.foot-top{display:inline-flex;align-items:center;gap:4px}}
+@media print{.to-top,.foot-top{display:none!important}.details-body{height:auto!important;max-height:none!important;opacity:1!important;overflow:visible!important;transform:none!important}}
 
 /* Phone layout for the home plan: keep the four essential columns,
    drop the two identical pattern columns so nothing is cut off. */

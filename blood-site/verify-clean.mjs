@@ -55,7 +55,7 @@ const motion = readFileSync(join(ROOT, 'motion.css'), 'utf8');
 const hooks = {
   routeAnchors: pagesWithRouteAnchors === 70,
   detailsMotion: js.includes("body.className = 'details-body'") && js.includes('__lab2Open'),
-  backToTop: js.includes("toTop.className = 'to-top'") && js.includes('mobileClimbing') && css.includes('.to-top{'),
+  backToTop: js.includes("toTop.className = 'to-top'") && js.includes("footTop.className = 'foot-top'") && js.includes('goTop') && css.includes('.foot-top{'),
   keyboardSearch: js.includes('aria-keyshortcuts'),
   railFix: css.includes('--masthead-h') && js.includes('railActive'),
   mobilePlan: css.includes('.plan td small{display:none}'),
