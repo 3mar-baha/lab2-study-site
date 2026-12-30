@@ -28,7 +28,7 @@ const SEARCH_CATALOG = ideas.map((it) => {
 }).join('');
 const SEARCH_UI = `<div class="site-search" role="search"><input class="site-search-input" id="site-search-input" type="search" placeholder="ابحث عن فكرة أو لاب أو مفهوم…" aria-label="ابحث في الأفكار" autocomplete="off" aria-controls="site-search-results" aria-expanded="false"><div class="site-search-panel" id="site-search-results" hidden><p class="search-status" role="status" aria-live="polite"></p><ul class="search-results"></ul><p class="search-empty" hidden>لا توجد نتائج مطابقة.</p></div><ul class="search-catalog" hidden>${SEARCH_CATALOG}</ul></div>`;
 const VISITS_ICON = `<span class="visits-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg></span>`;
-const visitsWidget = (extra = '') => `<div class="visits${extra ? ' ' + extra : ''}" role="status" aria-live="polite" title="عدد زوار الموقع">${VISITS_ICON}<span class="visits-label">زوار الموقع</span><b data-visits>163</b></div>`;
+const visitsWidget = (extra = '') => `<div class="visits${extra ? ' ' + extra : ''}" role="group" aria-label="عدد زوار الموقع" title="عدد زوار الموقع">${VISITS_ICON}<span class="visits-copy"><span class="visits-label">زوار الموقع</span><b data-visits>163</b></span></div>`;
 
 function shell(active, inner, isHome = false) {
   const nav = ideas.map((it, i) => `<a class="nav-idea${active === 'idea:' + it.id ? ' active' : ''}" href="/ideas/${it.id}/"><span class="nav-num">${it.num}</span><span>${h(it.title)}</span></a>`).join('');
@@ -46,7 +46,7 @@ function shell(active, inner, isHome = false) {
 </nav>
 <main id="content" class="content">${inner}</main>
 </div>
-<footer class="foot"><span>مختبر حاسوب (٢) · إعداد: عمر بهاء · نسخة ٢٠٢٦/٢٠٢٧</span>${visitsWidget()}</footer>
+<footer class="foot"><span class="foot-author"><span class="foot-seal" aria-hidden="true">ع</span><span>مختبر حاسوب (٢) · إعداد: عمر بهاء · نسخة ٢٠٢٦/٢٠٢٧</span></span>${visitsWidget()}</footer>
 </div>`;
 }
 
@@ -177,7 +177,7 @@ const homeInner = `
   <h1><span>مختبر</span> <span>حاسوب</span> <em>(٢)</em></h1>
   <p class="cover-lede">دفتر دراسة عربي لمختبر حاسوب (٢) بلغة ++C. لكل فكرة ثلاث طبقات: ادرس الفكرة، حلّ تدريبًا مشابهًا بنفسك، ثم واجه الامتحان الشامل بعد أن تُتمّ كل الأفكار.</p>
   <div class="cover-meta"><span>الامتحان النهائي: الخميس ٧ يناير ٢٠٢٧</span><span>الوقت والمكان غير معلنين</span><span>اللغة: ++C</span></div>
-  <div class="cover-footrow"><p class="byline">إعداد: <b>عمر بهاء</b></p>${visitsWidget('visits-hero')}</div>
+  <div class="cover-footrow"><div class="author-card" aria-label="إعداد الموقع: عمر بهاء"><span class="author-seal" aria-hidden="true">ع</span><span class="author-copy"><small>إعداد الموقع</small><b>عمر بهاء</b></span></div><div class="visits-stack">${visitsWidget('visits-hero')}<span class="visits-mine" data-visit-me hidden>زيارتك رقم <b data-visit-me-number></b></span></div></div>
 </section>
 <section class="three">
   <article class="pattern-card"><span class="big-num">١</span><h2>ادرس النمط</h2><p>سؤال من أوراق السنوات السابقة بشرح خطوة بخطوة، وحل نموذجي مشروح، وفخاخ شائعة. لا تحلّه؛ ادرسه.</p><span class="status">في صفحة كل فكرة</span></article>
@@ -357,7 +357,6 @@ if (!ws.includes('examples/lab2-site')) {
   ws = ws.replace('"examples/lab2-progress",', '"examples/lab2-progress",\n        "examples/lab2-site",');
   writeFileSync(join(WEB, 'workspace.blood'), ws, 'utf8');
 }
-
 
 
 

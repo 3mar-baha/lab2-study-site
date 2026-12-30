@@ -183,12 +183,17 @@
   if (visitEls.length) {
     var VISIT_OFFSET = 52;   /* old API value was 111 when the baseline 163 was set */
     var VISIT_FLOOR = 163;
-    function paintVisits(value, animate) {
+    var visitReduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function setVisitsText(value) {
       var text = String(value);
       visitEls.forEach(function (el) {
-        if (el.textContent === text) return;
         el.textContent = text;
-        if (!animate) return;
+        var badge = el.closest('.visits');
+        if (badge) badge.setAttribute('aria-label', 'عدد زوار الموقع ' + text);
+      });
+    }
+    function flashVisits() {
+      visitEls.forEach(function (el) {
         var badge = el.closest('.visits');
         if (!badge) return;
         badge.classList.remove('is-fresh');
@@ -196,8 +201,37 @@
         badge.classList.add('is-fresh');
       });
     }
+    function showVisitCaption(myVisit, seenBefore) {
+      var cap = $('[data-visit-me]'), num = $('[data-visit-me-number]');
+      if (!cap) return;
+      if (myVisit && num) {
+        num.textContent = String(myVisit);
+        cap.hidden = false;
+      } else if (seenBefore) {
+        cap.textContent = 'زيارتك محفوظة في هذا المتصفح';
+        cap.hidden = false;
+      }
+    }
+    function moveVisits(from, to, animate) {
+      if (from === to) { setVisitsText(to); if (animate) flashVisits(); return; }
+      if (!animate || (visitReduce && visitReduce.matches) || !window.requestAnimationFrame) {
+        setVisitsText(to);
+        if (animate) flashVisits();
+        return;
+      }
+      var start = performance.now(), dur = 680;
+      function tick(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        setVisitsText(Math.round(from + (to - from) * eased));
+        if (t < 1) requestAnimationFrame(tick);
+        else { setVisitsText(to); flashVisits(); }
+      }
+      requestAnimationFrame(tick);
+    }
     var cachedVisits = parseInt(store.get('lab2-study-visits-last') || '', 10);
-    paintVisits(Math.max(VISIT_FLOOR, cachedVisits || VISIT_FLOOR), false);
+    var currentVisits = Math.max(VISIT_FLOOR, isFinite(cachedVisits) ? cachedVisits : VISIT_FLOOR);
+    setVisitsText(currentVisits);
     var visitSeen = store.get('lab2-visit-seen');
     var visitEndpoint = 'https://abacus.jasoncameron.dev/' + (visitSeen ? 'get/' : 'hit/') + '3mar-baha-lab2/visits';
     try {
@@ -207,9 +241,17 @@
       }).then(function (j) {
         if (!j || typeof j.value !== 'number' || !isFinite(j.value)) throw new Error('bad payload');
         var shown = Math.max(VISIT_FLOOR, j.value + VISIT_OFFSET);
-        paintVisits(shown, true);
+        moveVisits(currentVisits, shown, true);
+        currentVisits = shown;
         store.set('lab2-study-visits-last', String(shown));
-        if (!visitSeen) store.set('lab2-visit-seen', '1');
+        var myVisit = parseInt(store.get('lab2-my-visit-number') || '', 10);
+        if (!visitSeen) {
+          store.set('lab2-visit-seen', '1');
+          store.set('lab2-my-visit-number', String(shown));
+          myVisit = shown;
+        }
+        if (!myVisit || myVisit > shown) myVisit = 0;
+        showVisitCaption(myVisit, !!visitSeen);
       }).catch(function () {});
     } catch (e) {}
   }

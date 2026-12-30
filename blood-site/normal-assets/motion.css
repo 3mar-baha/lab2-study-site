@@ -1,52 +1,66 @@
-/* motion.css — لمسات حركة خفيفة، تُحمَّل بعد app.css
-   Lightweight motion only: opacity and transform are animated, never layout. */
+/* Lightweight motion layer — loaded after app.css.
+   Only opacity and transform are animated; colours use short transitions. */
 
-/* 1 · timing tokens */
 :root {
-  --motion-ease: cubic-bezier(.2, .7, .2, 1);
-  --motion-fast: 140ms;   /* colours, borders */
-  --motion-lift: 180ms;   /* small transforms */
+  --motion-ease: cubic-bezier(.22, .61, .36, 1);
+  --motion-spring: cubic-bezier(.34, 1.25, .64, 1);
+  --motion-fast: 180ms;
+  --motion-lift: 260ms;
+  --motion-page: 280ms;
 }
 
-/* 2 · cross-document page transition (ignored where unsupported) */
+/* 1 · cross-document view transitions (ignored where unsupported) */
 @view-transition { navigation: auto; }
+.brand-mark { view-transition-name: brand-mark; }
+.cover h1,
+.chapter-head h1 { view-transition-name: page-title; }
 
 @keyframes motion-page-out {
-  to { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 0; transform: translateY(-4px) scale(.995); }
 }
 @keyframes motion-page-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(9px) scale(.992); }
 }
-
 ::view-transition-group(root),
-::view-transition-image-pair(root) {
-  animation-duration: 180ms;
+::view-transition-image-pair(root) { animation-duration: var(--motion-page); }
+::view-transition-old(root) { animation: motion-page-out 200ms cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: motion-page-in var(--motion-page) var(--motion-ease) both; }
+::view-transition-group(brand-mark),
+::view-transition-group(page-title) {
+  animation-duration: 300ms;
+  animation-timing-function: var(--motion-ease);
 }
-::view-transition-old(root) {
-  animation: motion-page-out 120ms ease-in both;
-}
-::view-transition-new(root) {
-  animation: motion-page-in 180ms cubic-bezier(.2, .7, .2, 1) both;
-}
+::view-transition-old(brand-mark),
+::view-transition-new(brand-mark) { animation-duration: 280ms; }
 
-/* 3 · light entrance for the page header only (not the whole tall document) */
+/* 2 · page entrance: only the header and cards, never the whole tall document */
 @keyframes motion-content-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(9px); }
 }
 .cover,
-.chapter-head {
-  animation: motion-content-in 200ms var(--motion-ease) backwards;
-}
+.chapter-head { animation: motion-content-in 300ms var(--motion-ease) backwards; }
+.route { animation: motion-content-in 260ms var(--motion-ease) 60ms backwards; }
+.pattern-card { animation: motion-content-in 320ms var(--motion-ease) backwards; }
+.pattern-card:nth-child(1) { animation-delay: 70ms; }
+.pattern-card:nth-child(2) { animation-delay: 125ms; }
+.pattern-card:nth-child(3) { animation-delay: 180ms; }
 
-/* 4 · search panel: opacity + a 4px settle; [hidden] still wins */
+/* 3 · search panel and rows */
 @keyframes motion-panel-in {
-  from { opacity: 0; transform: translateY(-4px); }
+  from { opacity: 0; transform: translateY(-6px) scale(.995); }
 }
-.site-search-panel {
-  animation: motion-panel-in 160ms var(--motion-ease) backwards;
-}
+.site-search-panel { animation: motion-panel-in 220ms var(--motion-ease) backwards; }
 
-/* 5 · interactive controls: smooth colour/border changes, no shadows */
+@keyframes motion-row-in {
+  from { opacity: 0; transform: translateY(5px); }
+}
+.search-results li { animation: motion-row-in 220ms var(--motion-ease) backwards; }
+.search-results li:nth-child(2) { animation-delay: 24ms; }
+.search-results li:nth-child(3) { animation-delay: 48ms; }
+.search-results li:nth-child(4) { animation-delay: 72ms; }
+.search-results li:nth-child(5) { animation-delay: 96ms; }
+
+/* 4 · controls and links: smooth colour, border and transform changes */
 .nav-main,
 .nav-idea,
 .pattern-card,
@@ -57,7 +71,10 @@
 .timer-btn,
 .submit-exam,
 .track-pill,
-.draft-clear {
+.draft-clear,
+.author-card,
+.visits,
+details > summary {
   transition:
     background-color var(--motion-fast) ease,
     color var(--motion-fast) ease,
@@ -65,73 +82,76 @@
     transform var(--motion-lift) var(--motion-ease);
 }
 
-.search-results a {
+.search-results a,
+.site-search-input {
   transition:
     background-color var(--motion-fast) ease,
-    color var(--motion-fast) ease;
+    color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease;
 }
 
-/* the disclosure marker keeps its state without any layout work */
-details > summary::before {
-  transition: transform var(--motion-lift) var(--motion-ease);
-}
+details > summary::before { transition: transform var(--motion-lift) var(--motion-ease); }
 
-/* Hover movement only where a real fine pointer exists (no sticky touch hover). */
+/* Hover movement only on real fine pointers; touch has no sticky hover. */
 @media (hover: hover) and (pointer: fine) {
   .nav-main:hover,
-  .nav-idea:hover { transform: translateX(-2px); }
-
+  .nav-idea:hover { transform: translateX(-3px); }
   .pattern-card:hover,
-  .pn:hover { transform: translateY(-2px); }
-
+  .pn:hover { transform: translateY(-3px); }
   .to-index:hover,
   .copybtn:hover,
   .timer-btn:hover,
   .track-pill:hover,
   .draft-clear:hover,
-  .submit-exam:hover:not(:disabled) { transform: translateY(-1px); }
+  .submit-exam:hover:not(:disabled),
+  .author-card:hover,
+  .visits:hover { transform: translateY(-2px); }
 }
 
-/* Small, immediate press feedback that also works on touch screens. */
+/* Immediate press feedback that also works on touch screens. */
 .copybtn:active,
 .timer-btn:active,
 .track-pill:active,
-.draft-clear:active {
-  transform: translateY(0) scale(.97);
-}
-.submit-exam:active:not(:disabled) {
-  transform: translateY(0) scale(.98);
-}
-.pn:active {
-  transform: translateY(0) scale(.985);
-}
+.draft-clear:active,
+.author-card:active,
+.visits:active { transform: translateY(0) scale(.975); }
+.submit-exam:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.pn:active { transform: translateY(0) scale(.985); }
 .nav-main:active,
-.nav-idea:active {
-  transform: translateX(-1px);
+.nav-idea:active { transform: translateX(-1px); }
+
+/* 5 · every disclosure opens softly; content stays fully legible */
+@keyframes motion-details-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+details[open] > :not(summary) {
+  animation: motion-details-in 260ms var(--motion-ease) backwards;
 }
 
-/* 6 · optional reveal: only small hint content, never large code blocks */
-@keyframes motion-fade-in {
-  from { opacity: 0; }
-}
-details.hint[open] > :not(summary) {
-  animation: motion-fade-in 140ms ease-out backwards;
+/* 6 · visible, consistent keyboard focus */
+:where(a, button, summary, input):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* 7 · printing should always show final, fully opaque content */
+/* 7 · printing shows final, fully opaque state */
 @media print {
   .cover,
   .chapter-head,
+  .route,
+  .pattern-card,
   .site-search-panel,
-  details.hint[open] > :not(summary) {
+  .search-results li,
+  details[open] > :not(summary) {
     animation: none !important;
   }
 }
 
-/* 8 · reduced motion: instant state changes, no smooth scroll, no transitions */
+/* 8 · reduced motion: no smooth scroll, no transitions, no transforms */
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
-  html { scroll-behavior: auto !important; }
+  html { scroll-behavior: auto !important; scroll-padding-top: 0; }
 
   *,
   *::before,
@@ -143,17 +163,21 @@ details.hint[open] > :not(summary) {
   ::view-transition-group(root),
   ::view-transition-image-pair(root),
   ::view-transition-old(root),
-  ::view-transition-new(root) {
+  ::view-transition-new(root),
+  ::view-transition-group(brand-mark),
+  ::view-transition-group(page-title) {
     animation: none !important;
   }
 
-  /* neutralise this file's transforms; the disclosure marker's state stays */
   .cover,
   .chapter-head,
+  .route,
+  .pattern-card,
   .site-search-panel,
+  .search-results li,
+  details[open] > :not(summary),
   .nav-main,
   .nav-idea,
-  .pattern-card,
   .pn,
   .to-index,
   .copybtn,
@@ -161,7 +185,9 @@ details.hint[open] > :not(summary) {
   .submit-exam,
   .track-pill,
   .draft-clear,
-  details.hint[open] > :not(summary) {
+  .author-card,
+  .visits,
+  .visits b {
     animation: none !important;
     transition: none !important;
     transform: none !important;
