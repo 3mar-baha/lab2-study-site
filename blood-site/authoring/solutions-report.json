@@ -1,6 +1,6 @@
 {
-  "compiled": 177,
-  "passed": 177,
+  "compiled": 180,
+  "passed": 180,
   "results": [
     {
       "id": "types-sum-p1",
@@ -886,6 +886,21 @@
       "id": "quiz3-electricity-bill-p3",
       "status": "PASS",
       "stdout": "Fee = 16\n"
+    },
+    {
+      "id": "quiz5-series-switch-p1",
+      "status": "PASS",
+      "stdout": "Name : Zero one Team \t UID : 01\nEnter Value A : Enter Value N : Value B = 6.5\nOdd .... (N-B)/2 = -1.75\n"
+    },
+    {
+      "id": "quiz5-series-switch-p2",
+      "status": "PASS",
+      "stdout": "B = 6.66667\nEven 5.33333\n"
+    },
+    {
+      "id": "quiz5-series-switch-p3",
+      "status": "PASS",
+      "stdout": "S = 6\nEven 3\n"
     }
   ]
 }
