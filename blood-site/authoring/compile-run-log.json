@@ -1,6 +1,6 @@
 {
-  "compiled": 189,
-  "passed": 189,
+  "compiled": 192,
+  "passed": 192,
   "results": [
     {
       "id": "types-sum-p1",
@@ -946,6 +946,21 @@
       "id": "testbank-p10-diagonals-p3",
       "status": "PASS",
       "stdout": "1\t2\t3\t4\t5\t\n6\t7\t8\t9\t10\t\n11\t12\t13\t14\t15\t\n16\t17\t18\t19\t20\t\n21\t22\t23\t24\t25\t\nY: 1 5 7 9 13 17 19 21 25 \nAverage of multiples of 3 = 13.5\nCount above secondary diagonal = 10\n"
+    },
+    {
+      "id": "testbank-p6-midterm-p1",
+      "status": "PASS",
+      "stdout": "Enter r: Enter positive integers (-1 to stop): Count = 4\nMaximum = 12\nSum = 32\n"
+    },
+    {
+      "id": "testbank-p6-midterm-p2",
+      "status": "PASS",
+      "stdout": "Count = 3\nMinimum = 3\nSum = 19\n"
+    },
+    {
+      "id": "testbank-p6-midterm-p3",
+      "status": "PASS",
+      "stdout": "Count = 4\nMaximum = 8\nSum = 20\n"
     }
   ]
 }
