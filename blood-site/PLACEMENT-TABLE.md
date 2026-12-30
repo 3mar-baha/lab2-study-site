@@ -68,8 +68,9 @@
 | ٦٢ | Testbank ص15–18: خمس دوال وقائمة switch (`testbank-p15-functions`) | Testbank.pdf — الصفحتان 16 و18 (وصورة الكود 15) | Testbank.pdf — ص15–18 (Lab9 دوال + اختيار) | خمس دوال عائمة وقائمة or -1 | Sum, Even, Max, AvgOdd: قائمة بدالة read | Product, Multiples, Max, AvgOdd: قائمة أخرى | صعب |
 | ٦٣ | Testbank ص10: أقطار 5×5 في Y[9] بست دوال (`testbank-p10-diagonals`) | Testbank.pdf — صفحة 10 (صورة عرض مصوّرة) | Testbank.pdf — ص10 (Lab12 مصفوفات ثنائية + دوال) | أقطار X في Y ومتوسط الزوجي وعدّ ما تحت القطر | فوق القطر في Z[6]: مصفوفة 4×4 | X حتمية 1..25: أقطار ومتوسط مضاعفات 3 | صعب |
 | ٦٤ | Testbank ص6 MIDEXAM: قائمة r وإحصاء count/max/sum (`testbank-p6-midterm`) | Testbank.pdf — صفحة 6 (صورة ورقة امتحان) | Testbank.pdf — ص6 (منتصف الفصل، قرارات وحلقات) | MIDEXAM: أربع حالات لـr | MIDEXAM variant: count/min/sum ومثلث نجوم | MIDEXAM variant: parity وsum حتى −1 | صعب |
+| ٦٥ | Testbank ص7 MIDEXAM: قطع، متسلسلة، do-while، ساعة رملية (`testbank-p7-mid`) | Testbank.pdf — صفحة 7 (صورة ورقة امتحان) | Testbank.pdf — ص7 (منتصف الفصل: قرارات، تكرار، أنماط) | MIDEXAM ص7: f(x) ثم المتسلسلة ثم أصغر سالب ثم الساعة الرملية | Practice A: قطع ومتسلسلة فردية وساعة 6×6 | Practice B: قطع ومضاعفات 4 وساعة 8×8 | صعب |
 
-عدد الصفوف: 64.
+عدد الصفوف: 65.
 
 ## Testbank.pdf بالفكرة
 
@@ -79,10 +80,11 @@
 | 3 | z=2x²+3y ثم فروع الطباعة وswitch | `quiz8-piecewise` | مغطى بمثال مختلف |
 | 5 | مجموعة x!/(2x+3) وهرم أرقام وشكل X | `series-m` | مغطى |
 | 6 | MIDEXAM: قائمة r (اسم، تعديل n، count/max/sum، شكل Rows) | `testbank-p6-midterm` | محوّل بثلاثية كاملة |
+| 7 | MIDEXAM: قطع، متسلسلة، أصغر سالب، ساعة رملية | `testbank-p7-mid` | محوّل بثلاثية كاملة |
 | 9 | حزمة دوال لمصفوفة 25 int و6 char | `testbank-p9-toolkit` | محوّل بثلاثية كاملة |
 | 10 | 5×5 وأقطار في Y[9] ومتوسط الزوجي وعدّ تحت القطر | `testbank-p10-diagonals` | محوّل بثلاثية كاملة |
 | 15–18 | خمس دوال float وقائمة while/switch | `testbank-p15-functions` | محوّل بثلاثية كاملة |
-| 4، 7–8، 11–14 | برامج متعددة أو نصوص صغيرة غير مقروءة | ثلاثيات جزئية | غير محوّل كبرنامج كامل؛ التفاصيل في TESTBANK-MAP.md |
+| 4، 8، 11–14 | برامج متعددة أو نصوص صغيرة غير مقروءة | ثلاثيات جزئية | غير محوّل كبرنامج كامل؛ التفاصيل في TESTBANK-MAP.md |
 | 19 | روابط QR فقط | — | لا سؤال |
 
 ## ما لم يوضع بعد

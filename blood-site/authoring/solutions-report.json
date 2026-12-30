@@ -1,6 +1,6 @@
 {
-  "compiled": 192,
-  "passed": 192,
+  "compiled": 195,
+  "passed": 195,
   "results": [
     {
       "id": "types-sum-p1",
@@ -961,6 +961,21 @@
       "id": "testbank-p6-midterm-p3",
       "status": "PASS",
       "stdout": "Count = 4\nMaximum = 8\nSum = 20\n"
+    },
+    {
+      "id": "testbank-p7-mid-p1",
+      "status": "PASS",
+      "stdout": "f = 1.77778\nSum = 9.25\nEnter numbers (positive ends): Minimum negative = -9\n**********\n *      * \n  *    *  \n   *  *   \n    **    \n    **    \n   *  *   \n  *    *  \n *      * \n**********\n"
+    },
+    {
+      "id": "testbank-p7-mid-p2",
+      "status": "PASS",
+      "stdout": "f = 0.8\nSum = 8.8381\nMinimum negative = -8\n******\n *  * \n  **  \n  **  \n *  * \n******\n"
+    },
+    {
+      "id": "testbank-p7-mid-p3",
+      "status": "PASS",
+      "stdout": "f = 6.25\nSum = 6.22917\nMinimum negative = -7\n********\n *    * \n  *  *  \n   **   \n   **   \n  *  *  \n *    * \n********\n"
     }
   ]
 }
